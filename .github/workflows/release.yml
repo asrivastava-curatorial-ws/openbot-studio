@@ -12,7 +12,20 @@ permissions:
   packages: write
 
 jobs:
+  # The release is there from the start, as a draft that only you can see. Each system adds its packages when it
+  # is ready, so that one that fails doesn't hold up the others.
+  draft:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "OpenBot Studio $GITHUB_REF_NAME" --generate-notes
+
   desktop:
+    needs: draft
+    if: ${{ !cancelled() && needs.draft.result != 'failure' }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,11 +63,18 @@ jobs:
           find target/release/bundle -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.dmg' -o -name '*-setup.exe' -o -name '*.msi' \) -exec cp {} out/ \;
           server=target/release/openbot-server
           if [ -f "$server.exe" ]; then cp "$server.exe" "out/openbot-server-${{ matrix.target }}.exe"; else tar -czf "out/openbot-server-${{ matrix.target }}.tar.gz" -C target/release openbot-server; fi
+          # GitHub has no spaces in the names of files.
+          for f in out/*; do n=${f// /.}; if [ "$n" != "$f" ]; then mv "$f" "$n"; fi; done
           ls -l out
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}
           path: out/*
+      - if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$GITHUB_REF_NAME" out/* --clobber
 
   container:
     runs-on: ubuntu-24.04
@@ -89,7 +109,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        # Building the same version again replaces its files.
+        # Everything is there, so everyone may see it.
         run: |
-          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "OpenBot Studio $GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" out/* --clobber
+          gh release upload "$GITHUB_REF_NAME" out/SHA256SUMS --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
