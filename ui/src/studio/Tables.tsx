@@ -6,7 +6,7 @@ import type { Bot, Column, Entity, Table } from "../lib/types";
 import { attempt, Button, confirm, count, Dialog, Field, IconButton, pickFile, Select, Text, toast, uid } from "../lib/ui";
 import { LanguageTabs, Lines, Rows, Words } from "./fields";
 import { save, tables } from "./state";
-import { readCsv } from "./texts";
+import { readCsv } from "./wording";
 
 export async function loadTables(id: string) {
   const list = await get(`/api/bots/${id}/tables`).catch(() => null);

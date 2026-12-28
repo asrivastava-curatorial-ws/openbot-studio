@@ -5,7 +5,7 @@ import { bot } from "../lib/doc";
 import { post } from "../lib/net";
 import type { Agent, Bot, Tool, Use } from "../lib/types";
 import { attempt, Button, confirm, Dialog, Field, IconButton, menuUnder, Num, Select, Text, toast, Toggle, uid } from "../lib/ui";
-import { blankAgent, nearest, STARTERS } from "./agents";
+import { blankAgent, nearest, STARTERS } from "./starters";
 import { ConnectionPick, Labels, LanguageTabs, Lines, Params, Rows, TextList, Words } from "./fields";
 import { addNear, inFlow, spare } from "./flowkit";
 import { flowIds, flowName, flowOf } from "./nodes";

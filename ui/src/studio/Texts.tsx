@@ -6,7 +6,7 @@ import type { Bot } from "../lib/types";
 import { ago, attempt, Button, count, Dialog, Field, IconButton, menuUnder, pickFile, Select, Text, toast, Toggle, useLoad, useSettled } from "../lib/ui";
 import { variables } from "./nodes";
 import { can, editing, go, isRtl, languageName, nativeName, saveText, selected } from "./state";
-import { find, readTranslations, renameVariable, replace, texts, toCsv, toXliff } from "./texts";
+import { find, readTranslations, renameVariable, replace, texts, toCsv, toXliff } from "./wording";
 
 const STEP = 80;
 

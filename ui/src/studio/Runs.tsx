@@ -12,7 +12,7 @@ import { flowIds, flowName } from "./nodes";
 import { Show, Steps, took } from "./Passing";
 import { flow, go, known, MAIN, passed, saveText, tables } from "./state";
 import { More } from "./Steps";
-import { readCsv } from "./texts";
+import { readCsv } from "./wording";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const WHENS: [string, string, any][] = [
