@@ -1,0 +1,7 @@
+.tester { height: 100%; display: flex; }
+.tester .view { flex: 1; min-width: 0; min-height: 0; }
+.tester aside { width: 340px; flex: none; overflow: auto; padding: 18px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.tester aside > * { flex: none; }
+.tester aside p { white-space: pre-line; }
+.tester .log { max-height: none; flex: 1; font-size: 11px; }
+@media (max-width: 820px) { .tester { flex-direction: column; } .tester .view { flex: none; height: 76%; } .tester aside { width: 100%; flex: 1; border-left: 0; border-top: 1px solid var(--line); } }

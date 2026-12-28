@@ -1,0 +1,546 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Message sorter",
+  "about": "Other programs send it a message; it says what it is about and how urgent, keeps it in a table, and answers as JSON.",
+  "needs": [
+   "model?"
+  ],
+  "open": "runs/arrives"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Message sorter",
+  "description": "Other programs send it a message; it says what the message is about and how urgent it is, keeps it in a table, and answers at once.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Message sorter"
+   },
+   "avatar": "🗂️",
+   "accent": "#a371f7"
+  },
+  "flows": {
+   "sort": {
+    "name": "Sort a message",
+    "order": 1,
+    "about": "Says what a message is about, how urgent it is, and what the writer wants.",
+    "inputs": [
+     {
+      "name": "text",
+      "about": "The message",
+      "kind": "long",
+      "needed": true
+     },
+     {
+      "name": "sender",
+      "about": "Who wrote it"
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {}
+   },
+   "hi": {
+    "id": "hi",
+    "type": "question",
+    "title": "",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "text": {
+      "en": "Paste a message, and I say where it belongs."
+     },
+     "expect": "text",
+     "var": "text"
+    }
+   },
+   "go": {
+    "id": "go",
+    "type": "flow",
+    "title": "",
+    "x": 660,
+    "y": 20,
+    "data": {
+     "flow": "sort",
+     "back": true
+    }
+   },
+   "tell": {
+    "id": "tell",
+    "type": "message",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "**{{result.topic}}**{{if(result.urgent, \", urgent\", \"\")}}\n{{result.summary}}"
+      }
+     ]
+    }
+   },
+   "s0": {
+    "id": "s0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "sort"
+   },
+   "s_ai": {
+    "id": "s_ai",
+    "type": "ai",
+    "title": "Read it",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "instructions": "Sort this message to a science museum. Judge only by what it says, and don't answer it. When it is about several things, choose the one that can wait least.",
+     "input": "{{text}}",
+     "start": "answer",
+     "useKnowledge": false,
+     "history": 0,
+     "say": false,
+     "var": "found",
+     "results": [
+      {
+       "name": "topic",
+       "about": "What it is mostly about",
+       "kind": "choice",
+       "options": [
+        "broken",
+        "lost",
+        "booking",
+        "question",
+        "praise",
+        "complaint",
+        "other"
+       ],
+       "needed": true
+      },
+      {
+       "name": "urgent",
+       "about": "Whether someone has to act today, for example because a person is in danger or stuck",
+       "kind": "yesno",
+       "needed": true
+      },
+      {
+       "name": "summary",
+       "about": "What the writer wants, in one English sentence",
+       "needed": true
+      },
+      {
+       "name": "language",
+       "about": "The language of the message, in English",
+       "needed": true
+      }
+     ]
+    },
+    "flow": "sort"
+   },
+   "s_by": {
+    "id": "s_by",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "items": [
+      {
+       "var": "by",
+       "value": "model"
+      }
+     ]
+    },
+    "flow": "sort"
+   },
+   "s_rules": {
+    "id": "s_rules",
+    "type": "set",
+    "title": "By word lists",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "items": [
+      {
+       "var": "low",
+       "value": "=lower(text)"
+      },
+      {
+       "var": "found",
+       "value": "={topic: if(matches(low, \"broken|stuck|stopped|trapped|not work|doesn't work|flicker|leak|smoke|out of order\"), \"broken\", matches(low, \"lost|left my|forgot\") ? \"lost\" : matches(low, \"book|group|school|visit\") ? \"booking\" : matches(low, \"thank|wonderful|loved|great\") ? \"praise\" : contains(low, \"?\") ? \"question\" : \"other\"), urgent: matches(low, \"stuck|trapped|inside|smoke|fire|hurt|injur|bleed|emergency|right now|immediately\"), summary: cut(text, 160), language: \"\"}"
+      },
+      {
+       "var": "by",
+       "value": "words"
+      }
+     ]
+    },
+    "flow": "sort"
+   },
+   "s_add": {
+    "id": "s_add",
+    "type": "table",
+    "title": "Keep it",
+    "x": 980,
+    "y": 60,
+    "data": {
+     "table": "messages",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "sender",
+       "value": "{{sender}}"
+      },
+      {
+       "var": "text",
+       "value": "{{text}}"
+      },
+      {
+       "var": "topic",
+       "value": "{{found.topic}}"
+      },
+      {
+       "var": "urgent",
+       "value": "=found.urgent"
+      },
+      {
+       "var": "summary",
+       "value": "{{found.summary}}"
+      },
+      {
+       "var": "language",
+       "value": "{{found.language}}"
+      },
+      {
+       "var": "sorted_by",
+       "value": "{{by}}"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "sort"
+   },
+   "s_urgent": {
+    "id": "s_urgent",
+    "type": "condition",
+    "title": "Urgent?",
+    "x": 1960,
+    "y": 80,
+    "data": {
+     "branches": [
+      {
+       "id": "yes",
+       "label": "Urgent",
+       "expr": "found.urgent"
+      }
+     ]
+    },
+    "flow": "sort"
+   },
+   "s_mail": {
+    "id": "s_mail",
+    "type": "email",
+    "title": "Tell the duty officer",
+    "x": 2280,
+    "y": 0,
+    "data": {
+     "to": "duty@riverside.example",
+     "subject": {
+      "en": "Urgent: {{found.topic}}"
+     },
+     "text": {
+      "en": "{{found.summary}}\n\nFrom {{sender || \"someone\"}}:\n{{text}}"
+     }
+    },
+    "flow": "sort",
+    "off": true,
+    "note": "Switched off. Put in your address, and switch it on."
+   },
+   "s_answer": {
+    "id": "s_answer",
+    "type": "answer",
+    "title": "Answer the caller",
+    "x": 1300,
+    "y": 80,
+    "data": {
+     "status": 200,
+     "headers": [],
+     "body": "={number: row.id, topic: found.topic, urgent: found.urgent, summary: found.summary}"
+    },
+    "flow": "sort"
+   },
+   "s_set": {
+    "id": "s_set",
+    "type": "set",
+    "title": "",
+    "x": 1640,
+    "y": 80,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={number: row.id, topic: found.topic, urgent: found.urgent, summary: found.summary, by: by}"
+      }
+     ]
+    },
+    "flow": "sort"
+   },
+   "s_end": {
+    "id": "s_end",
+    "type": "end",
+    "title": "",
+    "x": 2280,
+    "y": 180,
+    "data": {
+     "back": true
+    },
+    "flow": "sort"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hi"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "hi",
+    "port": "next",
+    "to": "go"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "go",
+    "port": "next",
+    "to": "tell"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "tell",
+    "port": "next",
+    "to": "hi"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "s0",
+    "port": "next",
+    "to": "s_ai"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "s_ai",
+    "port": "next",
+    "to": "s_by"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "s_by",
+    "port": "next",
+    "to": "s_add"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "s_add",
+    "port": "next",
+    "to": "s_answer"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "s_answer",
+    "port": "next",
+    "to": "s_set"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "s_set",
+    "port": "next",
+    "to": "s_urgent"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "s_ai",
+    "port": "else",
+    "to": "s_rules"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "s_rules",
+    "port": "next",
+    "to": "s_add"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "s_urgent",
+    "port": "yes",
+    "to": "s_mail"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "s_mail",
+    "port": "next",
+    "to": "s_end"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "s_mail",
+    "port": "else",
+    "to": "s_end"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "s_urgent",
+    "port": "else",
+    "to": "s_end"
+   }
+  },
+  "routines": {
+   "arrives": {
+    "order": 0,
+    "on": true,
+    "name": "A message arrives",
+    "when": "call",
+    "flow": "sort",
+    "open": true,
+    "reply": true,
+    "atOnce": 4,
+    "sample": {
+     "body": {
+      "text": "The lift next to the planetarium has stopped between two floors and my father is inside!",
+      "sender": "+91 98450 00000"
+     }
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "sort",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### Message sorter\n**Try it:** open Automate, “A message arrives”, and press “Run it now”. Or go to “Run over a list” and paste a column of messages under the heading text.\n\n**From another program:** publish the bot and copy the `curl` line from the same page. A contact form, n8n, a phone system or a script can send to that address, and gets the topic back as JSON.\n\n**What to look at:** the model has to fill in fields, so that later steps can rely on them. Without a model, a few word lists do the job, not quite as well. The column sorted_by says which it was.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "A model sorts it",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"urgent\":true"
+       },
+       {
+        "kind": "result",
+        "value": "\"by\":\"model\""
+       },
+       {
+        "kind": "says",
+        "value": "↩ 200"
+       }
+      ]
+     }
+    ],
+    "routine": "arrives",
+    "empty": [
+     "messages"
+    ],
+    "replies": {
+     "model": [
+      "{\"topic\": \"broken\", \"urgent\": true, \"summary\": \"A visitor is stuck in the lift.\", \"language\": \"English\"}"
+     ]
+    }
+   },
+   "t2": {
+    "name": "Word lists sort it when there is no model",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"topic\":\"broken\""
+       },
+       {
+        "kind": "result",
+        "value": "\"by\":\"words\""
+       }
+      ]
+     }
+    ],
+    "routine": "arrives",
+    "empty": [
+     "messages"
+    ],
+    "replies": {
+     "s_ai": {
+      "error": "no model"
+     }
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "messages",
+   "name": "Messages",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "sender",
+     "kind": "text"
+    },
+    {
+     "name": "text",
+     "kind": "text"
+    },
+    {
+     "name": "topic",
+     "kind": "text"
+    },
+    {
+     "name": "urgent",
+     "kind": "yesno"
+    },
+    {
+     "name": "summary",
+     "kind": "text"
+    },
+    {
+     "name": "language",
+     "kind": "text"
+    },
+    {
+     "name": "sorted_by",
+     "kind": "text"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

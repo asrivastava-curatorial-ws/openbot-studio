@@ -1,0 +1,489 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Space news",
+  "about": "Watches a news feed, rewrites what is new in two plain sentences, and tells visitors when they ask.",
+  "needs": [
+   "model?",
+   "internet"
+  ],
+  "open": "runs/feed"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Space news",
+  "description": "Watches a news feed, rewrites what is new in two plain sentences, and tells visitors when they ask.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Space news"
+   },
+   "subtitle": {
+    "en": "Fresh from the feed"
+   },
+   "avatar": "🚀",
+   "accent": "#2f81f7"
+  },
+  "flows": {
+   "digest": {
+    "name": "Digest new stories",
+    "order": 1,
+    "about": "Picks the stories that suit visitors and has each rewritten.",
+    "inputs": [
+     {
+      "name": "items",
+      "about": "What is new in the feed",
+      "kind": "list",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   },
+   "story": {
+    "name": "One story",
+    "order": 2,
+    "about": "Rewrites one story and keeps it.",
+    "inputs": [
+     {
+      "name": "story",
+      "about": "An entry of the feed",
+      "kind": "any",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {}
+   },
+   "find": {
+    "id": "find",
+    "type": "table",
+    "title": "The newest five",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "table": "news",
+     "op": "find",
+     "sort": "id",
+     "descending": true,
+     "top": 5,
+     "var": "rows"
+    }
+   },
+   "list": {
+    "id": "list",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "{{join(map(rows, \"**\" + it.title + \"**\\n\" + it.text + if(empty(it.link), \"\", \"\\n[Read more](\" + it.link + \")\")), \"\\n\\n\")}}"
+      }
+     ]
+    }
+   },
+   "empty": {
+    "id": "empty",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "texts": [
+      {
+       "en": "No news yet. Come back later!"
+      }
+     ]
+    }
+   },
+   "n0": {
+    "id": "n0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "digest"
+   },
+   "n_pick": {
+    "id": "n_pick",
+    "type": "data",
+    "title": "Choose",
+    "x": 320,
+    "y": 80,
+    "data": {
+     "list": "items",
+     "ops": [
+      {
+       "what": "unique",
+       "columns": [
+        "link"
+       ]
+      },
+      {
+       "what": "filter",
+       "expr": "not matches(lower(it.title), \"award|contract|media accreditation|briefing\")"
+      },
+      {
+       "what": "limit",
+       "count": "5"
+      }
+     ],
+     "var": "picked"
+    },
+    "flow": "digest"
+   },
+   "n_each": {
+    "id": "n_each",
+    "type": "batch",
+    "title": "Write each one",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "what": "each",
+     "list": "picked",
+     "flow": "story",
+     "item": "story",
+     "atOnce": 3,
+     "var": "written"
+    },
+    "flow": "digest"
+   },
+   "n_set": {
+    "id": "n_set",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 180,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={added: len(written), titles: column(written, \"title\")}"
+      }
+     ]
+    },
+    "flow": "digest"
+   },
+   "n_end": {
+    "id": "n_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 120,
+    "data": {},
+    "flow": "digest"
+   },
+   "t0": {
+    "id": "t0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "story"
+   },
+   "t_ai": {
+    "id": "t_ai",
+    "type": "ai",
+    "title": "Rewrite it",
+    "x": 320,
+    "y": 80,
+    "data": {
+     "instructions": "Tell this news to visitors of a science museum, in two short sentences that a twelve-year-old understands. Say what happened first. Only use what the text says.",
+     "input": "{{story.title}}\n\n{{cut(plain(story.text), 4000)}}",
+     "start": "answer",
+     "useKnowledge": false,
+     "history": 0,
+     "say": false,
+     "var": "short"
+    },
+    "flow": "story"
+   },
+   "t_plain": {
+    "id": "t_plain",
+    "type": "set",
+    "title": "Without a model",
+    "x": 660,
+    "y": 180,
+    "data": {
+     "items": [
+      {
+       "var": "short",
+       "value": "{{cut(plain(story.text), 280)}}"
+      }
+     ]
+    },
+    "flow": "story"
+   },
+   "t_add": {
+    "id": "t_add",
+    "type": "table",
+    "title": "Keep it",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "table": "news",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "title",
+       "value": "{{story.title}}"
+      },
+      {
+       "var": "text",
+       "value": "{{short}}"
+      },
+      {
+       "var": "link",
+       "value": "{{story.link}}"
+      }
+     ],
+     "var": ""
+    },
+    "flow": "story"
+   },
+   "t_set": {
+    "id": "t_set",
+    "type": "set",
+    "title": "",
+    "x": 980,
+    "y": 80,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={title: story.title, text: short}"
+      }
+     ]
+    },
+    "flow": "story"
+   },
+   "t_end": {
+    "id": "t_end",
+    "type": "end",
+    "title": "",
+    "x": 1300,
+    "y": 120,
+    "data": {},
+    "flow": "story"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "find"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "find",
+    "port": "next",
+    "to": "list"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "find",
+    "port": "else",
+    "to": "empty"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "n0",
+    "port": "next",
+    "to": "n_pick"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "n_pick",
+    "port": "next",
+    "to": "n_each"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "n_each",
+    "port": "next",
+    "to": "n_set"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "n_set",
+    "port": "next",
+    "to": "n_end"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "n_pick",
+    "port": "else",
+    "to": "n_set"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "n_each",
+    "port": "else",
+    "to": "n_set"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "t0",
+    "port": "next",
+    "to": "t_ai"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "t_ai",
+    "port": "next",
+    "to": "t_add"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "t_add",
+    "port": "next",
+    "to": "t_set"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "t_set",
+    "port": "next",
+    "to": "t_end"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "t_ai",
+    "port": "else",
+    "to": "t_plain"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "t_plain",
+    "port": "next",
+    "to": "t_add"
+   }
+  },
+  "routines": {
+   "feed": {
+    "order": 0,
+    "on": true,
+    "name": "New stories in the feed",
+    "when": "feed",
+    "flow": "digest",
+    "source": "https://www.nasa.gov/feed/",
+    "every": 180,
+    "values": [
+     {
+      "var": "items",
+      "value": "=event.items"
+     }
+    ],
+    "sample": {
+     "items": [
+      {
+       "title": "Rover finds ripples of an old lake (invented)",
+       "text": "<p>The rover photographed wave-shaped marks in a rock. Such ripples form where wind blows over shallow water. The rock is more than three billion years old.</p>",
+       "link": "https://www.example.org/ripples"
+      },
+      {
+       "title": "Contract awarded for launch services (invented)",
+       "text": "Not a story for visitors.",
+       "link": "https://www.example.org/contract"
+      },
+      {
+       "title": "Telescope sees a planet as light as cotton candy (invented)",
+       "text": "<p>The planet is as large as Jupiter but has a tenth of its mass. Astronomers measured how starlight changes as it shines through the edge of its air.</p>",
+       "link": "https://www.example.org/planet"
+      }
+     ]
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "digest",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 240,
+    "text": "### Space news\n**Try it:** open Automate, “New stories in the feed”, and press “Run it now”. It uses three invented stories. Then press Test to see what visitors read.\n\n**For real:** allow `www.nasa.gov` under Settings, Safety, or put in the address of any other RSS or Atom feed, and publish. What is in the feed already is left alone.\n\n**What to look at:** the stories are written side by side, three at a time. Without a model, the beginning of the original text is used.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Two of three stories are written",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"added\":2"
+       },
+       {
+        "kind": "result",
+        "value": "Rover finds ripples"
+       }
+      ]
+     }
+    ],
+    "routine": "feed",
+    "replies": {
+     "model": [
+      "Waves once rolled on Mars.",
+      "A planet as light as cotton candy."
+     ]
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "news",
+   "name": "News",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "title",
+     "kind": "text"
+    },
+    {
+     "name": "text",
+     "kind": "text"
+    },
+    {
+     "name": "link",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "day": "2026-12-20",
+     "title": "A sample story",
+     "text": "This row is only here to show what the bot says. The automation adds real ones.",
+     "link": "https://www.example.org"
+    }
+   ]
+  }
+ ]
+}

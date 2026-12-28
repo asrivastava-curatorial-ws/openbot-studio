@@ -1,0 +1,156 @@
+{
+  "id": "slack",
+  "kind": "channel",
+  "name": "Slack",
+  "about": "Create an app at api.slack.com/apps, switch on Socket Mode and Interactivity, and subscribe to the bot events message.im and app_mention. No public address needed. In channels it answers when it is mentioned.",
+  "docs": "https://docs.slack.dev/apis/events-api/using-socket-mode",
+  "fields": [
+    {
+      "key": "appToken",
+      "label": "App-level token",
+      "hint": "Starts with xapp-, with the scope connections:write",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "token",
+      "label": "Bot token",
+      "hint": "Starts with xoxb-, with the scopes chat:write, im:history and app_mentions:read",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://slack.com/api"
+    }
+  ],
+  "markup": "slack",
+  "limit": 3000,
+  "socket": {
+    "url": "{{opened}}",
+    "send": [
+      {
+        "when": "event.envelope_id",
+        "body": {
+          "envelope_id": "=event.envelope_id"
+        }
+      }
+    ],
+    "again": "event.type == \"disconnect\""
+  },
+  "read": {
+    "items": "js: body.type === 'events_api' && ['message', 'app_mention'].includes(body.payload.event.type) && !body.payload.event.bot_id && (!body.payload.event.subtype || body.payload.event.subtype === 'file_share') ? [body.payload.event] : body.type === 'interactive' && body.payload.type === 'block_actions' ? [{ channel: body.payload.channel.id, user: body.payload.user.id, ts: body.payload.actions[0].action_ts, thread_ts: (body.payload.message || {}).thread_ts, pressed: body.payload.actions[0].value }] : []",
+    "id": "default(item.client_msg_id, item.ts)",
+    "peer": "js: item.channel + (item.thread_ts ? ':' + item.thread_ts : item.type === 'app_mention' ? ':' + item.ts : '')",
+    "name": "item.user",
+    "text": "js: (item.text || '').replace(/<@[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()",
+    "choice": "item.pressed",
+    "file": "item.files[0].url_private_download",
+    "fileName": "item.files[0].name"
+  },
+  "calls": {
+    "open": {
+      "url": "{{url}}/apps.connections.open",
+      "headers": {
+        "Authorization": "Bearer {{appToken}}"
+      },
+      "read": {
+        "url": "response.url",
+        "error": "if(response.ok, \"\", response.error)"
+      }
+    },
+    "test": {
+      "url": "{{url}}/auth.test",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "name": "response.user + \", \" + response.team",
+        "error": "if(response.ok, \"\", response.error)"
+      }
+    },
+    "text": {
+      "url": "{{url}}/chat.postMessage",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "channel": "{{split(peer, \":\")[0]}}",
+        "thread_ts": "=split(peer, \":\")[1]",
+        "text": "=text"
+      },
+      "read": {
+        "error": "if(response.ok, \"\", response.error)"
+      }
+    },
+    "choices": {
+      "max": 25,
+      "url": "{{url}}/chat.postMessage",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "channel": "{{split(peer, \":\")[0]}}",
+        "thread_ts": "=split(peer, \":\")[1]",
+        "text": "=text",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "=text"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": {
+              "$each": "choices",
+              "$do": {
+                "type": "button",
+                "action_id": "choice{{i}}",
+                "value": "{{it.id}}",
+                "text": {
+                  "type": "plain_text",
+                  "text": "{{cut(it.label, 75)}}"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "read": {
+        "error": "if(response.ok, \"\", response.error)"
+      }
+    },
+    "image": {
+      "when": "fileUrl",
+      "url": "{{url}}/chat.postMessage",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "channel": "{{split(peer, \":\")[0]}}",
+        "thread_ts": "=split(peer, \":\")[1]",
+        "text": "{{default(caption, name)}}",
+        "blocks": [
+          {
+            "type": "image",
+            "image_url": "{{fileUrl}}",
+            "alt_text": "{{default(caption, name)}}"
+          }
+        ]
+      },
+      "read": {
+        "error": "if(response.ok, \"\", response.error)"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      }
+    }
+  }
+}

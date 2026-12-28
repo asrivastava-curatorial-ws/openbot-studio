@@ -1,0 +1,8 @@
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl espeak-ng ffmpeg poppler-utils && rm -rf /var/lib/apt/lists/*
+RUN useradd --create-home --uid 10001 openbot && mkdir /data && chown openbot /data
+COPY openbot-server /usr/local/bin/openbot-server
+USER openbot
+EXPOSE 7788
+HEALTHCHECK CMD curl -fs http://127.0.0.1:7788/api/health || exit 1
+CMD ["openbot-server"]

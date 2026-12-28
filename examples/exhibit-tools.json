@@ -1,0 +1,892 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "agent",
+  "name": "Tools for other agents",
+  "about": "Lets Claude, code editors, n8n or another OpenBot look up exhibits and report faults, through the Model Context Protocol.",
+  "needs": [],
+  "open": "publish"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Exhibit status tools",
+  "description": "Lets Claude, code editors, n8n or another OpenBot look up exhibits and report faults through MCP. Staff can also ask it in the chat.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Exhibit status"
+   },
+   "subtitle": {
+    "en": "For staff"
+   },
+   "avatar": "🔧",
+   "accent": "#d29922"
+  },
+  "access": {
+   "tools": [
+    "flow:status",
+    "flow:open",
+    "flow:fault"
+   ]
+  },
+  "flows": {
+   "status": {
+    "name": "Exhibit status",
+    "order": 1,
+    "about": "Says whether an exhibit works, since when, and in which hall it stands.",
+    "inputs": [
+     {
+      "name": "name",
+      "about": "The name of the exhibit, or a part of it",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   },
+   "open": {
+    "name": "List open faults",
+    "order": 2,
+    "about": "Lists every fault that is not mended yet, the oldest first.",
+    "inputs": [],
+    "output": "result"
+   },
+   "fault": {
+    "name": "Report a fault",
+    "order": 3,
+    "about": "Writes down a fault of an exhibit and marks the exhibit. Ask who reports it.",
+    "inputs": [
+     {
+      "name": "exhibit",
+      "about": "The name of the exhibit",
+      "needed": true
+     },
+     {
+      "name": "what",
+      "about": "What is wrong with it",
+      "kind": "long",
+      "needed": true
+     },
+     {
+      "name": "by",
+      "about": "Who noticed it"
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 200,
+    "data": {}
+   },
+   "menu": {
+    "id": "menu",
+    "type": "question",
+    "title": "What do they want?",
+    "x": 320,
+    "y": 140,
+    "data": {
+     "text": {
+      "en": "What would you like to know?"
+     },
+     "expect": "choice",
+     "var": "",
+     "choices": [
+      {
+       "id": "open",
+       "label": {
+        "en": "What is out of order?"
+       }
+      },
+      {
+       "id": "status",
+       "label": {
+        "en": "Look up an exhibit"
+       }
+      },
+      {
+       "id": "fault",
+       "label": {
+        "en": "Report a fault"
+       }
+      }
+     ]
+    }
+   },
+   "go_open": {
+    "id": "go_open",
+    "type": "flow",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "flow": "open",
+     "back": true
+    }
+   },
+   "say_open": {
+    "id": "say_open",
+    "type": "message",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "{{if(result.open == 0, \"Everything works.\", result.open + \" with a fault:\\n\" + join(map(result.list, \"- **\" + it.exhibit + \"**: \" + it.what), \"\\n\"))}}"
+      }
+     ]
+    }
+   },
+   "q_name": {
+    "id": "q_name",
+    "type": "question",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "text": {
+      "en": "Which exhibit?"
+     },
+     "expect": "text",
+     "var": "name"
+    }
+   },
+   "go_status": {
+    "id": "go_status",
+    "type": "flow",
+    "title": "",
+    "x": 980,
+    "y": 180,
+    "data": {
+     "flow": "status",
+     "back": true
+    }
+   },
+   "say_status": {
+    "id": "say_status",
+    "type": "message",
+    "title": "",
+    "x": 1300,
+    "y": 100,
+    "data": {
+     "texts": [
+      {
+       "en": "{{if(result.found, \"**\" + result.name + \"** (\" + result.hall + \"): \" + result.state + \" since \" + format(result.since, \"d MMMM yyyy\") + \".\", \"I know no exhibit of that name.\")}}"
+      }
+     ]
+    }
+   },
+   "f_form": {
+    "id": "f_form",
+    "type": "form",
+    "title": "",
+    "x": 660,
+    "y": 320,
+    "data": {
+     "fields": [
+      {
+       "id": "e",
+       "var": "exhibit",
+       "text": {
+        "en": "Which exhibit has a fault?"
+       },
+       "expect": "text"
+      },
+      {
+       "id": "w",
+       "var": "what",
+       "text": {
+        "en": "What is wrong with it?"
+       },
+       "expect": "text"
+      },
+      {
+       "id": "b",
+       "var": "by",
+       "text": {
+        "en": "And your name?"
+       },
+       "expect": "text"
+      }
+     ]
+    }
+   },
+   "go_fault": {
+    "id": "go_fault",
+    "type": "flow",
+    "title": "",
+    "x": 980,
+    "y": 320,
+    "data": {
+     "flow": "fault",
+     "back": true
+    }
+   },
+   "say_fault": {
+    "id": "say_fault",
+    "type": "message",
+    "title": "",
+    "x": 1300,
+    "y": 240,
+    "data": {
+     "texts": [
+      {
+       "en": "{{if(result.saved, \"Written down as number \" + result.number + \".\", result.note)}}"
+      }
+     ]
+    }
+   },
+   "s0": {
+    "id": "s0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "status"
+   },
+   "s_find": {
+    "id": "s_find",
+    "type": "table",
+    "title": "Look it up",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "table": "exhibits",
+     "op": "find",
+     "filters": [
+      {
+       "column": "name",
+       "is": "contains",
+       "value": "{{name}}"
+      }
+     ],
+     "top": 1,
+     "var": "row"
+    },
+    "flow": "status"
+   },
+   "s_yes": {
+    "id": "s_yes",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={found: true, name: row.name, hall: row.hall, state: row.state, since: row.since}"
+      }
+     ]
+    },
+    "flow": "status"
+   },
+   "s_no": {
+    "id": "s_no",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={found: false}"
+      }
+     ]
+    },
+    "flow": "status"
+   },
+   "s_end": {
+    "id": "s_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 80,
+    "data": {
+     "back": true
+    },
+    "flow": "status"
+   },
+   "o0": {
+    "id": "o0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {},
+    "flow": "open"
+   },
+   "o_find": {
+    "id": "o_find",
+    "type": "table",
+    "title": "Not mended yet",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "table": "faults",
+     "op": "find",
+     "filters": [
+      {
+       "column": "fixed",
+       "is": "is",
+       "value": "=false"
+      }
+     ],
+     "sort": "day",
+     "top": 100,
+     "var": "rows"
+    },
+    "flow": "open"
+   },
+   "o_set": {
+    "id": "o_set",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 20,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={open: len(rows), list: rows}"
+      }
+     ]
+    },
+    "flow": "open"
+   },
+   "o_end": {
+    "id": "o_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "back": true
+    },
+    "flow": "open"
+   },
+   "a0": {
+    "id": "a0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "fault"
+   },
+   "a_find": {
+    "id": "a_find",
+    "type": "table",
+    "title": "Is there such an exhibit?",
+    "x": 320,
+    "y": 80,
+    "data": {
+     "table": "exhibits",
+     "op": "find",
+     "filters": [
+      {
+       "column": "name",
+       "is": "contains",
+       "value": "{{exhibit}}"
+      }
+     ],
+     "top": 1,
+     "var": "row"
+    },
+    "flow": "fault"
+   },
+   "a_none": {
+    "id": "a_none",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 180,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={saved: false, note: \"There is no exhibit called \" + exhibit + \".\"}"
+      }
+     ]
+    },
+    "flow": "fault"
+   },
+   "a_add": {
+    "id": "a_add",
+    "type": "table",
+    "title": "Write it down",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "table": "faults",
+     "op": "add",
+     "values": [
+      {
+       "var": "exhibit",
+       "value": "{{row.name}}"
+      },
+      {
+       "var": "what",
+       "value": "{{what}}"
+      },
+      {
+       "var": "by",
+       "value": "{{by}}"
+      },
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "fixed",
+       "value": "=false"
+      }
+     ],
+     "var": "fault"
+    },
+    "flow": "fault"
+   },
+   "a_mark": {
+    "id": "a_mark",
+    "type": "table",
+    "title": "Mark the exhibit",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "table": "exhibits",
+     "op": "change",
+     "filters": [
+      {
+       "column": "id",
+       "is": "is",
+       "value": "=row.id"
+      }
+     ],
+     "values": [
+      {
+       "var": "state",
+       "value": "needs a look"
+      },
+      {
+       "var": "since",
+       "value": "=today()"
+      }
+     ],
+     "var": ""
+    },
+    "flow": "fault"
+   },
+   "a_set": {
+    "id": "a_set",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 80,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={saved: true, number: fault.id, exhibit: fault.exhibit}"
+      }
+     ]
+    },
+    "flow": "fault"
+   },
+   "a_end": {
+    "id": "a_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 180,
+    "data": {
+     "back": true
+    },
+    "flow": "fault"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "menu"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "menu",
+    "port": "open",
+    "to": "go_open"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "go_open",
+    "port": "next",
+    "to": "say_open"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "say_open",
+    "port": "next",
+    "to": "menu"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "menu",
+    "port": "status",
+    "to": "q_name"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "q_name",
+    "port": "next",
+    "to": "go_status"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "go_status",
+    "port": "next",
+    "to": "say_status"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "say_status",
+    "port": "next",
+    "to": "menu"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "menu",
+    "port": "fault",
+    "to": "f_form"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "f_form",
+    "port": "next",
+    "to": "go_fault"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "go_fault",
+    "port": "next",
+    "to": "say_fault"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "say_fault",
+    "port": "next",
+    "to": "menu"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "menu",
+    "port": "else",
+    "to": "menu"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "s0",
+    "port": "next",
+    "to": "s_find"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "s_find",
+    "port": "next",
+    "to": "s_yes"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "s_yes",
+    "port": "next",
+    "to": "s_end"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "s_find",
+    "port": "else",
+    "to": "s_no"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "s_no",
+    "port": "next",
+    "to": "s_end"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "o0",
+    "port": "next",
+    "to": "o_find"
+   },
+   "e20": {
+    "id": "e20",
+    "from": "o_find",
+    "port": "next",
+    "to": "o_set"
+   },
+   "e21": {
+    "id": "e21",
+    "from": "o_set",
+    "port": "next",
+    "to": "o_end"
+   },
+   "e22": {
+    "id": "e22",
+    "from": "o_find",
+    "port": "else",
+    "to": "o_set"
+   },
+   "e23": {
+    "id": "e23",
+    "from": "a0",
+    "port": "next",
+    "to": "a_find"
+   },
+   "e24": {
+    "id": "e24",
+    "from": "a_find",
+    "port": "next",
+    "to": "a_add"
+   },
+   "e25": {
+    "id": "e25",
+    "from": "a_add",
+    "port": "next",
+    "to": "a_mark"
+   },
+   "e26": {
+    "id": "e26",
+    "from": "a_mark",
+    "port": "next",
+    "to": "a_set"
+   },
+   "e27": {
+    "id": "e27",
+    "from": "a_set",
+    "port": "next",
+    "to": "a_end"
+   },
+   "e28": {
+    "id": "e28",
+    "from": "a_find",
+    "port": "else",
+    "to": "a_none"
+   },
+   "e29": {
+    "id": "e29",
+    "from": "a_none",
+    "port": "next",
+    "to": "a_end"
+   },
+   "e30": {
+    "id": "e30",
+    "from": "a_mark",
+    "port": "else",
+    "to": "a_set"
+   }
+  },
+  "notes": {
+   "n1": {
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### Tools for other agents\n**Try it here:** press Test and pick one of the buttons, or run the flows by themselves.\n\n**Try it from another agent:** publish the bot, then open Share, “As tools for other agents (MCP)”. Copy the piece of JSON there into Claude Desktop, VS Code, n8n or whichever program you use. It can then answer “Which exhibits are out of order?” and write down a fault.\n\n**What to look at:** each flow says in its details what it is for and what it needs to know. That is all another agent gets to see. No model is needed here.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Lists what is out of order",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "What would you like"
+       }
+      ]
+     },
+     {
+      "choose": "What is out of order?",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "2 with a fault"
+       },
+       {
+        "kind": "says",
+        "value": "The belt slips"
+       }
+      ]
+     }
+    ]
+   },
+   "t2": {
+    "name": "Looks an exhibit up",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "Engine hall"
+       }
+      ]
+     }
+    ],
+    "flow": "status",
+    "event": {
+     "name": "beam"
+    }
+   },
+   "t3": {
+    "name": "Writes a fault down",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"number\":3"
+       }
+      ]
+     }
+    ],
+    "flow": "fault",
+    "event": {
+     "exhibit": "Periscope",
+     "what": "A mirror is cracked",
+     "by": "Meera"
+    }
+   },
+   "t4": {
+    "name": "Knows when there is no such exhibit",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "no exhibit called"
+       }
+      ]
+     }
+    ],
+    "flow": "fault",
+    "event": {
+     "exhibit": "Time machine",
+     "what": "Late again"
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "exhibits",
+   "name": "Exhibits",
+   "columns": [
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "hall",
+     "kind": "text"
+    },
+    {
+     "name": "state",
+     "kind": "text"
+    },
+    {
+     "name": "since",
+     "kind": "date"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Beam engine",
+     "hall": "Engine hall",
+     "state": "working",
+     "since": "2026-11-02"
+    },
+    {
+     "name": "Van de Graaff generator",
+     "hall": "Electricity hall",
+     "state": "out of order",
+     "since": "2026-12-14"
+    },
+    {
+     "name": "Whispering dishes",
+     "hall": "Garden",
+     "state": "working",
+     "since": "2026-10-20"
+    },
+    {
+     "name": "Hologram of a skull",
+     "hall": "Light gallery",
+     "state": "needs a look",
+     "since": "2026-12-18"
+    },
+    {
+     "name": "Periscope",
+     "hall": "Garden",
+     "state": "working",
+     "since": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "id": "faults",
+   "name": "Faults",
+   "columns": [
+    {
+     "name": "exhibit",
+     "kind": "text"
+    },
+    {
+     "name": "what",
+     "kind": "text"
+    },
+    {
+     "name": "by",
+     "kind": "text"
+    },
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "fixed",
+     "kind": "yesno"
+    }
+   ],
+   "rows": [
+    {
+     "exhibit": "Van de Graaff generator",
+     "what": "The belt slips",
+     "by": "Ravi",
+     "day": "2026-12-14",
+     "fixed": false
+    },
+    {
+     "exhibit": "Hologram of a skull",
+     "what": "The lamp flickers",
+     "by": "Asha",
+     "day": "2026-12-18",
+     "fixed": false
+    }
+   ]
+  }
+ ]
+}

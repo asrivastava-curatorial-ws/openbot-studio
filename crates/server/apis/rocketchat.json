@@ -1,0 +1,33 @@
+{
+  "id": "rocketchat",
+  "kind": "channel",
+  "name": "Rocket.Chat",
+  "about": "Add an outgoing webhook integration (Message Sent) with the address shown here, and paste its token. Works with your own server on a local network.",
+  "docs": "https://docs.rocket.chat/docs/integrations",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Token of the integration",
+      "secret": true,
+      "required": true
+    }
+  ],
+  "markup": "markdown",
+  "webhook": {
+    "token": {
+      "read": "body.token",
+      "secret": "{{token}}"
+    },
+    "answer": {
+      "text": "=text"
+    }
+  },
+  "read": {
+    "items": "js: body.bot || body.isEdited ? [] : [body]",
+    "id": "item.message_id",
+    "peer": "item.channel_id + \"/\" + item.user_id",
+    "name": "item.user_name",
+    "text": "js: (item.text || '').replace(item.trigger_word || '', '').trim()"
+  },
+  "calls": {}
+}

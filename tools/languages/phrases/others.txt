@@ -1,0 +1,132 @@
+== eo Esperanto
+Pardonu, mi ne komprenis. Bonvolu provi denove.
+Bonvolu diri nombron.
+Bonvolu doni validan retpoŝtan adreson.
+Bonvolu doni validan telefonnumeron.
+Bonvolu elekti unu el ĉi tiuj.
+Bonvolu respondi jes aŭ ne.
+Jes
+Ne
+Mi ne povas respondi tion nun.
+Mi trovis nenion pri tio.
+Mi konektas vin kun nia dungito…
+Skribu mesaĝon
+Sendi
+Tuŝu por paroli
+Bonvolu…
+Momenton…
+Parolas
+Mi ne aŭdis klare. Bonvolu ripeti.
+La mikrofono ne disponeblas.
+Malŝalti voĉon
+Ŝalti voĉon
+Rekomenci
+Lingvo
+Fermi
+Fontoj
+Tuŝu por komenci
+Ĉi tiu konversacio finiĝis.
+Konekto perdita. Rekonektado…
+Bonvolu doni daton, ekzemple 25 decembro.
+Bonvolu doni horon, ekzemple 15:30.
+Bonvolu sendi bildon aŭ dosieron.
+Preterpasi
+Aldoni dosieron
+Ĉu tio helpis?
+Dankon!
+Ĉu tio ĝustas?
+Kion mi ŝanĝu?
+Konservi la konversacion
+Preta
+jes, certe, bone, ĝuste, konsentite
+ne, ne nun, ne dankon
+ĝis, adiaŭ, haltu, tio estas ĉio, nenio alia
+la, kaj, aŭ, en, de, al, por, pri, kun, kio, kiu, kiam, kie, kiel, kiom, kial, mi, min, mia, vi, ĝi, tio, tiu, estas, povas, volas, bonvolu, ĉu
+== la Latin
+Ignosce, non intellexi. Quaeso iterum conare.
+Quaeso dic numerum.
+Quaeso da inscriptionem electronicam rectam.
+Quaeso da numerum telephonicum rectum.
+Quaeso elige unum ex his.
+Quaeso responde ita aut non.
+Ita
+Non
+Nunc ad hoc respondere non possum.
+Nihil de hac re inveni.
+Te cum ministro nostro coniungo…
+Scribe nuntium
+Mitte
+Tange ut loquaris
+Loquere…
+Momentum…
+Loquitur
+Non bene audivi. Quaeso repete.
+Microphonum praesto non est.
+Vocem extingue
+Vocem accende
+Incipe denuo
+Lingua
+Claude
+Fontes
+Tange ut incipias
+Hoc colloquium finitum est.
+Conexio amissa. Iterum conectitur…
+Quaeso da diem, exempli gratia 25 Decembris.
+Quaeso da horam, exempli gratia 15:30.
+Quaeso mitte imaginem aut plicam.
+Praetermitte
+Adde plicam
+Estne hoc utile?
+Gratias!
+Estne hoc rectum?
+Quid mutem?
+Serva colloquium
+Factum
+ita, certe, sic, bene, recte, sane
+non, minime, nondum
+vale, siste, satis, nihil aliud
+et, aut, in, ad, de, cum, quid, quis, quae, quod, quando, ubi, quomodo, quantum, quot, cur, ego, mihi, meus, tu, hoc, hic, id, est, sunt, possum, volo, quaeso
+== ht Haitian Creole
+Padon, mwen pa konprann. Tanpri eseye ankò.
+Tanpri di yon nimewo.
+Tanpri bay yon adrès imèl ki bon.
+Tanpri bay yon nimewo telefòn ki bon.
+Tanpri chwazi youn nan sa yo.
+Tanpri reponn wi oswa non.
+Wi
+Non
+Mwen pa ka reponn sa kounye a.
+Mwen pa jwenn anyen sou sa.
+M ap konekte w ak yon anplwaye…
+Ekri yon mesaj
+Voye
+Peze pou pale
+Ale…
+Yon ti moman…
+Ap pale
+Mwen pa tande byen. Tanpri repete.
+Mikwo a pa disponib.
+Fèmen vwa a
+Limen vwa a
+Rekòmanse
+Lang
+Fèmen
+Sous
+Peze pou kòmanse
+Konvèsasyon sa a fini.
+Koneksyon an pèdi. Ap rekonekte…
+Tanpri bay yon dat, tankou 25 desanm.
+Tanpri bay yon lè, tankou 3:30.
+Tanpri voye yon foto oswa yon fichye.
+Sote
+Ajoute yon fichye
+Èske sa te itil?
+Mèsi!
+Èske sa kòrèk?
+Kisa pou m chanje?
+Anrejistre konvèsasyon an
+Fini
+wi, dakò, oke, byen sou, kòrèk
+non, pa kounye a, non mèsi
+orevwa, kanpe, se tout, pa gen lòt bagay
+la, a, an, ak, oswa, nan, sou, pou, ki, kisa, kilè, ki kote, kijan, konbyen, poukisa, kiyès, mwen, m, ou, w, sa, gen, ka, vle, tanpri, èske

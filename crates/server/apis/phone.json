@@ -1,0 +1,10 @@
+{
+  "id": "phone", "kind": "channel", "name": "Phone calls (Asterisk)",
+  "about": "Lets an Asterisk phone exchange send calls to this bot. Extensions and softphones work offline; a real number needs a SIP line from a telecom provider. Needs speech-to-text and text-to-speech.",
+  "docs": "https://docs.asterisk.org/Configuration/Channel-Drivers/AudioSocket/",
+  "fields": [
+    { "key": "callId", "label": "Call ID for the dialplan", "generate": "uuid" },
+    { "key": "lang", "label": "Language (code)", "value": "" },
+    { "key": "silence", "label": "End of speech after (ms)", "value": "700" }
+  ]
+}

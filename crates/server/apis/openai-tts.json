@@ -1,0 +1,15 @@
+{
+  "id": "openai-tts", "kind": "tts", "name": "OpenAI-style voice server",
+  "about": "For Kokoro-FastAPI, LocalAI and other servers with an OpenAI-style speech address.", "docs": "",
+  "fields": [
+    { "key": "url", "label": "Address", "value": "http://127.0.0.1:8179/v1" },
+    { "key": "model", "label": "Model", "value": "tts-1" },
+    { "key": "key", "label": "API key", "secret": true }
+  ],
+  "calls": {
+    "speak": {
+      "url": "{{url}}/audio/speech", "timeout": 60, "headers": { "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}" },
+      "body": { "model": "{{model}}", "input": "=text", "voice": "{{default(voice, lang)}}", "speed": "=speed", "language": "{{lang}}", "response_format": "wav" }
+    }
+  }
+}

@@ -1,0 +1,765 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Visit requests",
+  "about": "A web form for school groups. A colleague confirms or declines, and the school gets an email. In four languages.",
+  "needs": [
+   "mail?"
+  ],
+  "open": "runs/form"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Visit requests",
+  "description": "A web form for school groups. A colleague confirms or declines in the Inbox or by email, and the school hears of it. In four languages.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Visit requests",
+    "hi": "भ्रमण के अनुरोध",
+    "kn": "ಭೇಟಿ ಕೋರಿಕೆಗಳು",
+    "as": "ভ্ৰমণৰ অনুৰোধ"
+   },
+   "avatar": "📝",
+   "accent": "#3fb950"
+  },
+  "flows": {
+   "request": {
+    "name": "Request a visit",
+    "order": 1,
+    "about": "Checks a request, has a colleague decide, and tells the school.",
+    "inputs": [
+     {
+      "name": "school",
+      "about": "The name of the school",
+      "needed": true,
+      "label": {
+       "en": "Name of the school",
+       "hi": "विद्यालय का नाम",
+       "kn": "ಶಾಲೆಯ ಹೆಸರು",
+       "as": "বিদ্যালয়ৰ নাম"
+      }
+     },
+     {
+      "name": "contact",
+      "about": "The name of the teacher",
+      "needed": true,
+      "label": {
+       "en": "Your name",
+       "hi": "आपका नाम",
+       "kn": "ನಿಮ್ಮ ಹೆಸರು",
+       "as": "আপোনাৰ নাম"
+      }
+     },
+     {
+      "name": "email",
+      "about": "Where the answer goes",
+      "kind": "email",
+      "needed": true,
+      "label": {
+       "en": "Email address",
+       "hi": "ईमेल पता",
+       "kn": "ಇಮೇಲ್ ವಿಳಾಸ",
+       "as": "ইমেইল ঠিকনা"
+      }
+     },
+     {
+      "name": "day",
+      "about": "The day of the visit",
+      "kind": "date",
+      "needed": true,
+      "label": {
+       "en": "When would you like to come?",
+       "hi": "आप कब आना चाहेंगे?",
+       "kn": "ನೀವು ಯಾವಾಗ ಬರಲು ಬಯಸುತ್ತೀರಿ?",
+       "as": "আপুনি কেতিয়া আহিব বিচাৰে?"
+      }
+     },
+     {
+      "name": "pupils",
+      "about": "How many pupils come",
+      "kind": "number",
+      "needed": true,
+      "label": {
+       "en": "How many pupils?",
+       "hi": "कितने विद्यार्थी?",
+       "kn": "ಎಷ್ಟು ವಿದ್ಯಾರ್ಥಿಗಳು?",
+       "as": "কিমানজন ছাত্ৰ-ছাত্ৰী?"
+      }
+     },
+     {
+      "name": "class",
+      "about": "Which classes",
+      "kind": "choice",
+      "needed": true,
+      "options": [
+       "1 to 5",
+       "6 to 8",
+       "9 to 12"
+      ],
+      "label": {
+       "en": "Classes",
+       "hi": "कक्षाएँ",
+       "kn": "ತರಗತಿಗಳು",
+       "as": "শ্ৰেণী"
+      },
+      "names": [
+       {
+        "en": "1 to 5",
+        "hi": "1 से 5",
+        "kn": "1 ರಿಂದ 5",
+        "as": "১ৰ পৰা ৫"
+       },
+       {
+        "en": "6 to 8",
+        "hi": "6 से 8",
+        "kn": "6 ರಿಂದ 8",
+        "as": "৬ৰ পৰা ৮"
+       },
+       {
+        "en": "9 to 12",
+        "hi": "9 से 12",
+        "kn": "9 ರಿಂದ 12",
+        "as": "৯ৰ পৰা ১২"
+       }
+      ]
+     },
+     {
+      "name": "wishes",
+      "about": "Anything else",
+      "kind": "long",
+      "label": {
+       "en": "Anything we should know?",
+       "hi": "कुछ और जो हमें पता होना चाहिए?",
+       "kn": "ನಮಗೆ ತಿಳಿದಿರಬೇಕಾದ ಬೇರೆ ವಿಷಯ?",
+       "as": "আমি জনা উচিত আন কিবা কথা?"
+      }
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 20,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "Would your class like to visit us? Please fill in the form on our website.",
+       "hi": "क्या आपकी कक्षा हमारे यहाँ आना चाहेगी? कृपया हमारी वेबसाइट पर फ़ॉर्म भरें।",
+       "kn": "ನಿಮ್ಮ ತರಗತಿ ನಮ್ಮಲ್ಲಿಗೆ ಬರಲು ಬಯಸುತ್ತದೆಯೇ? ದಯವಿಟ್ಟು ನಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿರುವ ಅರ್ಜಿಯನ್ನು ತುಂಬಿ.",
+       "as": "আপোনাৰ শ্ৰেণীয়ে আমাৰ ইয়ালৈ আহিব বিচাৰে নেকি? অনুগ্ৰহ কৰি আমাৰ ৱেবছাইটৰ প্ৰপত্ৰখন পূৰণ কৰক।"
+      }
+     ]
+    }
+   },
+   "r0": {
+    "id": "r0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 220,
+    "data": {},
+    "flow": "request"
+   },
+   "r_taken": {
+    "id": "r_taken",
+    "type": "table",
+    "title": "Who comes that day",
+    "x": 320,
+    "y": 200,
+    "data": {
+     "table": "visits",
+     "op": "find",
+     "filters": [
+      {
+       "column": "day",
+       "is": "is",
+       "value": "{{day}}"
+      },
+      {
+       "column": "state",
+       "is": "is",
+       "value": "confirmed"
+      }
+     ],
+     "top": 1000,
+     "var": "taken"
+    },
+    "flow": "request"
+   },
+   "r_free": {
+    "id": "r_free",
+    "type": "set",
+    "title": "Places left",
+    "x": 660,
+    "y": 200,
+    "data": {
+     "items": [
+      {
+       "var": "free",
+       "value": "=160 - sum(taken, \"pupils\")"
+      }
+     ]
+    },
+    "flow": "request"
+   },
+   "r_fits": {
+    "id": "r_fits",
+    "type": "condition",
+    "title": "Do they fit in?",
+    "x": 980,
+    "y": 220,
+    "data": {
+     "branches": [
+      {
+       "id": "no",
+       "label": "The day is full",
+       "expr": "pupils > free"
+      }
+     ]
+    },
+    "flow": "request"
+   },
+   "r_ask": {
+    "id": "r_ask",
+    "type": "approve",
+    "title": "May they come?",
+    "x": 1300,
+    "y": 260,
+    "data": {
+     "title": "{{school}}, {{pupils}} pupils",
+     "text": "On {{format(day, \"EEEE d MMMM yyyy\")}}, classes {{class}}. {{free}} of 160 places are left.\n\n{{contact}}, {{email}}\n{{wishes}}",
+     "fields": [
+      {
+       "id": "g",
+       "var": "guide",
+       "label": {
+        "en": "Who shows them around?"
+       },
+       "text": {
+        "en": ""
+       },
+       "expect": "text",
+       "optional": true
+      }
+     ],
+     "ways": [
+      {
+       "id": "yes",
+       "name": "Confirm"
+      },
+      {
+       "id": "no",
+       "name": "Decline"
+      }
+     ],
+     "wait": 3,
+     "unit": "days",
+     "var": "decision",
+     "mail": ""
+    },
+    "flow": "request"
+   },
+   "r_save": {
+    "id": "r_save",
+    "type": "table",
+    "title": "Write it down",
+    "x": 1640,
+    "y": 180,
+    "data": {
+     "table": "visits",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "{{day}}"
+      },
+      {
+       "var": "school",
+       "value": "{{school}}"
+      },
+      {
+       "var": "pupils",
+       "value": "=pupils"
+      },
+      {
+       "var": "class",
+       "value": "{{class}}"
+      },
+      {
+       "var": "contact",
+       "value": "{{contact}}"
+      },
+      {
+       "var": "email",
+       "value": "{{email}}"
+      },
+      {
+       "var": "state",
+       "value": "confirmed"
+      },
+      {
+       "var": "note",
+       "value": "{{guide}}"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "request"
+   },
+   "r_mail": {
+    "id": "r_mail",
+    "type": "email",
+    "title": "Tell the school",
+    "x": 1960,
+    "y": 260,
+    "data": {
+     "to": "{{email}}",
+     "subject": {
+      "en": "Your visit is confirmed",
+      "hi": "आपकी यात्रा की पुष्टि हो गई है",
+      "kn": "ನಿಮ್ಮ ಭೇಟಿ ದೃಢಪಟ್ಟಿದೆ",
+      "as": "আপোনাৰ ভ্ৰমণ নিশ্চিত কৰা হৈছে"
+     },
+     "text": {
+      "en": "Dear {{contact}},\n\nwe look forward to seeing {{pupils}} pupils of {{school}} on {{format(day, \"d MMMM yyyy\")}}. Your number is {{row.id}}. Please bring one teacher for every 15 pupils, and be there ten minutes before your time.\n\nRiverside Science Centre",
+      "hi": "प्रिय {{contact}},\n\n{{day}} को {{school}} के {{pupils}} विद्यार्थियों का हम स्वागत करेंगे। आपका नंबर {{row.id}} है। कृपया हर 15 विद्यार्थियों पर एक शिक्षक लाएँ और दस मिनट पहले पहुँचें।\n\nरिवरसाइड विज्ञान केंद्र",
+      "kn": "ಪ್ರಿಯ {{contact}},\n\n{{day}} ರಂದು {{school}} ನ {{pupils}} ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಸ್ವಾಗತಿಸಲು ನಾವು ಕಾತರರಾಗಿದ್ದೇವೆ. ನಿಮ್ಮ ಸಂಖ್ಯೆ {{row.id}}. ದಯವಿಟ್ಟು ಪ್ರತಿ 15 ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಒಬ್ಬ ಶಿಕ್ಷಕರನ್ನು ಕರೆತನ್ನಿ ಮತ್ತು ಹತ್ತು ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಬನ್ನಿ.\n\nರಿವರ್‌ಸೈಡ್ ವಿಜ್ಞಾನ ಕೇಂದ್ರ",
+      "as": "প্ৰিয় {{contact}},\n\n{{day}} তাৰিখে {{school}}ৰ {{pupils}} জন ছাত্ৰ-ছাত্ৰীক আমি আদৰিবলৈ সাজু। আপোনাৰ নম্বৰ {{row.id}}। অনুগ্ৰহ কৰি প্ৰতি ১৫ জন ছাত্ৰ-ছাত্ৰীৰ বাবে এজন শিক্ষক আনিব আৰু দহ মিনিট আগতে আহিব।\n\nৰিভাৰচাইড বিজ্ঞান কেন্দ্ৰ"
+     }
+    },
+    "flow": "request"
+   },
+   "r_done": {
+    "id": "r_done",
+    "type": "set",
+    "title": "",
+    "x": 2280,
+    "y": 240,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={state: \"confirmed\", number: row.id, day: day, school: school}"
+      }
+     ]
+    },
+    "flow": "request"
+   },
+   "r_full": {
+    "id": "r_full",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 120,
+    "data": {
+     "items": [
+      {
+       "var": "reason",
+       "value": "={full: \"That day is full. Please choose another one.\"}.full"
+      }
+     ]
+    },
+    "flow": "request"
+   },
+   "r_why": {
+    "id": "r_why",
+    "type": "set",
+    "title": "",
+    "x": 1640,
+    "y": 340,
+    "data": {
+     "items": [
+      {
+       "var": "reason",
+       "value": "=decision.note || \"We can't take a group on that day.\""
+      }
+     ]
+    },
+    "flow": "request"
+   },
+   "r_nobody": {
+    "id": "r_nobody",
+    "type": "end",
+    "title": "",
+    "x": 1640,
+    "y": 480,
+    "data": {
+     "failed": "Nobody decided about {{school}} on {{day}} within three days."
+    },
+    "flow": "request"
+   },
+   "r_sorry": {
+    "id": "r_sorry",
+    "type": "email",
+    "title": "Tell the school",
+    "x": 1640,
+    "y": 0,
+    "data": {
+     "to": "{{email}}",
+     "subject": {
+      "en": "About your visit",
+      "hi": "आपकी यात्रा के बारे में",
+      "kn": "ನಿಮ್ಮ ಭೇಟಿಯ ಬಗ್ಗೆ",
+      "as": "আপোনাৰ ভ্ৰমণৰ বিষয়ে"
+     },
+     "text": {
+      "en": "Dear {{contact}},\n\nunfortunately we can't receive you on {{format(day, \"d MMMM yyyy\")}}. {{reason}}\n\nRiverside Science Centre",
+      "hi": "प्रिय {{contact}},\n\nखेद है कि हम {{day}} को आपका स्वागत नहीं कर सकते। {{reason}}\n\nरिवरसाइड विज्ञान केंद्र",
+      "kn": "ಪ್ರಿಯ {{contact}},\n\nಕ್ಷಮಿಸಿ, {{day}} ರಂದು ನಾವು ನಿಮ್ಮನ್ನು ಸ್ವಾಗತಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. {{reason}}\n\nರಿವರ್‌ಸೈಡ್ ವಿಜ್ಞಾನ ಕೇಂದ್ರ",
+      "as": "প্ৰিয় {{contact}},\n\nদুঃখিত, {{day}} তাৰিখে আমি আপোনাক আদৰিব নোৱাৰিম। {{reason}}\n\nৰিভাৰচাইড বিজ্ঞান কেন্দ্ৰ"
+     }
+    },
+    "flow": "request"
+   },
+   "r_no": {
+    "id": "r_no",
+    "type": "set",
+    "title": "",
+    "x": 1960,
+    "y": 120,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={state: \"declined\", reason: reason, day: day, school: school}"
+      }
+     ]
+    },
+    "flow": "request"
+   },
+   "r_end": {
+    "id": "r_end",
+    "type": "end",
+    "title": "",
+    "x": 2280,
+    "y": 180,
+    "data": {},
+    "flow": "request"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "r0",
+    "port": "next",
+    "to": "r_taken"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "r_taken",
+    "port": "next",
+    "to": "r_free"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "r_free",
+    "port": "next",
+    "to": "r_fits"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "r_taken",
+    "port": "else",
+    "to": "r_free"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "r_fits",
+    "port": "else",
+    "to": "r_ask"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "r_ask",
+    "port": "yes",
+    "to": "r_save"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "r_save",
+    "port": "next",
+    "to": "r_mail"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "r_mail",
+    "port": "next",
+    "to": "r_done"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "r_done",
+    "port": "next",
+    "to": "r_end"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "r_mail",
+    "port": "else",
+    "to": "r_done"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "r_fits",
+    "port": "no",
+    "to": "r_full"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "r_full",
+    "port": "next",
+    "to": "r_sorry"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "r_ask",
+    "port": "no",
+    "to": "r_why"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "r_why",
+    "port": "next",
+    "to": "r_sorry"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "r_sorry",
+    "port": "next",
+    "to": "r_no"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "r_no",
+    "port": "next",
+    "to": "r_end"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "r_sorry",
+    "port": "else",
+    "to": "r_no"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "r_ask",
+    "port": "else",
+    "to": "r_nobody"
+   }
+  },
+  "routines": {
+   "form": {
+    "order": 0,
+    "on": true,
+    "name": "Request a visit",
+    "when": "form",
+    "flow": "request",
+    "open": true,
+    "reply": false,
+    "atOnce": 20,
+    "title": {
+     "en": "Visit us with your class",
+     "hi": "अपनी कक्षा के साथ आइए",
+     "kn": "ನಿಮ್ಮ ತರಗತಿಯೊಂದಿಗೆ ಬನ್ನಿ",
+     "as": "আপোনাৰ শ্ৰেণীৰ সৈতে আহক"
+    },
+    "text": {
+     "en": "Tell us when you would like to come. We answer by email within three days.",
+     "hi": "बताइए कि आप कब आना चाहेंगे। हम तीन दिनों के भीतर ईमेल से उत्तर देंगे।",
+     "kn": "ನೀವು ಯಾವಾಗ ಬರಲು ಬಯಸುತ್ತೀರಿ ಎಂದು ತಿಳಿಸಿ. ಮೂರು ದಿನಗಳೊಳಗೆ ಇಮೇಲ್ ಮೂಲಕ ಉತ್ತರಿಸುತ್ತೇವೆ.",
+     "as": "আপুনি কেতিয়া আহিব বিচাৰে জনাওক। আমি তিনি দিনৰ ভিতৰত ইমেইলেৰে উত্তৰ দিম।"
+    },
+    "button": {
+     "en": "Send the request",
+     "hi": "अनुरोध भेजें",
+     "kn": "ಕೋರಿಕೆ ಕಳುಹಿಸಿ",
+     "as": "অনুৰোধ পঠিয়াওক"
+    },
+    "done": {
+     "en": "Thank you, {{contact}}! We will write to {{email}}.",
+     "hi": "धन्यवाद, {{contact}}! हम {{email}} पर लिखेंगे।",
+     "kn": "ಧನ್ಯವಾದ, {{contact}}! ನಾವು {{email}} ಗೆ ಬರೆಯುತ್ತೇವೆ.",
+     "as": "ধন্যবাদ, {{contact}}! আমি {{email}} লৈ লিখিম।"
+    },
+    "sample": {
+     "body": {
+      "school": "Sunrise School",
+      "contact": "Meera Das",
+      "email": "meera@sunrise.example",
+      "day": "2031-06-13",
+      "pupils": 42,
+      "class": "6 to 8",
+      "wishes": "Two pupils use a wheelchair."
+     }
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "request",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### Visit requests\n**Try it:** open Automate, “Request a visit”, and press “Run it now”: it uses the example there. The request then waits in the Inbox, and in the run itself. Decide, and look at the table Visits.\n\n**For real:** publish the bot. The address of the form is in the same place; put it on your website, or behind a QR code.\n\n**What to look at:** the questions of the form are what this flow “needs to know”. Without a mail server (Settings, Email) everything else still works; only the emails are left out.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "A colleague confirms",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "step",
+        "value": "r_ask"
+       }
+      ]
+     },
+     {
+      "choose": "Confirm",
+      "expect": [
+       {
+        "kind": "result",
+        "value": "confirmed"
+       },
+       {
+        "kind": "says",
+        "value": "meera@sunrise.example: Your visit is confirmed"
+       }
+      ]
+     }
+    ],
+    "routine": "form"
+   },
+   "t2": {
+    "name": "A colleague declines",
+    "steps": [
+     {
+      "expect": []
+     },
+     {
+      "choose": "Decline",
+      "expect": [
+       {
+        "kind": "result",
+        "value": "declined"
+       },
+       {
+        "kind": "says",
+        "value": "About your visit"
+       }
+      ]
+     }
+    ],
+    "routine": "form"
+   },
+   "t3": {
+    "name": "A full day is refused at once",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "That day is full"
+       }
+      ]
+     }
+    ],
+    "routine": "form",
+    "event": {
+     "body": {
+      "school": "Sunrise School",
+      "contact": "Meera Das",
+      "email": "meera@sunrise.example",
+      "day": "2031-06-12",
+      "pupils": 42,
+      "class": "6 to 8",
+      "wishes": "Two pupils use a wheelchair."
+     }
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "visits",
+   "name": "Visits",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "school",
+     "kind": "text"
+    },
+    {
+     "name": "pupils",
+     "kind": "number"
+    },
+    {
+     "name": "class",
+     "kind": "text"
+    },
+    {
+     "name": "contact",
+     "kind": "text"
+    },
+    {
+     "name": "email",
+     "kind": "text"
+    },
+    {
+     "name": "state",
+     "kind": "text"
+    },
+    {
+     "name": "note",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "day": "2031-06-12",
+     "school": "Lakeside High School",
+     "pupils": 130,
+     "class": "6 to 8",
+     "contact": "R. Nair",
+     "email": "office@lakeside.example",
+     "state": "confirmed",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

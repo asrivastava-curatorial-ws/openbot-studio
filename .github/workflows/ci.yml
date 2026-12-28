@@ -1,0 +1,73 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Install what the desktop window needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf espeak-ng poppler-utils
+      - run: ./scripts/build.sh ui
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --exclude openbot-studio --all-targets -- -D warnings
+      - run: cargo test --workspace --exclude openbot-studio
+      - run: cargo build -p openbot-server
+      - name: Walk through the app in a browser
+        env:
+          OPENBOT_SHOTS: ${{ runner.temp }}
+        run: |
+          pip install --break-system-packages playwright
+          python3 tests/e2e.py
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/*.png
+          if-no-files-found: ignore
+
+  other-systems:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: ./scripts/build.sh ui
+      - run: cargo test --workspace --exclude openbot-studio

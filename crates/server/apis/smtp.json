@@ -1,0 +1,55 @@
+{
+  "id": "smtp",
+  "kind": "email",
+  "name": "Mail server (SMTP)",
+  "about": "Sends email from flows through any mail server, also one on your own network.",
+  "docs": "",
+  "fields": [
+    {
+      "key": "host",
+      "label": "Server",
+      "hint": "smtp.example.org",
+      "required": true
+    },
+    {
+      "key": "port",
+      "label": "Port",
+      "hint": "Empty uses the usual one"
+    },
+    {
+      "key": "security",
+      "label": "Encryption",
+      "value": "starttls",
+      "options": [
+        "starttls",
+        "tls",
+        "none"
+      ]
+    },
+    {
+      "key": "login",
+      "label": "Signs in with",
+      "value": "password",
+      "options": [
+        "password",
+        "token"
+      ]
+    },
+    {
+      "key": "user",
+      "label": "User name"
+    },
+    {
+      "key": "password",
+      "label": "Password",
+      "secret": true,
+      "hint": "Many services want an app password here. For a sign-in, choose which one"
+    },
+    {
+      "key": "from",
+      "label": "Sender",
+      "hint": "Museum <info@example.org>",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "signal",
+  "kind": "channel",
+  "name": "Signal",
+  "about": "Uses signal-cli-rest-api, a free program that you run beside OpenBot and link to a phone number. Signal has no official interface for bots.",
+  "docs": "https://github.com/bbernhard/signal-cli-rest-api",
+  "fields": [
+    {
+      "key": "url",
+      "label": "Address",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "number",
+      "label": "The bot's phone number",
+      "hint": "+91…",
+      "required": true
+    }
+  ],
+  "markup": "plain",
+  "limit": 2000,
+  "read": {
+    "items": "js: (Array.isArray(body) ? body : []).map(x => x.envelope).filter(e => e && e.dataMessage && !e.dataMessage.groupInfo && (e.dataMessage.message || (e.dataMessage.attachments || []).length))",
+    "id": "item.timestamp",
+    "peer": "default(item.sourceNumber, item.source)",
+    "name": "item.sourceName",
+    "text": "item.dataMessage.message",
+    "voice": "js: (a => a && (a.contentType || '').startsWith('audio/') ? a.id : null)((item.dataMessage.attachments || [])[0])",
+    "file": "js: (a => a && !(a.contentType || '').startsWith('audio/') ? a.id : null)((item.dataMessage.attachments || [])[0])",
+    "fileName": "item.dataMessage.attachments[0].filename"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/v1/about",
+      "read": {
+        "name": "number"
+      }
+    },
+    "poll": {
+      "method": "GET",
+      "url": "{{url}}/v1/receive/{{encode(number)}}?timeout=20",
+      "timeout": 45
+    },
+    "typing": {
+      "method": "PUT",
+      "url": "{{url}}/v1/typing-indicator/{{encode(number)}}",
+      "body": {
+        "recipient": "{{peer}}"
+      }
+    },
+    "text": {
+      "url": "{{url}}/v2/send",
+      "body": {
+        "message": "=text",
+        "number": "{{number}}",
+        "recipients": [
+          "{{peer}}"
+        ]
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{url}}/v1/attachments/{{media}}"
+    }
+  }
+}

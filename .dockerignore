@@ -1,0 +1,6 @@
+.git
+target
+ui/node_modules
+ui/dist
+src-tauri/binaries
+*.tar.bz2

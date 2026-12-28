@@ -1,0 +1,47 @@
+# OpenBot on your own server, with automatic HTTPS.
+#   1. Point your domain at this server and set DOMAIN in .env
+#   2. docker compose up -d
+services:
+  openbot:
+    image: ghcr.io/asrivastava-curatorial-ws/openbot-server:{version}
+    restart: unless-stopped
+    environment:
+      OPENBOT_HOST: 0.0.0.0
+      OPENBOT_PUBLIC_ONLY: "1"
+      OPENBOT_TRUST_PROXY: "1"
+      OPENBOT_ADDRESS: https://${DOMAIN}
+      OPENBOT_STUDIO: 0.0.0.0:7789
+      OPENBOT_BOTS: /bots
+      OPENBOT_DATA: /data
+      OPENBOT_DEPLOY_TOKEN: ${OPENBOT_DEPLOY_TOKEN}
+    volumes:
+      - openbot:/data
+      - ./bots:/bots:ro
+    # Only Caddy can reach the bots, and only this server itself the studio.
+    expose: ["7788"]
+    ports: ["127.0.0.1:7789:7789"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  caddy:
+    image: docker.io/library/caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [openbot]
+
+  # An AI model on this server, for agents and AI replies: docker compose --profile ai up -d
+  ollama:
+    image: docker.io/ollama/ollama
+    profiles: [ai]
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  openbot:
+  caddy:
+  ollama:

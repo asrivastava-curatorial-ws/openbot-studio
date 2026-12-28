@@ -1,0 +1,63 @@
+{
+  "id": "gemini", "kind": "chat", "name": "Google Gemini",
+  "about": "Gemini models from Google. What visitors write leaves this computer.", "docs": "https://ai.google.dev/api/generate-content",
+  "fields": [
+    { "key": "key", "label": "API key", "secret": true, "required": true },
+    { "key": "model", "label": "Model", "pick": "models", "required": true },
+    { "key": "embedModel", "label": "Embedding model", "pick": "models" },
+    { "key": "version", "label": "API version", "value": "v1beta" },
+    { "key": "url", "label": "Address", "value": "https://generativelanguage.googleapis.com" }
+  ],
+  "calls": {
+    "models": { "method": "GET", "url": "{{url}}/{{version}}/models?pageSize=200", "timeout": 10, "headers": { "x-goog-api-key": "{{key}}" }, "read": { "list": "map(each(response, \"models.*.name\"), \"replace(it, 'models/', '')\")" } },
+    "chat": {
+      "url": "{{url}}/{{version}}/models/{{model}}:streamGenerateContent?alt=sse", "timeout": 300, "stream": "sse", "headers": { "x-goog-api-key": "{{key}}" },
+      "body": {
+        "systemInstruction": { "$if": "system", "$then": { "parts": [{ "text": "=system" }] } },
+        "contents": {
+          "$each": "turns",
+          "$do": {
+            "role": "=if(it.role == \"assistant\", \"model\", \"user\")",
+            "parts": {
+              "$if": "it.role == \"tools\"",
+              "$then": {
+                "$each": "it.results",
+                "$do": { "functionResponse": { "name": "=it.name", "id": "=if(it.call, it.call, null)", "response": { "$if": "it.failed", "$then": { "error": "=it.text" }, "$else": { "output": "=it.text" } } } }
+              },
+              "$else": {
+                "$if": "it.keep",
+                "$then": "=it.keep",
+                "$else": {
+                  "$flat": [
+                    { "$if": "it.text", "$then": { "text": "=it.text" } },
+                    { "$each": "it.pictures", "$do": { "inlineData": { "mimeType": "=it.mime", "data": "=it.data" } } },
+                    { "$each": "it.calls", "$do": { "functionCall": { "name": "=it.name", "args": "=it.input", "id": "=if(it.id, it.id, null)" } } }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tools": { "$if": "tools", "$then": [{ "functionDeclarations": { "$each": "tools", "$do": { "name": "=it.name", "description": "=it.about", "parametersJsonSchema": "=it.schema" } } }] },
+        "toolConfig": { "$if": "tools and answer", "$then": { "functionCallingConfig": { "mode": "NONE" } } },
+        "generationConfig": {
+          "temperature": "=temperature", "maxOutputTokens": "=maxTokens",
+          "responseMimeType": "=if(schema, \"application/json\", null)", "responseJsonSchema": "=schema"
+        }
+      },
+      "read": {
+        "delta": "join(map(filter(chunk.candidates[0].content.parts, \"not it.thought\"), \"it.text\"), \"\")",
+        "error": "default(chunk.error.message, if(chunk.promptFeedback.blockReason, \"the question was blocked: \" + chunk.promptFeedback.blockReason, null))",
+        "keep": "chunk.candidates[0].content.parts",
+        "calls": "filter(chunk.candidates[0].content.parts, \"it.functionCall\")", "callName": "it.functionCall.name", "callInput": "it.functionCall.args", "callId": "it.functionCall.id",
+        "cut": "chunk.candidates[0].finishReason == \"MAX_TOKENS\"",
+        "tokensIn": "chunk.usageMetadata.promptTokenCount", "tokensOut": "number(default(chunk.usageMetadata.candidatesTokenCount, 0)) + number(default(chunk.usageMetadata.thoughtsTokenCount, 0))"
+      }
+    },
+    "embed": {
+      "url": "{{url}}/{{version}}/models/{{embedModel}}:batchEmbedContents", "timeout": 120, "headers": { "x-goog-api-key": "{{key}}" },
+      "body": { "requests": { "$each": "texts", "$do": { "model": "models/{{embedModel}}", "content": { "parts": [{ "text": "=it" }] } } } },
+      "read": { "vectors": "each(response, \"embeddings.*.values\")" }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "line",
+  "kind": "channel",
+  "name": "LINE",
+  "about": "Create a Messaging API channel in the LINE Developers console and paste the webhook address shown here. Needs this server on a public HTTPS address.",
+  "docs": "https://developers.line.biz/en/reference/messaging-api/",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Channel access token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "channelSecret",
+      "label": "Channel secret",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://api.line.me"
+    }
+  ],
+  "markup": "plain",
+  "limit": 5000,
+  "webhook": {
+    "signature": {
+      "header": "x-line-signature",
+      "secret": "{{channelSecret}}",
+      "encoding": "base64"
+    }
+  },
+  "read": {
+    "items": "js: (body.events || []).filter(e => ['message', 'postback', 'follow'].includes(e.type) && e.source)",
+    "id": "item.webhookEventId",
+    "peer": "default(default(item.source.groupId, item.source.roomId), item.source.userId)",
+    "text": "item.message.text",
+    "choice": "item.postback.data",
+    "start": "item.type == \"follow\"",
+    "voice": "if(item.message.type == \"audio\", item.message.id, null)",
+    "file": "js: ['image', 'video', 'file'].includes((item.message || {}).type) ? item.message.id : null",
+    "fileName": "item.message.fileName",
+    "lat": "item.message.latitude",
+    "lon": "item.message.longitude",
+    "reply": "item.replyToken"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/v2/bot/info",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "name": "response.displayName"
+      }
+    },
+    "text": {
+      "collect": {
+        "type": "text",
+        "text": "=text"
+      }
+    },
+    "choices": {
+      "max": 13,
+      "collect": {
+        "type": "text",
+        "text": "=text",
+        "quickReply": {
+          "items": {
+            "$each": "choices",
+            "$do": {
+              "type": "action",
+              "action": {
+                "type": "postback",
+                "label": "{{cut(it.label, 20)}}",
+                "data": "{{it.id}}",
+                "displayText": "{{it.label}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "when": "fileUrl",
+      "collect": {
+        "type": "image",
+        "originalContentUrl": "{{fileUrl}}",
+        "previewImageUrl": "{{fileUrl}}"
+      }
+    },
+    "respond": {
+      "when": "first and reply",
+      "url": "{{url}}/v2/bot/message/reply",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "replyToken": "{{reply}}",
+        "messages": "=messages"
+      }
+    },
+    "send": {
+      "max": 5,
+      "url": "{{url}}/v2/bot/message/push",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "to": "{{peer}}",
+        "messages": "=messages"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "https://api-data.line.me/v2/bot/message/{{media}}/content",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      }
+    }
+  }
+}

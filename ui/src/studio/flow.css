@@ -1,0 +1,91 @@
+.flow { position: relative; height: 100%; overflow: hidden; touch-action: none; cursor: grab; background: var(--deep) radial-gradient(circle, #21262d 1px, transparent 1.2px); user-select: none; }
+.flow.panning { cursor: grabbing; }
+.world { position: absolute; transform-origin: 0 0; }
+.wires { position: absolute; overflow: visible; width: 1px; height: 1px; }
+.wires path { fill: none; }
+.wires .hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
+.wires .line { stroke: #484f58; stroke-width: 2; pointer-events: none; }
+.wires .back .line { stroke: #30363d; }
+.wires g:hover .line { stroke: var(--c); }
+.wires .on .line { stroke: var(--blue); stroke-width: 3; }
+.wires .cable { stroke: var(--blue); stroke-dasharray: 6 5; }
+.wires .went .line { stroke: color-mix(in srgb, var(--green) 65%, var(--line)); stroke-width: 2.5; }
+/* The wire a test conversation has just travelled along. */
+.wires .hot .line { stroke: var(--c); stroke-width: 3; stroke-dasharray: 10 8; animation: ob-run 0.5s linear 4; filter: drop-shadow(0 0 5px var(--c)); }
+@keyframes ob-run { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+
+.step { position: absolute; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); cursor: pointer; font-size: 12px; line-height: 1.45; }
+.step:hover { border-color: #6e7681; }
+.step.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.step.active { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+.step .head { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; }
+.step .head svg { flex: none; }
+.step .text { height: 34px; line-height: 17px; margin-bottom: 6px; padding: 0 10px; color: var(--dim); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.step .port { position: relative; height: 25px; display: flex; align-items: center; justify-content: flex-end; padding: 0 14px 0 26px; }
+.step .head + .port, .step .text + .port { border-top: 1px solid var(--soft); }
+.step .port.quiet { color: var(--dim); }
+.step .port i { position: absolute; right: -8px; width: 15px; height: 15px; border: 3px solid var(--raised); border-radius: 50%; background: #6e7681; cursor: crosshair; }
+.step .port i::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.step .port i.used { background: var(--c); }
+.step .port i:hover { background: var(--blue); transform: scale(1.25); }
+.step .in { position: absolute; left: -5px; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: #6e7681; border: 2px solid var(--deep); box-sizing: content-box; margin-left: -2px; }
+.step .flag { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+.step .flag.bad { background: var(--red); }
+.step .who { width: 18px; height: 18px; border-radius: 50%; background: var(--purple); color: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; }
+.step.off { opacity: 0.5; border-style: dashed; }
+.step .went { flex: none; padding: 0 6px; border-radius: 9px; background: #3fb95026; color: #7ee787; font-size: 11px; line-height: 17px; }
+.step .went.bad { background: #f8514926; color: #ffa198; }
+.band { position: absolute; border: 1px solid var(--blue); background: #2f81f722; pointer-events: none; }
+.flow .tools { position: absolute; top: 10px; display: flex; align-items: center; gap: 6px; cursor: default; }
+.flow .tools.left { left: 10px; }
+.flow .tools.right { right: 10px; }
+.flow .zoom { min-width: 4ch; text-align: center; }
+.flow .tools .btn { box-shadow: 0 2px 8px #0006; }
+
+.step.stopped { border-color: var(--amber); box-shadow: 0 0 0 3px #d2992259; }
+.step .stop { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 4px; background: var(--red); border: 2px solid var(--deep); }
+.step .visits, .step .remark { display: inline-flex; align-items: center; gap: 3px; flex: none; padding: 0 6px; border-radius: 9px; font-size: 11px; line-height: 17px; background: var(--soft); color: var(--ink); }
+.step .remark { background: #a371f733; color: #d2b8ff; }
+.wires .counted .line { stroke: var(--c); stroke-linecap: round; }
+.wires text { fill: var(--ink); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--deep); stroke-width: 4px; pointer-events: none; }
+
+.sticker { position: absolute; border-radius: 6px; background: color-mix(in srgb, var(--c) 14%, var(--bg)); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--bg)); cursor: move; font-size: 12.5px; }
+.sticker .words { height: 100%; padding: 9px 11px; overflow: hidden; line-height: 1.5; overflow-wrap: anywhere; }
+.sticker .words > div { min-height: .7em; }
+.sticker .words .item { padding-left: 14px; position: relative; }
+.sticker .words .item::before { content: attr(data-mark); position: absolute; left: 2px; }
+.sticker textarea { width: 100%; height: 100%; padding: 8px 10px; border: 0; background: none; resize: none; outline: none; cursor: text; }
+.sticker > i { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 55%, color-mix(in srgb, var(--c) 60%, transparent) 55%); border-bottom-right-radius: 5px; }
+.swab { width: 13px; height: 13px; border-radius: 4px; flex: none; }
+
+.minimap { position: absolute; right: 10px; bottom: 10px; width: 190px; height: 126px; border: 1px solid var(--line); border-radius: 8px; background: #0d1117e6; cursor: pointer; overflow: hidden; }
+.minimap svg { width: 100%; height: 100%; display: block; }
+.minimap .seen { fill: #2f81f71a; stroke: var(--blue); stroke-width: 1.5px; }
+.minimap .btn { position: absolute; right: 2px; top: 2px; width: 22px; min-height: 22px; height: 22px; }
+.minimap .btn svg { width: 13px; height: 13px; }
+.flow .tools.mapbutton { top: auto; bottom: 10px; right: 10px; }
+
+.addbox { position: fixed; z-index: 85; width: 300px; max-height: min(72vh, 620px); overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 10px 30px #000b; cursor: default; }
+.addbox .searchbox svg { left: 10px; top: 9px; }
+.addbox .searchbox .input { padding-left: 32px; min-height: 32px; }
+.addbox h3 { margin: 12px 4px 4px; color: var(--dim); font-weight: 500; font-size: 12px; }
+.addbox .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.addbox .kinds.one { grid-template-columns: 1fr; padding-top: 8px; }
+.addbox .kinds button { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 7px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 12px; cursor: pointer; }
+.addbox .kinds button svg { flex: none; }
+.addbox .kinds button:hover, .addbox .kinds button.on, .addbox .kinds button:focus-visible { background: #2f81f733; outline: none; }
+.addbox > .kinds > p { padding: 8px; }
+
+/* The list of flows */
+.flows { position: relative; }
+.flows > .btn { max-width: 240px; }
+.flowlist { position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: 300px; max-height: min(66vh, 560px); overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 10px 30px #000b; }
+.flowlist .item { display: flex; align-items: center; padding-right: 6px; border-radius: 6px; }
+.flowlist .item > button:first-child { flex: 1; min-width: 0; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 9px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.flowlist .item:hover { background: var(--hover); }
+.flowlist .item.on { background: #2f81f726; }
+.flowlist .btn { box-shadow: none; }
+.flowlist .item .btn { width: 26px; min-height: 26px; height: 26px; }
+.flowlist .item small { color: var(--dim); font-size: 11.5px; }
+.flowlist hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+@media (max-width: 860px) { .minimap { display: none; } .flow .tools.right .zoom { display: none; } .flow .tools { gap: 3px; } .flow .tools.right { top: auto; bottom: 10px; } }

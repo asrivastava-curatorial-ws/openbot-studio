@@ -1,0 +1,660 @@
+== ru Russian
+Извините, я не понял. Попробуйте ещё раз.
+Назовите, пожалуйста, число.
+Укажите правильный адрес электронной почты.
+Укажите правильный номер телефона.
+Выберите один из вариантов.
+Ответьте «да» или «нет».
+Да
+Нет
+Сейчас я не могу на это ответить.
+Я ничего об этом не нашёл.
+Соединяю вас с сотрудником…
+Напишите сообщение
+Отправить
+Нажмите, чтобы говорить
+Слушаю…
+Минутку…
+Говорю
+Я не расслышал. Повторите, пожалуйста.
+Микрофон недоступен.
+Выключить голос
+Включить голос
+Начать заново
+Язык
+Закрыть
+Источники
+Нажмите, чтобы начать
+Этот разговор завершён.
+Соединение потеряно. Подключаюсь снова…
+Назовите дату, например 25 декабря.
+Назовите время, например 15:30.
+Отправьте картинку или файл.
+Пропустить
+Прикрепить файл
+Это помогло?
+Спасибо!
+Всё верно?
+Что изменить?
+Сохранить разговор
+Готово
+да, ага, конечно, хорошо, ок, ладно, верно
+нет, не сейчас, нет спасибо, не надо
+до свидания, пока, стоп, это всё, больше ничего
+и, или, в, на, за, с, от, для, о, что, какой, какая, какие, когда, где, как, сколько, почему, кто, я, мне, мой, вы, это, есть, можно, хочу, пожалуйста, ли, у, вас
+== uk Ukrainian
+Вибачте, я не зрозумів. Спробуйте ще раз.
+Назвіть, будь ласка, число.
+Вкажіть правильну адресу електронної пошти.
+Вкажіть правильний номер телефону.
+Виберіть один із варіантів.
+Дайте відповідь «так» або «ні».
+Так
+Ні
+Зараз я не можу на це відповісти.
+Я нічого про це не знайшов.
+З'єдную вас із нашим працівником…
+Напишіть повідомлення
+Надіслати
+Торкніться, щоб говорити
+Слухаю…
+Хвилинку…
+Говорю
+Я не розчув. Повторіть, будь ласка.
+Мікрофон недоступний.
+Вимкнути голос
+Увімкнути голос
+Почати знову
+Мова
+Закрити
+Джерела
+Торкніться, щоб почати
+Цю розмову завершено.
+З'єднання втрачено. Підключаюся знову…
+Назвіть дату, наприклад 25 грудня.
+Назвіть час, наприклад 15:30.
+Надішліть зображення або файл.
+Пропустити
+Прикріпити файл
+Це допомогло?
+Дякую!
+Усе правильно?
+Що змінити?
+Зберегти розмову
+Готово
+так, ага, звичайно, добре, ок, гаразд, правильно
+ні, не зараз, ні дякую, не треба
+до побачення, бувайте, стоп, це все, більше нічого
+і, й, або, в, у, на, за, з, від, для, про, що, який, яка, які, коли, де, як, скільки, чому, хто, я, мені, мій, ви, це, є, можна, хочу, будь, ласка, чи, вас
+== be Belarusian
+Прабачце, я не зразумеў. Паспрабуйце яшчэ раз.
+Назавіце, калі ласка, лік.
+Укажыце правільны адрас электроннай пошты.
+Укажыце правільны нумар тэлефона.
+Выберыце адзін з варыянтаў.
+Адкажыце «так» або «не».
+Так
+Не
+Зараз я не магу на гэта адказаць.
+Я нічога пра гэта не знайшоў.
+Злучаю вас з нашым супрацоўнікам…
+Напішыце паведамленне
+Адправіць
+Націсніце, каб гаварыць
+Слухаю…
+Хвілінку…
+Гавару
+Я не расчуў. Паўтарыце, калі ласка.
+Мікрафон недаступны.
+Выключыць голас
+Уключыць голас
+Пачаць нанава
+Мова
+Закрыць
+Крыніцы
+Націсніце, каб пачаць
+Гэта размова завершана.
+Злучэнне страчана. Падключаюся зноў…
+Назавіце дату, напрыклад 25 снежня.
+Назавіце час, напрыклад 15:30.
+Дашліце малюнак або файл.
+Прапусціць
+Далучыць файл
+Гэта дапамагло?
+Дзякуй!
+Усё правільна?
+Што змяніць?
+Захаваць размову
+Гатова
+так, ага, вядома, добра, ок, правільна
+не, не цяпер, не дзякуй
+да пабачэння, стоп, гэта ўсё, больш нічога
+і, або, ў, у, на, за, з, ад, для, пра, што, які, якая, калі, дзе, як, колькі, чаму, хто, я, мне, мой, вы, гэта, ёсць, можна, хачу, ласка, ці, вас
+== et Estonian
+Vabandust, ma ei saanud aru. Proovige uuesti.
+Öelge palun arv.
+Palun andke kehtiv e-posti aadress.
+Palun andke kehtiv telefoninumber.
+Palun valige üks neist.
+Palun vastake jah või ei.
+Jah
+Ei
+Ma ei saa sellele praegu vastata.
+Ma ei leidnud selle kohta midagi.
+Ühendan teid meie töötajaga…
+Kirjutage sõnum
+Saada
+Puudutage rääkimiseks
+Kuulan…
+Üks hetk…
+Räägin
+Ma ei kuulnud selgelt. Palun korrake.
+Mikrofon pole saadaval.
+Lülita hääl välja
+Lülita hääl sisse
+Alusta uuesti
+Keel
+Sulge
+Allikad
+Puudutage alustamiseks
+See vestlus on lõppenud.
+Ühendus katkes. Ühendan uuesti…
+Palun öelge kuupäev, näiteks 25. detsember.
+Palun öelge kellaaeg, näiteks 15:30.
+Palun saatke pilt või fail.
+Jäta vahele
+Lisa fail
+Kas sellest oli abi?
+Aitäh!
+Kas see on õige?
+Mida ma muudan?
+Salvesta vestlus
+Valmis
+jah, jaa, muidugi, hea küll, ok, õige
+ei, mitte praegu, ei aitäh
+nägemist, stopp, see on kõik, ei midagi muud
+ja, või, on, mis, milline, millal, kus, kuidas, kui, palju, miks, kes, mina, ma, mulle, minu, teie, see, seda, saab, saan, tahan, palun, kas
+== lv Latvian
+Atvainojiet, es nesapratu. Mēģiniet vēlreiz.
+Lūdzu, nosauciet skaitli.
+Lūdzu, norādiet derīgu e-pasta adresi.
+Lūdzu, norādiet derīgu tālruņa numuru.
+Lūdzu, izvēlieties vienu no šiem.
+Lūdzu, atbildiet ar jā vai nē.
+Jā
+Nē
+Pašlaik nevaru uz to atbildēt.
+Es par to neko neatradu.
+Savienoju ar mūsu darbinieku…
+Rakstiet ziņojumu
+Sūtīt
+Pieskarieties, lai runātu
+Klausos…
+Vienu mirkli…
+Runāju
+Es skaidri nesadzirdēju. Lūdzu, atkārtojiet.
+Mikrofons nav pieejams.
+Izslēgt balsi
+Ieslēgt balsi
+Sākt no jauna
+Valoda
+Aizvērt
+Avoti
+Pieskarieties, lai sāktu
+Šī saruna ir beigusies.
+Savienojums zudis. Atjaunoju…
+Lūdzu, nosauciet datumu, piemēram, 25. decembris.
+Lūdzu, nosauciet laiku, piemēram, 15.30.
+Lūdzu, nosūtiet attēlu vai failu.
+Izlaist
+Pievienot failu
+Vai tas palīdzēja?
+Paldies!
+Vai tas ir pareizi?
+Ko man mainīt?
+Saglabāt sarunu
+Gatavs
+jā, protams, labi, ok, pareizi
+nē, ne tagad, nē paldies
+uz redzēšanos, beigt, stop, tas ir viss, neko citu
+un, vai, uz, ar, par, no, kas, kāds, kāda, kad, kur, kā, cik, kāpēc, es, man, mans, jūs, ir, tas, šis, varu, gribu, lūdzu
+== lt Lithuanian
+Atsiprašau, nesupratau. Bandykite dar kartą.
+Pasakykite skaičių.
+Nurodykite galiojantį el. pašto adresą.
+Nurodykite galiojantį telefono numerį.
+Pasirinkite vieną iš šių.
+Atsakykite taip arba ne.
+Taip
+Ne
+Dabar negaliu į tai atsakyti.
+Nieko apie tai neradau.
+Jungiu su mūsų darbuotoju…
+Rašykite žinutę
+Siųsti
+Palieskite ir kalbėkite
+Klausau…
+Akimirką…
+Kalbu
+Aiškiai neišgirdau. Pakartokite.
+Mikrofonas nepasiekiamas.
+Išjungti balsą
+Įjungti balsą
+Pradėti iš naujo
+Kalba
+Uždaryti
+Šaltiniai
+Palieskite, kad pradėtumėte
+Šis pokalbis baigtas.
+Ryšys nutrūko. Jungiamasi iš naujo…
+Nurodykite datą, pavyzdžiui, gruodžio 25 d.
+Nurodykite laiką, pavyzdžiui, 15:30.
+Atsiųskite paveikslėlį arba failą.
+Praleisti
+Pridėti failą
+Ar tai padėjo?
+Ačiū!
+Ar tai teisinga?
+Ką pakeisti?
+Išsaugoti pokalbį
+Atlikta
+taip, žinoma, gerai, ok, teisingai
+ne, ne dabar, ne ačiū
+viso gero, stop, baigti, tai viskas, nieko daugiau
+ir, ar, arba, į, su, apie, iš, kas, koks, kokia, kada, kur, kaip, kiek, kodėl, aš, man, mano, jūs, yra, tai, šis, galiu, noriu, prašau
+== sq Albanian
+Më falni, nuk e kuptova. Provoni përsëri.
+Ju lutem thoni një numër.
+Ju lutem jepni një adresë të vlefshme emaili.
+Ju lutem jepni një numër të vlefshëm telefoni.
+Ju lutem zgjidhni një nga këto.
+Ju lutem përgjigjuni po ose jo.
+Po
+Jo
+Tani nuk mund t'i përgjigjem kësaj.
+Nuk gjeta asgjë për këtë.
+Po ju lidh me stafin tonë…
+Shkruani një mesazh
+Dërgo
+Prekni për të folur
+Urdhëroni…
+Një moment…
+Po flas
+Nuk e dëgjova qartë. Ju lutem përsëriteni.
+Mikrofoni nuk është i disponueshëm.
+Fike zërin
+Ndize zërin
+Fillo përsëri
+Gjuha
+Mbyll
+Burimet
+Prekni për të filluar
+Kjo bisedë ka përfunduar.
+Lidhja u ndërpre. Po rilidhet…
+Ju lutem jepni një datë, p.sh. 25 dhjetor.
+Ju lutem jepni një orë, p.sh. 15:30.
+Ju lutem dërgoni një foto ose skedar.
+Kapërce
+Bashkëngjit skedar
+A ju ndihmoi kjo?
+Faleminderit!
+A është e saktë?
+Çfarë të ndryshoj?
+Ruaj bisedën
+U krye
+po, sigurisht, mirë, në rregull, ok, saktë
+jo, jo tani, jo faleminderit
+mirupafshim, ndalo, kaq ishte, asgjë tjetër
+dhe, ose, në, me, për, nga, një, çfarë, cili, cila, kur, ku, si, sa, pse, kush, unë, mua, im, ju, është, janë, kjo, ky, mund, dua, lutem
+== ca Catalan
+Ho sento, no ho he entès. Torneu-ho a provar.
+Digueu un número, si us plau.
+Indiqueu una adreça electrònica vàlida.
+Indiqueu un número de telèfon vàlid.
+Trieu una d'aquestes opcions.
+Responeu sí o no.
+Sí
+No
+Ara mateix no puc respondre això.
+No he trobat res sobre això.
+Us poso en contacte amb el nostre personal…
+Escriviu un missatge
+Envia
+Toqueu per parlar
+Digueu…
+Un moment…
+Parlant
+No ho he sentit bé. Repetiu-ho, si us plau.
+El micròfon no està disponible.
+Desactiva la veu
+Activa la veu
+Torna a començar
+Llengua
+Tanca
+Fonts
+Toqueu per començar
+Aquesta conversa ha acabat.
+Connexió perduda. Reconnectant…
+Indiqueu una data, per exemple 25 de desembre.
+Indiqueu una hora, per exemple 15:30.
+Envieu una imatge o un fitxer.
+Omet
+Adjunta un fitxer
+Us ha estat útil?
+Gràcies!
+És correcte?
+Què he de canviar?
+Desa la conversa
+Fet
+sí, si, és clar, d'acord, molt bé, ok, correcte
+no, ara no, no gràcies
+adéu, surt, para, això és tot, res més
+el, la, els, les, un, una, de, del, en, i, o, que, què, quin, quina, quan, on, com, quant, quanta, per, em, meu, meva, és, hi, ha, puc, vull, plau
+== gl Galician
+Sentímolo, non o entendín. Ténteo de novo.
+Diga un número, por favor.
+Indique un enderezo de correo válido.
+Indique un número de teléfono válido.
+Escolla unha destas opcións.
+Responda si ou non.
+Si
+Non
+Agora mesmo non podo responder a iso.
+Non atopei nada sobre iso.
+Póñoo en contacto co noso persoal…
+Escriba unha mensaxe
+Enviar
+Toque para falar
+Adiante…
+Un momento…
+Falando
+Non o oín ben. Repítao, por favor.
+O micrófono non está dispoñible.
+Desactivar a voz
+Activar a voz
+Comezar de novo
+Lingua
+Pechar
+Fontes
+Toque para comezar
+Esta conversa rematou.
+Conexión perdida. Reconectando…
+Indique unha data, por exemplo 25 de decembro.
+Indique unha hora, por exemplo 15:30.
+Envíe unha imaxe ou un ficheiro.
+Omitir
+Anexar un ficheiro
+Foi útil?
+Grazas!
+É correcto?
+Que debo cambiar?
+Gardar esta conversa
+Feito
+si, claro, de acordo, vale, ok, correcto
+non, agora non, non grazas
+adeus, saír, parar, iso é todo, nada máis
+o, a, os, as, un, unha, de, do, da, en, no, na, e, ou, que, cal, cando, onde, como, canto, canta, por, para, me, meu, miña, é, está, hai, podo, quero, favor
+== eu Basque
+Barkatu, ez dut ulertu. Saiatu berriro.
+Esan zenbaki bat, mesedez.
+Eman baliozko helbide elektroniko bat.
+Eman baliozko telefono-zenbaki bat.
+Aukeratu hauetako bat.
+Erantzun bai edo ez.
+Bai
+Ez
+Orain ezin dut hori erantzun.
+Ez dut horri buruz ezer aurkitu.
+Gure langileekin jartzen zaitut…
+Idatzi mezu bat
+Bidali
+Ukitu hitz egiteko
+Esan…
+Une bat…
+Hizketan
+Ez dut ondo entzun. Errepikatu, mesedez.
+Mikrofonoa ez dago erabilgarri.
+Isildu ahotsa
+Piztu ahotsa
+Hasi berriro
+Hizkuntza
+Itxi
+Iturriak
+Ukitu hasteko
+Elkarrizketa hau amaitu da.
+Konexioa galdu da. Berriro konektatzen…
+Eman data bat, adibidez abenduak 25.
+Eman ordu bat, adibidez 15:30.
+Bidali irudi bat edo fitxategi bat.
+Saltatu
+Erantsi fitxategia
+Lagungarria izan da?
+Eskerrik asko!
+Zuzena da?
+Zer aldatuko dut?
+Gorde elkarrizketa
+Eginda
+bai, noski, ados, ongi, ok, zuzena
+ez, orain ez, ez eskerrik asko
+agur, gelditu, hori da dena, besterik ez
+eta, edo, da, dira, zer, zein, noiz, non, nola, zenbat, zergatik, nor, nik, niri, nire, zu, hau, hori, dago, nahi, dut, daiteke, mesedez
+== cy Welsh
+Mae'n ddrwg gen i, doeddwn i ddim yn deall. Rhowch gynnig arall arni.
+Dywedwch rif, os gwelwch yn dda.
+Rhowch gyfeiriad e-bost dilys.
+Rhowch rif ffôn dilys.
+Dewiswch un o'r rhain.
+Atebwch ie neu na.
+Ie
+Na
+Alla i ddim ateb hynny ar hyn o bryd.
+Doedd dim byd am hynny.
+Yn eich cysylltu ag aelod o staff…
+Teipiwch neges
+Anfon
+Tapiwch i siarad
+Ewch ymlaen…
+Un eiliad…
+Yn siarad
+Chlywais i ddim yn glir. Dywedwch eto, os gwelwch yn dda.
+Dyw'r meicroffon ddim ar gael.
+Diffodd y llais
+Troi'r llais ymlaen
+Dechrau eto
+Iaith
+Cau
+Ffynonellau
+Cyffyrddwch i ddechrau
+Mae'r sgwrs hon ar ben.
+Collwyd y cysylltiad. Yn ailgysylltu…
+Rhowch ddyddiad, er enghraifft 25 Rhagfyr.
+Rhowch amser, er enghraifft 3:30 yp.
+Anfonwch lun neu ffeil.
+Hepgor
+Atodi ffeil
+Oedd hyn yn ddefnyddiol?
+Diolch!
+Ydy hyn yn gywir?
+Beth ddylwn i ei newid?
+Cadw'r sgwrs
+Wedi gorffen
+ie, ydy, oes, iawn, siŵr, ok, cywir
+na, nac ydy, nac oes, dim nawr, dim diolch
+hwyl, stop, dyna ni, dim byd arall
+y, yr, a, ac, neu, yn, ar, i, o, am, gyda, beth, pa, pryd, ble, sut, faint, pam, pwy, fi, fy, chi, eich, mae, hyn, hynny, os, gwelwch, dda
+== ga Irish
+Gabh mo leithscéal, níor thuig mé é sin. Bain triail eile as.
+Abair uimhir, le do thoil.
+Tabhair seoladh ríomhphoist bailí.
+Tabhair uimhir theileafóin bhailí.
+Roghnaigh ceann acu seo.
+Freagair tá nó níl.
+Tá
+Níl
+Ní féidir liom é sin a fhreagairt anois.
+Níor aimsigh mé aon rud faoi sin.
+Do do cheangal lenár bhfoireann…
+Scríobh teachtaireacht
+Seol
+Tapáil chun labhairt
+Ar aghaidh leat…
+Nóiméad amháin…
+Ag labhairt
+Níor chuala mé go soiléir. Abair arís é, le do thoil.
+Níl an micreafón ar fáil.
+Cas an guth as
+Cas an guth ar siúl
+Tosaigh arís
+Teanga
+Dún
+Foinsí
+Teagmhaigh chun tosú
+Tá an comhrá seo thart.
+Cailleadh an nasc. Ag athnascadh…
+Tabhair dáta, mar shampla 25 Nollaig.
+Tabhair am, mar shampla 3:30 i.n.
+Seol pictiúr nó comhad.
+Léim thar
+Ceangail comhad
+An raibh sé seo cabhrach?
+Go raibh maith agat!
+An bhfuil sé seo ceart?
+Cad ba cheart dom a athrú?
+Sábháil an comhrá
+Déanta
+tá, is ea, ceart go leor, cinnte, ok
+níl, ní hea, ní anois, níl go raibh maith agat
+slán, stad, sin é, dada eile
+an, na, agus, nó, i, ar, le, do, de, faoi, cad, cé, cén, cathain, cá, conas, mhéad, fáth, mé, mo, tú, sibh, tá, seo, sin, féidir, thoil
+== mt Maltese
+Skużani, ma fhimtx. Erġa' pprova.
+Jekk jogħġbok għid numru.
+Agħti indirizz tal-email validu.
+Agħti numru tat-telefon validu.
+Agħżel waħda minn dawn.
+Wieġeb iva jew le.
+Iva
+Le
+Bħalissa ma nistax nirrispondi dan.
+Ma sibt xejn dwar dan.
+Qed ngħaqqdek mal-istaff tagħna…
+Ikteb messaġġ
+Ibgħat
+Agħfas biex titkellem
+Kompli…
+Mument…
+Qed nitkellem
+Ma smajtx sew. Erġa' għidha.
+Il-mikrofonu mhux disponibbli.
+Itfi l-vuċi
+Ixgħel il-vuċi
+Ibda mill-ġdid
+Lingwa
+Agħlaq
+Sorsi
+Miss biex tibda
+Din il-konversazzjoni ntemmet.
+Il-konnessjoni ntilfet. Qed nerġa' nikkonnettja…
+Agħti data, pereżempju 25 ta' Diċembru.
+Agħti ħin, pereżempju 3:30 pm.
+Ibgħat stampa jew fajl.
+Aqbeż
+Ehmeż fajl
+Kien utli dan?
+Grazzi!
+Dan hu tajjeb?
+X'għandi nibdel?
+Issejvja l-konversazzjoni
+Lest
+iva, mela, tajjeb, ok, sewwa
+le, mhux issa, le grazzi
+saħħa, ieqaf, daqshekk, xejn iżjed
+il, l, u, jew, fi, fil, ta, tal, għal, x, xi, liema, meta, fejn, kif, kemm, għaliex, min, jien, tiegħi, int, hu, hi, dan, din, nista, rrid, jekk, jogħġbok
+== af Afrikaans
+Jammer, ek het nie verstaan nie. Probeer asseblief weer.
+Sê asseblief 'n getal.
+Gee asseblief 'n geldige e-posadres.
+Gee asseblief 'n geldige telefoonnommer.
+Kies asseblief een hiervan.
+Antwoord asseblief ja of nee.
+Ja
+Nee
+Ek kan dit nie nou beantwoord nie.
+Ek kon niks daaroor kry nie.
+Ek verbind u met een van ons personeel…
+Tik 'n boodskap
+Stuur
+Tik om te praat
+Gaan voort…
+Een oomblik…
+Praat
+Ek kon dit nie duidelik hoor nie. Sê dit asseblief weer.
+Die mikrofoon is nie beskikbaar nie.
+Skakel stem af
+Skakel stem aan
+Begin weer
+Taal
+Maak toe
+Bronne
+Raak om te begin
+Hierdie gesprek is verby.
+Verbinding verloor. Verbind weer…
+Gee asseblief 'n datum, soos 25 Desember.
+Gee asseblief 'n tyd, soos 15:30.
+Stuur asseblief 'n prent of 'n lêer.
+Slaan oor
+Heg 'n lêer aan
+Was dit nuttig?
+Dankie!
+Is dit reg?
+Wat moet ek verander?
+Stoor hierdie gesprek
+Klaar
+ja, seker, goed, oukei, ok, reg
+nee, nie nou nie, nee dankie
+totsiens, stop, dis al, niks verder nie
+die, 'n, en, of, van, in, op, vir, met, ek, my, u, jou, is, daar, wat, watter, wanneer, waar, hoe, hoeveel, hoekom, wie, kan, wil, asseblief, nie
+== lb Luxembourgish
+Entschëllegt, dat hunn ech net verstanen. Probéiert w.e.g. nach eng Kéier.
+Sot w.e.g. eng Zuel.
+Gitt w.e.g. eng gülteg E-Mail-Adress un.
+Gitt w.e.g. eng gülteg Telefonsnummer un.
+Wielt w.e.g. eng vun dësen Optiounen.
+Äntwert w.e.g. mat Jo oder Neen.
+Jo
+Neen
+Dat kann ech elo net beäntweren.
+Doriwwer hunn ech näischt fonnt.
+Ech verbannen Iech mat engem Mataarbechter…
+Message schreiwen
+Schécken
+Tippt fir ze schwätzen
+Sot…
+Ee Moment…
+Schwätzt
+Dat hunn ech net gutt héieren. Widderhuelt w.e.g.
+De Mikro ass net disponibel.
+Stëmm ausschalten
+Stëmm aschalten
+Nei ufänken
+Sprooch
+Zoumaachen
+Quellen
+Dréckt fir unzefänken
+Dëst Gespréich ass eriwwer.
+Verbindung verluer. Gëtt nei opgebaut…
+Gitt w.e.g. en Datum un, zum Beispill 25. Dezember.
+Gitt w.e.g. eng Zäit un, zum Beispill 15:30.
+Schéckt w.e.g. e Bild oder e Fichier.
+Iwwersprangen
+Fichier uhänken
+War dat hëllefräich?
+Merci!
+Ass dat richteg?
+Wat soll ech änneren?
+Gespréich späicheren
+Fäerdeg
+jo, kloer, okay, ok, richteg
+neen, nee, net elo, nee merci
+äddi, stopp, dat war alles, soss näischt
+de, d, den, dat, déi, en, eng, an, oder, zu, op, fir, vun, mat, ech, mir, mäin, dir, ass, sinn, wat, wéi, wéini, wou, vill, firwat, wien, kann, wëll

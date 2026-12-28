@@ -1,0 +1,47 @@
+# Publishes the voices that nobody else offers in a form the app can use, and a copy of the model that
+# compares meanings. Run it once, from the Actions page or with: gh workflow run voices.yml
+name: Voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: AI4Bharat voices to convert, by language code
+        default: as bn brx gu hi kn ml mni mr or pa raj ta te
+      release:
+        description: Release to add them to. The app looks in voices-1.
+        default: voices-1
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LANGUAGES: ${{ inputs.languages }}
+      RELEASE: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install --break-system-packages numpy onnx
+      - run: |
+          gh release view "$RELEASE" >/dev/null 2>&1 || gh release create "$RELEASE" --latest=false --title "Voices and models" \
+            --notes "AI4Bharat Indic-TTS voices (MIT licence), converted to run inside OpenBot Studio, and multilingual-e5-small (MIT licence), which compares meanings. The app downloads them from here."
+      - name: The model that compares meanings
+        run: |
+          curl -fsSL --retry 5 -o model.tgz https://registry.npmjs.org/dsh-plugin-discover-model/-/dsh-plugin-discover-model-0.1.0.tgz
+          echo "607185cd0c99cf566541a30bf7b2a15d608594018d1caa93a79b74bb5def5199  model.tgz" | sha256sum -c
+          mkdir openbot-meaning
+          tar -xzf model.tgz
+          mv package/model_quantized.onnx package/tokenizer.json package/LICENSE openbot-meaning/
+          tar -cjf openbot-meaning.tar.bz2 openbot-meaning
+          gh release upload "$RELEASE" openbot-meaning.tar.bz2 --clobber
+      - name: The voices
+        run: |
+          for l in $LANGUAGES; do
+            curl -fsSL --retry 5 -o "$l.zip" "https://github.com/AI4Bharat/Indic-TTS/releases/download/v1-checkpoints-release/$l.zip"
+            python3 tools/indic-voice/convert.py "$l.zip"
+            gh release upload "$RELEASE" "openbot-voice-$l.tar.bz2" --clobber
+            rm "$l.zip"
+          done

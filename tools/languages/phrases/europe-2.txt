@@ -1,0 +1,528 @@
+== pl Polish
+Przepraszam, nie rozumiem. Proszę spróbować ponownie.
+Proszę podać liczbę.
+Proszę podać poprawny adres e-mail.
+Proszę podać poprawny numer telefonu.
+Proszę wybrać jedną z opcji.
+Proszę odpowiedzieć tak lub nie.
+Tak
+Nie
+Nie mogę teraz na to odpowiedzieć.
+Nic na ten temat nie znaleziono.
+Łączę z naszym pracownikiem…
+Napisz wiadomość
+Wyślij
+Dotknij, aby mówić
+Słucham…
+Chwileczkę…
+Mówię
+Nie usłyszałem wyraźnie. Proszę powtórzyć.
+Mikrofon jest niedostępny.
+Wyłącz głos
+Włącz głos
+Zacznij od nowa
+Język
+Zamknij
+Źródła
+Dotknij, aby zacząć
+Ta rozmowa została zakończona.
+Utracono połączenie. Łączę ponownie…
+Proszę podać datę, na przykład 25 grudnia.
+Proszę podać godzinę, na przykład 15:30.
+Proszę wysłać zdjęcie lub plik.
+Pomiń
+Dołącz plik
+Czy to było pomocne?
+Dziękuję!
+Czy to się zgadza?
+Co mam zmienić?
+Zapisz rozmowę
+Gotowe
+tak, jasne, oczywiście, dobrze, ok, zgadza się
+nie, nie teraz, nie dziękuję
+do widzenia, koniec, stop, to wszystko, nic więcej
+i, lub, w, na, do, z, dla, o, co, jaki, jaka, który, kiedy, gdzie, jak, ile, dlaczego, kto, ja, mi, mój, pan, pani, jest, są, to, ten, ta, mogę, chcę, proszę, czy
+== cs Czech
+Promiňte, nerozuměl jsem. Zkuste to prosím znovu.
+Řekněte prosím číslo.
+Zadejte prosím platnou e-mailovou adresu.
+Zadejte prosím platné telefonní číslo.
+Vyberte prosím jednu z možností.
+Odpovězte prosím ano nebo ne.
+Ano
+Ne
+Na to teď nemohu odpovědět.
+Nic jsem o tom nenašel.
+Spojuji vás s naším pracovníkem…
+Napište zprávu
+Odeslat
+Mluvte po klepnutí
+Poslouchám…
+Okamžik…
+Mluvím
+Neslyšel jsem dobře. Zopakujte to prosím.
+Mikrofon není k dispozici.
+Vypnout hlas
+Zapnout hlas
+Začít znovu
+Jazyk
+Zavřít
+Zdroje
+Začněte dotykem
+Tato konverzace skončila.
+Spojení bylo přerušeno. Připojuji znovu…
+Zadejte prosím datum, například 25. prosince.
+Zadejte prosím čas, například 15:30.
+Pošlete prosím obrázek nebo soubor.
+Přeskočit
+Přiložit soubor
+Pomohlo vám to?
+Děkuji!
+Je to správně?
+Co mám změnit?
+Uložit konverzaci
+Hotovo
+ano, jo, jasně, dobře, ok, samozřejmě, správně
+ne, teď ne, ne děkuji
+na shledanou, konec, stop, to je vše, nic dalšího
+a, nebo, v, na, do, z, pro, o, s, co, jaký, jaká, který, kdy, kde, jak, kolik, proč, kdo, já, mi, můj, vy, je, jsou, to, ten, ta, mohu, chci, prosím
+== sk Slovak
+Prepáčte, nerozumel som. Skúste to znova.
+Povedzte, prosím, číslo.
+Zadajte platnú e-mailovú adresu.
+Zadajte platné telefónne číslo.
+Vyberte jednu z možností.
+Odpovedzte áno alebo nie.
+Áno
+Nie
+Na to teraz neviem odpovedať.
+Nič som o tom nenašiel.
+Spájam vás s naším pracovníkom…
+Napíšte správu
+Odoslať
+Ťuknite a hovorte
+Počúvam…
+Okamih…
+Hovorím
+Nepočul som dobre. Zopakujte to, prosím.
+Mikrofón nie je k dispozícii.
+Vypnúť hlas
+Zapnúť hlas
+Začať znova
+Jazyk
+Zavrieť
+Zdroje
+Začnite dotykom
+Tento rozhovor sa skončil.
+Spojenie sa prerušilo. Pripájam znova…
+Zadajte dátum, napríklad 25. decembra.
+Zadajte čas, napríklad 15:30.
+Pošlite obrázok alebo súbor.
+Preskočiť
+Priložiť súbor
+Pomohlo vám to?
+Ďakujem!
+Je to správne?
+Čo mám zmeniť?
+Uložiť rozhovor
+Hotovo
+áno, hej, jasné, dobre, ok, samozrejme, správne
+nie, teraz nie, nie ďakujem
+dovidenia, koniec, stop, to je všetko, nič viac
+a, alebo, v, na, do, z, pre, o, s, čo, aký, aká, ktorý, kedy, kde, ako, koľko, prečo, kto, ja, mi, môj, vy, je, sú, to, ten, tá, môžem, chcem, prosím
+== sl Slovenian
+Oprostite, nisem razumel. Poskusite znova.
+Povejte število, prosim.
+Vnesite veljaven e-poštni naslov.
+Vnesite veljavno telefonsko številko.
+Izberite eno od možnosti.
+Odgovorite z da ali ne.
+Da
+Ne
+Na to zdaj ne morem odgovoriti.
+O tem nisem našel ničesar.
+Povezujem vas z našim osebjem…
+Napišite sporočilo
+Pošlji
+Tapnite za govor
+Poslušam…
+Trenutek…
+Govorim
+Nisem dobro slišal. Ponovite, prosim.
+Mikrofon ni na voljo.
+Izklopi glas
+Vklopi glas
+Začni znova
+Jezik
+Zapri
+Viri
+Dotaknite se za začetek
+Ta pogovor je končan.
+Povezava je prekinjena. Znova povezujem…
+Navedite datum, na primer 25. december.
+Navedite uro, na primer 15:30.
+Pošljite sliko ali datoteko.
+Preskoči
+Priloži datoteko
+Je bilo to koristno?
+Hvala!
+Je to pravilno?
+Kaj naj spremenim?
+Shrani pogovor
+Končano
+da, ja, seveda, v redu, ok, prav, točno
+ne, zdaj ne, ne hvala
+nasvidenje, konec, stop, to je vse, nič drugega
+in, ali, v, na, za, z, s, o, od, kaj, kateri, katera, kdaj, kje, kako, koliko, zakaj, kdo, jaz, mi, moj, vi, je, so, to, ta, lahko, želim, prosim
+== hr Croatian
+Oprostite, nisam razumio. Pokušajte ponovno.
+Recite broj, molim.
+Navedite ispravnu adresu e-pošte.
+Navedite ispravan telefonski broj.
+Odaberite jednu od mogućnosti.
+Odgovorite s da ili ne.
+Da
+Ne
+Na to sada ne mogu odgovoriti.
+Nisam ništa našao o tome.
+Povezujem vas s našim osobljem…
+Napišite poruku
+Pošalji
+Dodirnite za govor
+Slušam…
+Trenutak…
+Govorim
+Nisam dobro čuo. Ponovite, molim.
+Mikrofon nije dostupan.
+Isključi glas
+Uključi glas
+Počni ispočetka
+Jezik
+Zatvori
+Izvori
+Dodirnite za početak
+Ovaj je razgovor završen.
+Veza je prekinuta. Ponovno povezivanje…
+Navedite datum, na primjer 25. prosinca.
+Navedite vrijeme, na primjer 15:30.
+Pošaljite sliku ili datoteku.
+Preskoči
+Priloži datoteku
+Je li ovo pomoglo?
+Hvala!
+Je li to točno?
+Što da promijenim?
+Spremi razgovor
+Gotovo
+da, naravno, može, u redu, ok, točno
+ne, ne sada, ne hvala
+doviđenja, kraj, stop, to je sve, ništa više
+i, ili, u, na, za, s, sa, o, od, što, koji, koja, kada, gdje, kako, koliko, zašto, tko, ja, mi, moj, vi, je, su, to, ovaj, mogu, želim, molim
+== bs Bosnian
+Oprostite, nisam razumio. Pokušajte ponovo.
+Recite broj, molim.
+Navedite ispravnu e-mail adresu.
+Navedite ispravan broj telefona.
+Odaberite jednu od opcija.
+Odgovorite sa da ili ne.
+Da
+Ne
+Na to sada ne mogu odgovoriti.
+Nisam ništa našao o tome.
+Povezujem vas s našim osobljem…
+Napišite poruku
+Pošalji
+Dodirnite za govor
+Slušam…
+Trenutak…
+Govorim
+Nisam dobro čuo. Ponovite, molim.
+Mikrofon nije dostupan.
+Isključi glas
+Uključi glas
+Počni ispočetka
+Jezik
+Zatvori
+Izvori
+Dodirnite za početak
+Ovaj razgovor je završen.
+Veza je prekinuta. Ponovo se povezujem…
+Navedite datum, naprimjer 25. decembar.
+Navedite vrijeme, naprimjer 15:30.
+Pošaljite sliku ili fajl.
+Preskoči
+Priloži fajl
+Je li ovo pomoglo?
+Hvala!
+Je li to tačno?
+Šta da promijenim?
+Sačuvaj razgovor
+Gotovo
+da, naravno, može, u redu, ok, tačno
+ne, ne sada, ne hvala
+doviđenja, kraj, stop, to je sve, ništa više
+i, ili, u, na, za, s, sa, o, od, šta, što, koji, koja, kada, gdje, kako, koliko, zašto, ko, ja, mi, moj, vi, je, su, to, ovaj, mogu, želim, molim
+== sr Serbian
+Извините, нисам разумео. Покушајте поново.
+Реците број, молим.
+Наведите исправну имејл адресу.
+Наведите исправан број телефона.
+Изаберите једну од могућности.
+Одговорите са да или не.
+Да
+Не
+На то сада не могу да одговорим.
+Нисам ништа нашао о томе.
+Повезујем вас са нашим особљем…
+Напишите поруку
+Пошаљи
+Додирните да говорите
+Слушам…
+Тренутак…
+Говорим
+Нисам добро чуо. Поновите, молим.
+Микрофон није доступан.
+Искључи глас
+Укључи глас
+Почни испочетка
+Језик
+Затвори
+Извори
+Додирните за почетак
+Овај разговор је завршен.
+Веза је прекинута. Поново се повезујем…
+Наведите датум, на пример 25. децембар.
+Наведите време, на пример 15:30.
+Пошаљите слику или датотеку.
+Прескочи
+Приложи датотеку
+Да ли је ово помогло?
+Хвала!
+Да ли је ово тачно?
+Шта да променим?
+Сачувај разговор
+Готово
+да, наравно, може, у реду, ок, тачно
+не, не сада, не хвала
+довиђења, крај, стоп, то је све, ништа више
+и, или, у, на, за, с, са, о, од, шта, који, која, када, где, како, колико, зашто, ко, ја, ми, мој, ви, је, су, то, овај, могу, желим, молим, ли
+== mk Macedonian
+Извинете, не разбрав. Обидете се повторно.
+Кажете број, ве молам.
+Наведете исправна е-адреса.
+Наведете исправен телефонски број.
+Изберете една од можностите.
+Одговорете со да или не.
+Да
+Не
+Сега не можам да одговорам на тоа.
+Не најдов ништа за тоа.
+Ве поврзувам со нашиот персонал…
+Напишете порака
+Испрати
+Допрете за да зборувате
+Слушам…
+Момент…
+Зборувам
+Не слушнав добро. Повторете, ве молам.
+Микрофонот не е достапен.
+Исклучи глас
+Вклучи глас
+Почни одново
+Јазик
+Затвори
+Извори
+Допрете за почеток
+Овој разговор заврши.
+Врската е прекината. Повторно се поврзувам…
+Наведете датум, на пример 25 декември.
+Наведете време, на пример 15:30.
+Испратете слика или датотека.
+Прескокни
+Приложи датотека
+Дали ова помогна?
+Благодарам!
+Дали е ова точно?
+Што да сменам?
+Зачувај го разговорот
+Готово
+да, секако, може, во ред, ок, точно
+не, не сега, не благодарам
+довидување, крај, стоп, тоа е сѐ, ништо друго
+и, или, во, на, за, со, од, што, кој, која, кога, каде, како, колку, зошто, јас, ми, мој, вие, е, се, тоа, овој, можам, сакам, молам, дали
+== bg Bulgarian
+Съжалявам, не разбрах. Опитайте отново.
+Кажете число, моля.
+Посочете валиден имейл адрес.
+Посочете валиден телефонен номер.
+Изберете една от възможностите.
+Отговорете с да или не.
+Да
+Не
+В момента не мога да отговоря на това.
+Не намерих нищо по въпроса.
+Свързвам ви с наш служител…
+Напишете съобщение
+Изпращане
+Докоснете, за да говорите
+Слушам…
+Момент…
+Говоря
+Не чух добре. Повторете, моля.
+Микрофонът не е достъпен.
+Изключване на гласа
+Включване на гласа
+Започни отначало
+Език
+Затваряне
+Източници
+Докоснете за начало
+Този разговор приключи.
+Връзката прекъсна. Свързване отново…
+Посочете дата, например 25 декември.
+Посочете час, например 15:30.
+Изпратете снимка или файл.
+Пропускане
+Прикачване на файл
+Беше ли полезно?
+Благодаря!
+Това вярно ли е?
+Какво да променя?
+Запазване на разговора
+Готово
+да, разбира се, добре, ок, точно, вярно
+не, не сега, не благодаря
+довиждане, край, стоп, това е всичко, нищо друго
+и, или, в, на, за, с, от, какво, кой, коя, кога, къде, как, колко, защо, аз, ми, моя, вие, е, са, това, този, мога, искам, моля, ли
+== ro Romanian
+Îmi pare rău, nu am înțeles. Încercați din nou.
+Spuneți un număr, vă rog.
+Indicați o adresă de e-mail validă.
+Indicați un număr de telefon valid.
+Alegeți una dintre opțiuni.
+Răspundeți cu da sau nu.
+Da
+Nu
+Nu pot răspunde la asta acum.
+Nu am găsit nimic despre asta.
+Vă pun în legătură cu un coleg…
+Scrieți un mesaj
+Trimite
+Atingeți pentru a vorbi
+Vă ascult…
+Un moment…
+Vorbesc
+Nu am auzit bine. Repetați, vă rog.
+Microfonul nu este disponibil.
+Oprește vocea
+Pornește vocea
+Începe din nou
+Limbă
+Închide
+Surse
+Atingeți pentru a începe
+Această conversație s-a încheiat.
+Conexiune pierdută. Se reconectează…
+Indicați o dată, de exemplu 25 decembrie.
+Indicați o oră, de exemplu 15:30.
+Trimiteți o imagine sau un fișier.
+Omite
+Atașează un fișier
+V-a fost de folos?
+Mulțumesc!
+Este corect?
+Ce să schimb?
+Salvează conversația
+Gata
+da, sigur, bine, ok, de acord, corect
+nu, nu acum, nu mulțumesc
+la revedere, stop, gata, asta e tot, nimic altceva
+și, sau, în, pe, la, de, din, pentru, cu, un, o, ce, care, când, unde, cum, cât, câtă, cine, eu, mie, meu, dumneavoastră, este, sunt, pot, vreau, vă, rog
+== hu Hungarian
+Elnézést, ezt nem értettem. Próbálja újra.
+Kérem, mondjon egy számot.
+Kérem, adjon meg egy érvényes e-mail-címet.
+Kérem, adjon meg egy érvényes telefonszámot.
+Kérem, válasszon ezek közül.
+Kérem, válaszoljon igennel vagy nemmel.
+Igen
+Nem
+Erre most nem tudok válaszolni.
+Erről nem találtam semmit.
+Kapcsolom egy munkatársunkat…
+Írjon üzenetet
+Küldés
+Koppintson a beszédhez
+Hallgatom…
+Egy pillanat…
+Beszél
+Nem hallottam jól. Kérem, ismételje meg.
+A mikrofon nem érhető el.
+Hang kikapcsolása
+Hang bekapcsolása
+Újrakezdés
+Nyelv
+Bezárás
+Források
+Érintse meg a kezdéshez
+A beszélgetés véget ért.
+Megszakadt a kapcsolat. Újracsatlakozás…
+Kérem, adjon meg egy dátumot, például december 25.
+Kérem, adjon meg egy időpontot, például 15:30.
+Kérem, küldjön egy képet vagy fájlt.
+Kihagyás
+Fájl csatolása
+Hasznos volt?
+Köszönöm!
+Ez így helyes?
+Mit változtassak meg?
+Beszélgetés mentése
+Kész
+igen, persze, rendben, jó, oké, ok, helyes
+nem, most nem, nem köszönöm
+viszlát, vége, állj, ennyi, semmi más
+a, az, egy, és, vagy, mi, mit, melyik, mikor, hol, hogyan, mennyi, mennyibe, miért, ki, én, nekem, ön, van, vannak, ez, lehet, szeretnék, kérem
+== el Greek
+Συγγνώμη, δεν κατάλαβα. Δοκιμάστε ξανά.
+Πείτε έναν αριθμό, παρακαλώ.
+Δώστε μια έγκυρη διεύθυνση email.
+Δώστε έναν έγκυρο αριθμό τηλεφώνου.
+Επιλέξτε ένα από αυτά.
+Απαντήστε ναι ή όχι.
+Ναι
+Όχι
+Δεν μπορώ να απαντήσω σε αυτό τώρα.
+Δεν βρήκα τίποτα σχετικό.
+Σας συνδέω με το προσωπικό μας…
+Γράψτε ένα μήνυμα
+Αποστολή
+Πατήστε για να μιλήσετε
+Σας ακούω…
+Μια στιγμή…
+Μιλάω
+Δεν άκουσα καθαρά. Επαναλάβετε, παρακαλώ.
+Το μικρόφωνο δεν είναι διαθέσιμο.
+Απενεργοποίηση φωνής
+Ενεργοποίηση φωνής
+Ξεκινήστε ξανά
+Γλώσσα
+Κλείσιμο
+Πηγές
+Αγγίξτε για έναρξη
+Αυτή η συνομιλία τελείωσε.
+Η σύνδεση χάθηκε. Επανασύνδεση…
+Δώστε μια ημερομηνία, π.χ. 25 Δεκεμβρίου.
+Δώστε μια ώρα, π.χ. 3:30 μ.μ.
+Στείλτε μια εικόνα ή ένα αρχείο.
+Παράλειψη
+Επισύναψη αρχείου
+Ήταν χρήσιμο;
+Ευχαριστώ!
+Είναι σωστό;
+Τι να αλλάξω;
+Αποθήκευση συνομιλίας
+Έτοιμο
+ναι, βέβαια, εντάξει, οκ, σωστά, φυσικά
+όχι, όχι τώρα, όχι ευχαριστώ
+αντίο, τέλος, σταμάτα, αυτό ήταν, τίποτα άλλο
+ο, η, το, οι, τα, ένας, μια, ένα, και, ή, σε, στο, στη, από, για, με, τι, ποιος, ποια, πότε, πού, πώς, πόσο, γιατί, εγώ, μου, σας, είναι, αυτό, μπορώ, θέλω, παρακαλώ

@@ -1,0 +1,1170 @@
+# What people say for numbers besides the plain counting words that Unicode knows: for people, with
+# counting words glued on, in other cases, or in everyday speech. One number per line, forms separated by
+# commas. `x`: the stems of the numbers that follow, to be joined with each ending after `+`. `n1`, `n2` and
+# `last`: the words for choosing the first, second or last of a list.
+# Languages that Unicode has no number words for have theirs here as a whole. An AI model wrote the first
+# version; corrections by speakers are welcome.
+
+== hi
+1: एक जन
+5: पांच
+6: छे, छै, छह
+12: दर्जन
+n1: पहला वाला, पहले वाला, पहली वाली
+n2: दूसरा वाला, दूसरे वाला, दूसरी वाली, दुसरा
+n3: तीसरा वाला, तीसरी वाली
+last: आख़िरी, आखिरी, अंतिम
+
+== kn
+1: ಒಬ್ಬ, ಒಬ್ಬರು, ಒಬ್ಬಳು, ಒಬ್ಬರಿಗೆ, ಒಬ್ಬನಿಗೆ, ಒಬ್ಬಳಿಗೆ
+2: ಇಬ್ಬರು, ಇಬ್ಬರಿಗೆ, ಇಬ್ಬರೂ
+3: ಮೂವರು, ಮೂವರಿಗೆ
+4: ನಾಲ್ವರು, ನಾಲ್ವರಿಗೆ, ನಾಕು
+5: ಐವರು, ಐವರಿಗೆ
+12: ಡಜನ್
+n1: ಮೊದಲ, ಮೊದಲನೇ, ಮೊದಲನೆಯದು, ಮೊದಲನೆಯ, ಮೊದಲಿನದು, ಮೊದಲು
+n2: ಎರಡನೆಯದು, ಎರಡನೆಯ, ಎರಡನೇದು
+n3: ಮೂರನೆಯದು, ಮೂರನೆಯ, ಮೂರನೇದು
+n4: ನಾಲ್ಕನೆಯದು, ನಾಲ್ಕನೆಯ, ನಾಲ್ಕನೇದು
+n5: ಐದನೆಯದು, ಐದನೆಯ
+last: ಕೊನೆಯದು, ಕೊನೆಯ, ಕಡೆಯದು
+
+== te
+1: ఒక, ఒకరు, ఒక్కరు, ఒకరికి, ఒక్కరికి, ఒక్క
+2: ఇద్దరు, ఇద్దరికి
+3: ముగ్గురు, ముగ్గురికి
+4: నలుగురు, నలుగురికి
+5: ఐదుగురు, ఐదుగురికి
+6: ఆరుగురు, ఆరుగురికి
+7: ఏడుగురు, ఏడుగురికి
+n1: మొదటిది, మొదటి
+n2: రెండవది, రెండోది, రెండో
+n3: మూడవది, మూడోది, మూడో
+n4: నాలుగోది, నాలుగో
+last: చివరిది, చివరి
+
+== ta
+1: ஒன்று, ஒண்ணு, ஒருவர், ஒருவருக்கு
+2: ரெண்டு, இருவர், இருவருக்கு
+3: மூணு, மூவர், மூவருக்கு
+4: நாலு, நால்வர், நால்வருக்கு
+5: அஞ்சு, ஐவர், ஐவருக்கு
+9: ஒம்பது
+11: பதினொன்று, பதினொண்ணு
+n1: முதல், முதலாவது, முதலில்
+n2: இரண்டாம், ரெண்டாவது
+n3: மூணாவது, மூன்றாம்
+last: கடைசி
+
+== ml
+1: ഒന്ന്, ഒരാൾ, ഒരാൾക്ക്
+2: രണ്ടു, രണ്ടാൾ, രണ്ടാൾക്ക്, രണ്ടുപേർ, രണ്ടുപേർക്ക്
+3: മൂന്നു, മൂന്നുപേർ, മൂന്നുപേർക്ക്
+4: നാലു, നാലുപേർ, നാലുപേർക്ക്
+5: അഞ്ചു, അഞ്ചുപേർ, അഞ്ചുപേർക്ക്
+6: ആറുപേർ, ആറുപേർക്ക്
+7: ഏഴുപേർ, ഏഴുപേർക്ക്
+8: എട്ടുപേർ, എട്ടുപേർക്ക്
+9: ഒമ്പത്
+10: പത്തുപേർ, പത്തുപേർക്ക്
+n1: ആദ്യത്തേത്, ആദ്യത്തെ, ഒന്നാമത്തെ
+n2: രണ്ടാമത്തേത്, രണ്ടാമത്തെ
+n3: മൂന്നാമത്തേത്, മൂന്നാമത്തെ
+n4: നാലാമത്തെ
+last: അവസാനത്തേത്, അവസാനത്തെ
+
+== mr
+1: एकजण
+2: दोघे, दोघं, दोघी, दोघांसाठी, दोघांना, दोनजण
+3: तिघे, तिघं, तिघी, तिघांसाठी, तिघांना, तीनजण
+4: चौघे, चौघं, चौघी, चौघांसाठी, चौघांना, चारजण
+5: पाचजण, पांच
+n1: पहिला, पहिली, पहिले
+n2: दुसरा, दुसरी
+n3: तिसरा, तिसरी
+last: शेवटचा, शेवटची, शेवटचे
+
+== gu
+1: એકજણ
+2: બેજણ
+3: ત્રણજણ
+4: ચારજણ
+last: છેલ્લો, છેલ્લી, છેલ્લું
+
+== pa
+1: ਇਕ
+9: ਨੌ
+last: ਆਖਰੀ
+
+== bn
+x: একx1, দুx2, দুইx2, তিনx3, চারx4, পাঁচx5, ছয়x6, ছx6, সাতx7, আটx8, নয়x9, দশx10 + টা, টি, টার, টির, জন, জনের
+2: দুটো
+3: তিনটে
+4: চারটে
+n1: প্রথমটি, প্রথমটা
+n2: দ্বিতীয়টি, দ্বিতীয়টা
+n3: তৃতীয়টি, তৃতীয়টা
+last: শেষ, শেষেরটি, শেষেরটা
+
+== as
+x: এx1, দুx2, দুইx2, তিনিx3, চাৰিx4, পাঁচx5, ছয়x6, ছx6, সাতx7, আঠx8, নx9, দহx10 + টা, জন, খন, টাৰ, জনৰ, খনৰ, টি
+1: এজনী
+2: দুজনী
+n1: প্ৰথম, প্ৰথমটো, প্ৰথমখন, পহিলা
+n2: দ্বিতীয়, দ্বিতীয়টো, দ্বিতীয়খন, দুই নম্বৰ
+n3: তৃতীয়, তৃতীয়টো, তৃতীয়খন
+n4: চতুৰ্থ, চতুৰ্থটো
+n5: পঞ্চম, পঞ্চমটো
+last: শেষৰ, শেষৰটো, অন্তিম
+
+== or
+x: ଦୁଇx2, ତିନିx3, ଚାରିx4, ପାଞ୍ଚx5, ଛଅx6, ସାତx7, ଆଠx8, ନଅx9, ଦଶx10 + ଟି, ଟା, ଜଣ, ଜଣଙ୍କ
+1: ଗୋଟିଏ, ଗୋଟେ, ଜଣେ
+n1: ପ୍ରଥମଟି
+n2: ଦ୍ୱିତୀୟଟି
+n3: ତୃତୀୟଟି
+last: ଶେଷ
+
+== ne
+1: एउटा, एकजना
+2: दुइ, दुइटा, दुईटा, दुईवटा, दुइवटा, दुईजना, दुइजना
+3: तीन, तीनटा, तीनवटा, तीनजना
+4: चारवटा, चारजना
+5: पाँचवटा, पाँचजना
+last: अन्तिम
+
+== ur
+6: چھے
+last: آخری
+
+== bho
+1: एक, एगो, एकगो
+2: दू, दुई, दुगो, दूगो
+3: तीन, तीनगो
+4: चार, चारगो
+5: पाँच, पाँचगो
+6: छव, छह, छे, छवगो
+7: सात
+8: आठ
+9: नौ
+10: दस
+20: बीस
+100: सौ, सय
+1000: हजार
+
+== mai
+1: एक, एकटा
+2: दू, दुइ, दूटा, दुइटा
+3: तीन, तीनटा
+4: चारि, चारिटा
+5: पाँच, पाँचटा
+6: छओ, छह, छओटा
+7: सात
+8: आठ
+9: नओ, नौ
+10: दस
+20: बीस
+100: सय, सौ
+1000: हजार
+
+== raj
+1: एक
+2: दो, दोय
+3: तीन
+4: च्यार, चार
+5: पांच, पाँच
+6: छह, छै, छव
+7: सात
+8: आठ
+9: नौ, नव
+10: दस
+20: बीस
+100: सौ
+1000: हजार
+
+== hne
+1: एक, एकठन
+2: दू, दुई, दूठन
+3: तीन, तीनठन
+4: चार, चारठन
+5: पाँच, पांच, पाँचठन
+6: छै, छह
+7: सात
+8: आठ
+9: नौ
+10: दस
+20: बीस
+100: सौ
+1000: हजार
+
+== doi
+1: इक्क, इक
+2: दो
+3: त्रै
+4: चार
+5: पंज
+6: छे
+7: सत्त
+8: अट्ठ
+9: नौ, नौं
+10: दस
+20: बीह
+100: सौ
+1000: हजार
+
+== kok
+1: एक
+2: दोन, दोगां, दोगांक
+3: तीन, तिगां, तिगांक
+4: चार, चवगां, चवगांक
+5: पांच
+7: सात
+8: आठ
+9: णव
+10: धा
+20: वीस
+100: शंबर
+1000: हजार
+
+== sa
+1: एकम्, एकः, एका, एक
+2: द्वे, द्वौ
+3: त्रीणि, त्रयः, तिस्रः
+4: चत्वारि, चत्वारः, चतस्रः
+5: पञ्च
+6: षट्
+7: सप्त
+8: अष्ट, अष्टौ
+9: नव
+10: दश
+11: एकादश
+12: द्वादश
+20: विंशतिः
+100: शतम्
+1000: सहस्रम्
+
+== sd
+0: ٻڙي
+1: هڪ
+2: ٻه
+3: ٽي
+4: چار
+5: پنج
+6: ڇهه
+7: ست
+8: اٺ
+9: نو
+10: ڏهه
+11: يارهن
+12: ٻارهن
+13: تيرهن
+14: چوڏهن
+15: پندرهن
+16: سورهن
+17: سترهن
+18: ارڙهن
+19: اڻويهه
+20: ويهه
+30: ٽيهه
+40: چاليهه
+50: پنجاهه
+100: سؤ
+1000: هزار
+
+== si
+0: බිංදුව
+1: එක, එක්, එක්කෙනෙක්, එක්කෙනෙකුට
+2: දෙක, දෙන්නෙක්, දෙන්නෙකුට, දෙන්නට
+3: තුන, තුන්දෙනෙක්, තුන්දෙනෙකුට
+4: හතර, හතරදෙනෙක්, හතරදෙනෙකුට
+5: පහ, පස්දෙනෙක්, පස්දෙනෙකුට
+6: හය, හයදෙනෙක්
+7: හත, හත්දෙනෙක්
+8: අට, අටදෙනෙක්
+9: නවය, නමය
+10: දහය, දහදෙනෙක්
+11: එකොළහ
+12: දොළහ
+20: විස්ස
+30: තිහ
+40: හතළිහ
+50: පනහ
+100: සියය
+1000: දහස, දාහ
+
+== tcy
+1: ಒಂಜಿ, ಒರಿ
+2: ರಡ್ಡ್, ರಡ್ಡು, ಇರ್ವೆರ್
+3: ಮೂಜಿ, ಮೂವೆರ್
+4: ನಾಲ್
+5: ಐನ್
+6: ಆಜಿ
+7: ಏಳ್
+8: ಎಣ್ಮ
+9: ಒರ್ಂಬ
+10: ಪತ್ತ್
+
+== sat
+1: ᱢᱤᱫ
+2: ᱵᱟᱨ
+3: ᱯᱮ
+4: ᱯᱩᱱ
+5: ᱢᱚᱬᱮ
+6: ᱛᱩᱨᱩᱭ
+7: ᱮᱭᱟᱭ
+8: ᱤᱨᱟᱹᱞ
+9: ᱟᱨᱮ
+10: ᱜᱮᱞ
+
+== ko
+x: 한x1, 두x2, 세x3, 네x4, 다섯x5, 여섯x6, 일곱x7, 여덟x8, 아홉x9, 열x10 + 명, 장, 개, 분, 자리, 사람, 매, 명이요, 장이요, 개요, 명이에요
+1: 하나, 하나요, 한
+2: 둘, 둘이요, 두
+3: 셋, 셋이요, 세
+4: 넷, 넷이요, 네 명, 네 장, 네 개, 네 분, 네 자리, 네 사람
+5: 다섯
+6: 여섯
+7: 일곱
+8: 여덟
+9: 아홉
+10: 열
+11: 열하나, 열한
+12: 열둘, 열두
+20: 스물, 스무
+last: 마지막
+n1: 첫번째, 첫째, 처음
+n2: 두번째
+n3: 세번째
+
+== zh
+2: 两, 俩
+3: 仨
+100: 百
+1000: 千
+10000: 万
+last: 最后一个, 最后
+n1: 第一个
+n2: 第二个
+n3: 第三个
+
+== zh-Hant
+2: 兩, 倆
+3: 仨
+100: 百
+1000: 千
+10000: 萬
+last: 最後一個, 最後
+n1: 第一個
+n2: 第二個
+n3: 第三個
+
+== yue
+2: 兩, 兩個
+100: 百
+1000: 千
+10000: 萬
+last: 最尾, 最後
+
+== ja
+1: ひとつ, ひとり
+2: ふたつ, ふたり
+3: みっつ
+4: よっつ
+5: いつつ
+6: むっつ
+7: ななつ
+8: やっつ
+9: ここのつ
+100: 百
+1000: 千
+10000: 万
+last: 最後
+n1: 一番目, 最初
+n2: 二番目
+n3: 三番目
+
+== ru
+2: двое, двоих, вдвоём, вдвоем
+3: трое, троих, втроём, втроем
+4: четверо, четверых, вчетвером
+5: пятеро, пятерых, впятером
+6: шестеро, шестерых
+7: семеро
+last: последний, последняя, последнее, последнюю
+
+== uk
+2: двоє, двох, удвох, вдвох
+3: троє, трьох, утрьох, втрьох
+4: четверо, чотирьох
+5: п'ятеро, п'ятьох
+6: шестеро, шістьох
+last: останній, остання, останнє, останню
+
+== be
+2: двое, дваіх
+3: трое, траіх
+4: чацвёра
+5: пяцёра
+
+== pl
+1: jedna, jedno, jedną
+2: dwoje, dwie, dwóch, dwóm
+3: troje, trzech
+4: czworo, czterech
+5: pięcioro
+6: sześcioro
+last: ostatni, ostatnia, ostatnie, ostatnią
+
+== cs
+2: dvoje, dvou
+3: troje, tří
+4: čtvero, čtyř
+last: poslední
+
+== sk
+2: dvoje, dvaja, dvoch
+3: troje, traja, troch
+4: štvoro, štyria, štyroch
+5: piati
+last: posledný, posledná
+
+== sl
+2: dvoje
+3: troje
+
+== hr
+2: dvoje
+3: troje
+4: četvero
+5: petero
+
+== bs
+2: dvoje, dvije
+3: troje
+4: četvero
+5: petero
+
+== sr
+1: jedan, jedna, jedno
+2: двоје, dva, dve, dvoje
+3: троје, tri, troje
+4: четворо, četiri, četvoro
+5: петоро, pet, petoro
+6: šest
+7: sedam
+8: osam
+9: devet
+10: deset
+
+== mk
+2: двајца
+3: тројца
+4: четворица
+5: петмина
+
+== lt
+2: dviese
+3: trise
+4: keturiese
+
+== lv
+2: divatā
+3: trijatā
+
+== de
+2: zwo, zu zweit
+3: zu dritt
+4: zu viert
+last: letzte, letzten, letzter, letztes
+
+== nl
+2: tweeën
+3: drieën
+4: vieren
+5: vijven
+6: zessen
+last: laatste
+
+== fi
+1: yks
+2: kaks
+5: viis
+7: seittemän
+8: kaheksan
+9: yheksän
+last: viimeinen
+
+== et
+1: ühele
+2: kahele, kahekesi
+3: kolmele, kolmekesi
+4: neljale, neljakesi
+5: viiele
+
+== hu
+1: egyedül
+2: két, ketten
+3: hárman
+4: négyen
+5: öten
+6: hatan
+7: heten
+8: nyolcan
+last: utolsó
+
+== tr
+2: ikimiz
+3: üçümüz
+last: sonuncu, son
+
+== kk
+2: екеу, екеуміз
+3: үшеу, үшеуміз
+4: төртеу, төртеуміз
+5: бесеу
+6: алтау
+7: жетеу
+
+== ky
+2: экөө, экөөбүз
+3: үчөө, үчөөбүз
+4: төртөө
+5: бешөө
+
+== he
+2: שני, שתי, שניים, זוג
+last: אחרון, האחרון, האחרונה
+
+== ar
+2: اثنان, اثنين, اثنتين, شخصين, شخصان, تذكرتين, تذكرتان, مقعدين, مقعدان
+3: ثلاث
+4: أربع
+5: خمس
+6: ست
+7: سبع
+8: ثمان, ثماني
+9: تسع
+10: عشر
+last: الأخير, الأخيرة
+
+== fa
+1: یکی, یه
+2: دوتا
+3: سه‌تا
+4: چهارتا
+5: پنج‌تا
+last: آخرین, آخری
+
+== id
+1: seorang, sebuah, selembar
+2: berdua
+3: bertiga
+4: berempat
+5: berlima
+last: terakhir
+
+== ms
+1: seorang, sebuah, sekeping
+2: berdua
+3: bertiga
+4: berempat
+last: terakhir
+
+== fil
+1: isang, uno
+2: dalawang, dos
+3: tatlong, tres
+4: kuwatro
+5: limang, singko
+6: sais
+7: pitong, siyete
+8: walong, otso
+9: nuwebe
+10: sampung, diyes
+n1: una, unang
+n2: pangalawa, pangalawang, ikalawa
+n3: pangatlo, pangatlong, ikatlo
+n4: pang-apat, ikaapat
+last: huli, huling
+
+== sw
+1: mmoja, kimoja
+2: wawili, viwili
+3: watatu, vitatu
+4: wanne, vinne
+5: watano, vitano
+8: wanane
+last: mwisho, ya mwisho
+
+== ga
+1: duine amháin
+2: beirt, dhá
+3: triúr
+4: ceathrar
+5: cúigear
+6: seisear
+
+== gl
+0: cero
+1: un, unha
+2: dous, dúas
+3: tres
+4: catro
+5: cinco
+6: seis
+7: sete
+8: oito
+9: nove
+10: dez
+11: once
+12: doce
+13: trece
+14: catorce
+15: quince
+16: dezaseis
+17: dezasete
+18: dezaoito
+19: dezanove
+20: vinte
+30: trinta
+40: corenta
+50: cincuenta
+60: sesenta
+70: setenta
+80: oitenta
+90: noventa
+100: cen, cento
+1000: mil
+
+== eu
+0: zero
+1: bat
+2: bi
+3: hiru
+4: lau
+5: bost
+6: sei
+7: zazpi
+8: zortzi
+9: bederatzi
+10: hamar
+11: hamaika
+12: hamabi
+13: hamahiru
+14: hamalau
+15: hamabost
+16: hamasei
+17: hamazazpi
+18: hemezortzi
+19: hemeretzi
+20: hogei, hogeita
+30: hogeita hamar
+40: berrogei, berrogeita
+50: berrogeita hamar
+60: hirurogei, hirurogeita
+70: hirurogeita hamar
+80: laurogei, laurogeita
+90: laurogeita hamar
+100: ehun
+1000: mila
+
+== ceb
+1: usa
+2: duha
+3: tulo
+4: upat
+5: lima
+6: unom
+7: pito
+8: walo
+9: siyam
+10: napulo
+20: kawhaan
+30: katloan
+100: gatos
+1000: libo
+
+== ckb
+0: سفر
+1: یەک
+2: دوو
+3: سێ
+4: چوار
+5: پێنج
+6: شەش
+7: حەوت
+8: هەشت
+9: نۆ
+10: دە
+11: یازدە
+12: دوازدە
+13: سێزدە
+14: چواردە
+15: پازدە
+16: شازدە
+17: حەڤدە
+18: هەژدە
+19: نۆزدە
+20: بیست
+30: سی
+40: چل
+50: پەنجا
+60: شەست
+70: حەفتا
+80: هەشتا
+90: نەوەد
+100: سەد
+1000: هەزار
+
+== ku
+0: sifir
+1: yek
+2: du, didu
+3: sê, sisê
+4: çar
+5: pênc
+6: şeş
+7: heft
+8: heşt
+9: neh
+10: deh
+11: yazdeh
+12: dwazdeh, diwazdeh
+13: sêzdeh
+14: çardeh
+15: pazdeh, panzdeh
+16: şazdeh
+17: hevdeh
+18: hejdeh
+19: nozdeh
+20: bîst
+30: sî
+40: çil
+50: pêncî
+60: şêst
+70: heftê
+80: heştê
+90: nod
+100: sed
+1000: hezar
+
+== ha
+0: sifili
+1: ɗaya, daya
+2: biyu
+3: uku
+4: huɗu, hudu
+5: biyar
+6: shida
+7: bakwai
+8: takwas
+9: tara
+10: goma
+20: ashirin
+30: talatin
+40: arba'in
+50: hamsin
+60: sittin
+70: saba'in
+80: tamanin
+90: casa'in
+100: ɗari
+1000: dubu
+
+== ht
+0: zewo
+1: en, youn, yon
+2: de
+3: twa
+4: kat
+5: senk
+6: sis
+7: sèt
+8: uit
+9: nèf
+10: dis
+11: onz
+12: douz
+13: trèz
+14: katòz
+15: kenz
+16: sèz
+17: disèt
+18: dizuit
+19: diznèf
+20: ven
+30: trant
+40: karant
+50: senkant
+60: swasant
+100: san
+1000: mil
+
+== ig
+1: otu
+2: abụọ, abuo
+3: atọ, ato
+4: anọ, ano
+5: ise
+6: isii
+7: asaa
+8: asatọ, asato
+9: itoolu, iteghete
+10: iri
+100: narị
+1000: puku
+
+== jv
+0: nol
+1: siji, setunggal
+2: loro, rong, kalih
+3: telu, telung
+4: papat, patang, sekawan
+5: lima, limang, gangsal
+6: enem, nem
+7: pitu, pitung
+8: wolu, wolung
+9: sanga, sangang
+10: sepuluh, sedasa
+11: sewelas
+12: rolas
+13: telulas
+14: patbelas
+15: limalas
+16: nembelas
+17: pitulas
+18: wolulas
+19: sangalas
+25: selawe
+100: satus
+1000: sewu
+
+== mg
+0: aotra
+1: iray, iraika
+2: roa
+3: telo
+4: efatra
+5: dimy
+6: enina
+7: fito
+8: valo
+9: sivy
+10: folo
+20: roapolo
+30: telopolo
+40: efapolo
+50: dimampolo
+100: zato
+1000: arivo
+
+== mn
+0: тэг
+1: нэг
+2: хоёр, хоёулаа
+3: гурав, гурван, гурвуулаа
+4: дөрөв, дөрвөн, дөрвүүлээ
+5: тав, таван
+6: зургаа, зургаан
+7: долоо, долоон
+8: найм, найман
+9: ес, есөн
+10: арав, арван
+20: хорь, хорин
+30: гуч, гучин
+40: дөч, дөчин
+50: тавь, тавин
+60: жар, жаран
+70: дал, далан
+80: ная, наян
+90: ер, ерэн
+100: зуу, зуун
+1000: мянга, мянган
+
+== ny
+0: ziro
+1: chimodzi, mmodzi, imodzi, limodzi
+2: ziwiri, awiri, iwiri
+3: zitatu, atatu, itatu
+4: zinayi, anayi, inayi
+5: zisanu, asanu, isanu
+6: zisanu ndi chimodzi, asanu ndi mmodzi
+7: zisanu ndi ziwiri, asanu ndi awiri
+8: zisanu ndi zitatu, asanu ndi atatu
+9: zisanu ndi zinayi, asanu ndi anayi
+10: khumi
+
+== om
+0: zeeroo
+1: tokko
+2: lama
+3: sadii
+4: afur
+5: shan
+6: ja'a, jaha
+7: torba
+8: saddeet
+9: sagal
+10: kudhan
+20: digdama
+30: soddoma
+40: afurtama
+50: shantama
+100: dhibba
+1000: kuma
+
+== ps
+0: صفر
+1: یو, یوه
+2: دوه, دوې
+3: درې
+4: څلور
+5: پنځه
+6: شپږ
+7: اووه, اوه
+8: اته
+9: نهه
+10: لس
+11: یوولس
+12: دولس
+13: دیارلس
+14: څوارلس
+15: پنځلس
+16: شپاړس
+17: اوولس
+18: اتلس
+19: نولس
+20: شل
+30: دېرش
+40: څلوېښت
+50: پنځوس
+60: شپېته
+70: اویا
+80: اتیا
+100: سل
+1000: زر
+
+== rw
+0: zeru
+1: rimwe, umwe, imwe, kamwe
+2: kabiri, babiri, abiri, ebyiri, bibiri
+3: gatatu, batatu, atatu, eshatu, bitatu
+4: kane, bane, enye
+5: gatanu, batanu, atanu, eshanu, bitanu
+6: gatandatu, batandatu, esheshatu
+7: karindwi, barindwi, indwi
+8: umunani
+9: icyenda
+10: icumi
+20: makumyabiri
+100: ijana
+1000: igihumbi
+
+== sn
+1: poshi, motsi, mumwe
+2: piri, vaviri, maviri
+3: tatu, vatatu, matatu
+4: china, vana, mana
+5: shanu, vashanu, mashanu
+6: tanhatu, vatanhatu, matanhatu
+7: nomwe, vanomwe, manomwe
+8: sere, vasere, masere
+9: pfumbamwe, vapfumbamwe, mapfumbamwe
+10: gumi
+
+== so
+0: eber
+1: hal, kow
+2: laba
+3: saddex
+4: afar
+5: shan
+6: lix
+7: toddoba, todoba
+8: siddeed
+9: sagaal
+10: toban
+20: labaatan
+30: soddon
+40: afartan
+50: konton
+60: lixdan
+70: toddobaatan
+80: siddeetan
+90: sagaashan
+100: boqol
+1000: kun
+
+== tg
+0: сифр
+1: як
+2: ду
+3: се
+4: чор, чаҳор
+5: панҷ
+6: шаш
+7: ҳафт
+8: ҳашт
+9: нӯҳ
+10: даҳ
+11: ёздаҳ
+12: дувоздаҳ
+13: сездаҳ
+14: чордаҳ
+15: понздаҳ
+16: шонздаҳ
+17: ҳабдаҳ
+18: ҳаждаҳ
+19: нуздаҳ
+20: бист
+30: сӣ
+40: чил
+50: панҷоҳ
+60: шаст
+70: ҳафтод
+80: ҳаштод
+90: навад
+100: сад
+1000: ҳазор
+
+== ti
+0: ዜሮ, ባዶ
+1: ሓደ
+2: ክልተ
+3: ሰለስተ
+4: ኣርባዕተ
+5: ሓሙሽተ
+6: ሽዱሽተ
+7: ሸውዓተ, ሾብዓተ
+8: ሸሞንተ, ሾሞንተ
+9: ትሽዓተ
+10: ዓሰርተ
+20: ዕስራ
+30: ሰላሳ
+40: ኣርብዓ
+50: ሓምሳ
+100: ሚእቲ
+1000: ሽሕ
+
+== uz
+0: nol
+1: bir, bitta
+2: ikki, ikkita
+3: uch, uchta
+4: to'rt, toʻrt, to'rtta, toʻrtta
+5: besh, beshta
+6: olti, oltita
+7: yetti, yettita
+8: sakkiz, sakkizta
+9: to'qqiz, toʻqqiz, to'qqizta, toʻqqizta
+10: o'n, oʻn, o'nta, oʻnta
+20: yigirma
+30: o'ttiz, oʻttiz
+40: qirq
+50: ellik
+60: oltmish
+70: yetmish
+80: sakson
+90: to'qson, toʻqson
+100: yuz
+1000: ming
+
+== xh
+1: nye, inye, omnye
+2: mbini, zimbini, ababini
+3: ntathu, zintathu, abathathu
+4: zine, abane
+5: ntlanu, zintlanu, abahlanu
+6: ntandathu, zintandathu, abathandathu
+7: sixhenxe, abasixhenxe
+8: sibhozo, abasibhozo
+9: lithoba, abalithoba
+10: lishumi, abalishumi
+100: ikhulu
+1000: iwaka
+
+== yo
+0: òdo, odo
+1: ọ̀kan, ẹyọ kan, ení
+2: èjì, méjì, eji, meji
+3: ẹ̀ta, mẹ́ta, eta, meta
+4: ẹ̀rin, mẹ́rin, erin, merin
+5: àrún, márùn-ún, márùn, arun, marun
+6: ẹ̀fà, mẹ́fà, efa, mefa
+7: èje, méje, eje, meje
+8: ẹ̀jọ, mẹ́jọ, ejo, mejo
+9: ẹ̀sán, mẹ́sàn-án, mẹ́sàn, esan, mesan
+10: ẹ̀wá, mẹ́wàá, ewa, mewa
+20: ogún, ogun
+100: ọgọ́rùn-ún
+1000: ẹgbẹ̀rún
+
+== zu
+0: iqanda
+1: kunye, kanye, munye, oyedwa, inye
+2: kubili, mabili, ababili, ezimbili, amabili
+3: kuthathu, mathathu, abathathu, ezintathu, amathathu
+4: kune, mane, abane, ezine, amane
+5: kuhlanu, mahlanu, abahlanu, ezinhlanu, amahlanu
+6: isithupha, ayisithupha, abayisithupha
+7: isikhombisa, ayisikhombisa, abayisikhombisa
+8: isishiyagalombili
+9: isishiyagalolunye
+10: ishumi
+100: ikhulu
+1000: inkulungwane
+
+== la
+0: nihil
+1: unus, una, unum
+2: duo, duae
+3: tres, tria
+4: quattuor
+5: quinque
+6: sex
+7: septem
+8: octo
+9: novem
+10: decem
+11: undecim
+12: duodecim
+20: viginti
+30: triginta
+50: quinquaginta
+100: centum
+1000: mille
+
+== en
+last: last
+
+== es
+last: último, última
+
+== fr
+last: dernier, dernière
+
+== it
+last: ultimo, ultima
+
+== pt
+last: último, última
+
+== sv
+last: sista
+
+== da
+last: sidste
+
+== vi
+last: cuối cùng
+n1: đầu tiên, thứ nhất
+n2: thứ hai
+
+== ro
+last: ultimul, ultima
+
+== el
+last: τελευταίο, τελευταία, τελευταίος
+
+== th
+last: สุดท้าย

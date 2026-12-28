@@ -1,0 +1,107 @@
+{
+  "id": "mattermost",
+  "kind": "channel",
+  "name": "Mattermost",
+  "about": "Create a bot account under Integrations and paste its token. Works with your own server on a local network. It answers direct messages, and in channels when it is mentioned.",
+  "docs": "https://developers.mattermost.com/api-documentation/",
+  "fields": [
+    {
+      "key": "url",
+      "label": "Server",
+      "hint": "https://chat.example.org",
+      "required": true
+    },
+    {
+      "key": "token",
+      "label": "Bot token",
+      "secret": true,
+      "required": true
+    }
+  ],
+  "markup": "markdown",
+  "limit": 4000,
+  "socket": {
+    "url": "{{replace(url, \"http\", \"ws\")}}/api/v4/websocket",
+    "send": [
+      {
+        "body": {
+          "seq": 1,
+          "action": "authentication_challenge",
+          "data": {
+            "token": "{{token}}"
+          }
+        }
+      }
+    ],
+    "keep": {
+      "me": "if(event.event == \"hello\", event.broadcast.user_id, null)"
+    },
+    "fail": "if(event.status == \"FAIL\", event.error.message, \"\")"
+  },
+  "read": {
+    "items": "js: body.event === 'posted' ? [JSON.parse(body.data.post)].filter(p => p.user_id !== fields.me && !(p.props || {}).from_bot && !p.type && (body.data.channel_type === 'D' || (body.data.mentions || '').includes(fields.me))).map(p => ({ ...p, direct: body.data.channel_type === 'D', sender: body.data.sender_name })) : []",
+    "id": "item.id",
+    "peer": "js: item.direct ? item.channel_id : item.channel_id + ':' + (item.root_id || item.id)",
+    "name": "replace(item.sender, \"@\", \"\")",
+    "text": "js: item.direct ? item.message : (item.message || '').replace(/^@\\S+\\s*/, '')",
+    "file": "item.file_ids[0]",
+    "fileName": "item.metadata.files[0].name"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/api/v4/users/me",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "name": "response.username"
+      }
+    },
+    "text": {
+      "url": "{{url}}/api/v4/posts",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "channel_id": "{{split(peer, \":\")[0]}}",
+        "root_id": "=split(peer, \":\")[1]",
+        "message": "=text"
+      }
+    },
+    "upload": {
+      "url": "{{url}}/api/v4/files",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "form": {
+        "channel_id": "{{split(peer, \":\")[0]}}",
+        "files": "@file"
+      },
+      "read": {
+        "id": "response.file_infos[0].id"
+      }
+    },
+    "attach": {
+      "url": "{{url}}/api/v4/posts",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "channel_id": "{{split(peer, \":\")[0]}}",
+        "root_id": "=split(peer, \":\")[1]",
+        "message": "{{caption}}",
+        "file_ids": [
+          "{{media}}"
+        ]
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{url}}/api/v4/files/{{media}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OpenBot Studio",
+  "mainBinaryName": "openbot-studio",
+  "identifier": "io.github.asrivastava-curatorial-ws.openbot-studio",
+  "build": { "frontendDist": "splash" },
+  "app": {
+    "windows": [],
+    "security": { "csp": "default-src 'self'; style-src 'unsafe-inline'" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "copyright": "GPL-3.0-or-later",
+    "publisher": "Abhisht Srivastava",
+    "homepage": "https://github.com/asrivastava-curatorial-ws/openbot-studio",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "shortDescription": "Build chatbots, voicebots, agents and automations on your own computer",
+    "longDescription": "A visual editor for chatbots, voicebots, AI agents and automations that work offline, in over 100 languages. Publish them as a page, a kiosk, a chat button on other websites, a website without a server, on 18 messaging services such as WhatsApp and Telegram, or on the phone.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "externalBin": ["binaries/openbot-server"],
+    "linux": {
+      "deb": {
+        "section": "devel",
+        "depends": ["gstreamer1.0-plugins-base", "gstreamer1.0-plugins-good"],
+        "recommends": ["espeak-ng", "ffmpeg", "poppler-utils", "gstreamer1.0-plugins-bad"],
+        "desktopTemplate": "openbot-studio.desktop"
+      },
+      "appimage": { "bundleMediaFramework": true },
+      "rpm": { "recommends": ["espeak-ng", "ffmpeg-free", "poppler-utils"], "desktopTemplate": "openbot-studio.desktop" }
+    },
+    "macOS": { "minimumSystemVersion": "12.0", "signingIdentity": "-", "entitlements": "Entitlements.plist" },
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}

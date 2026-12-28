@@ -1,0 +1,75 @@
+{
+  "id": "android-sms",
+  "kind": "channel",
+  "name": "SMS with your own phone",
+  "about": "Uses the free app SMS Gateway for Android on a phone with a SIM card, in local server mode. The webhook is registered by itself; the phone must be able to reach this server over HTTPS.",
+  "docs": "https://docs.sms-gate.app/",
+  "fields": [
+    {
+      "key": "url",
+      "label": "The phone's address",
+      "hint": "http://192.168.1.20:8080",
+      "required": true
+    },
+    {
+      "key": "user",
+      "label": "User name",
+      "required": true
+    },
+    {
+      "key": "password",
+      "label": "Password",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "signingKey",
+      "label": "Signing key",
+      "hint": "In the app: Settings, Webhooks",
+      "secret": true,
+      "required": true
+    }
+  ],
+  "markup": "plain",
+  "limit": 600,
+  "webhook": {
+    "signature": {
+      "header": "x-signature",
+      "secret": "{{signingKey}}",
+      "over": "{{raw}}{{header.x_timestamp}}"
+    }
+  },
+  "read": {
+    "items": "if(body.event == \"sms:received\", [body], [])",
+    "id": "item.payload.messageId",
+    "peer": "default(item.payload.sender, item.payload.phoneNumber)",
+    "text": "item.payload.message"
+  },
+  "calls": {
+    "setup": {
+      "url": "{{url}}/webhooks",
+      "headers": {
+        "Authorization": "Basic {{base64(user + \":\" + password)}}"
+      },
+      "body": {
+        "id": "openbot",
+        "url": "{{hookUrl}}",
+        "event": "sms:received"
+      }
+    },
+    "text": {
+      "url": "{{url}}/message",
+      "headers": {
+        "Authorization": "Basic {{base64(user + \":\" + password)}}"
+      },
+      "body": {
+        "textMessage": {
+          "text": "=text"
+        },
+        "phoneNumbers": [
+          "{{peer}}"
+        ]
+      }
+    }
+  }
+}

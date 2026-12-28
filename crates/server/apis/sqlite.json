@@ -1,0 +1,8 @@
+{
+  "id": "sqlite", "kind": "database", "speaks": "sqlite", "name": "SQLite file",
+  "about": "One file on this computer.", "docs": "https://www.sqlite.org/lang.html",
+  "fields": [
+    { "key": "file", "label": "File", "value": "/srv/data/visitors.db", "required": true },
+    { "key": "readOnly", "label": "Only read", "value": "yes", "options": ["yes", "no"], "hint": "Yes refuses everything that changes data" }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Announcements in many languages",
+  "about": "Turns one announcement into six languages at the same time, and makes a page to print.",
+  "needs": [
+   "model"
+  ],
+  "open": "runs/form"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Announcements in many languages",
+  "description": "Turns one announcement into six languages at the same time, and makes a page to print.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Announcements"
+   },
+   "avatar": "📣",
+   "accent": "#a371f7"
+  },
+  "flows": {
+   "announce": {
+    "name": "Announce",
+    "order": 1,
+    "about": "Translates an announcement into every language of the list.",
+    "inputs": [
+     {
+      "name": "text",
+      "about": "The announcement, in English",
+      "kind": "long",
+      "needed": true,
+      "label": {
+       "en": "The announcement, in English"
+      }
+     }
+    ],
+    "output": "result"
+   },
+   "into": {
+    "name": "Into one language",
+    "order": 2,
+    "about": "Translates the announcement into one language.",
+    "inputs": [
+     {
+      "name": "language",
+      "needed": true,
+      "about": "The language"
+     },
+     {
+      "name": "text",
+      "needed": true,
+      "about": "The announcement"
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {}
+   },
+   "ask": {
+    "id": "ask",
+    "type": "question",
+    "title": "",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "text": {
+      "en": "What shall I announce? Write it in English."
+     },
+     "expect": "text",
+     "var": "text"
+    }
+   },
+   "go": {
+    "id": "go",
+    "type": "flow",
+    "title": "",
+    "x": 660,
+    "y": 20,
+    "data": {
+     "flow": "announce",
+     "back": true
+    }
+   },
+   "tell": {
+    "id": "tell",
+    "type": "message",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "{{result}}"
+      }
+     ]
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 60,
+    "data": {},
+    "flow": "announce"
+   },
+   "a_list": {
+    "id": "a_list",
+    "type": "set",
+    "title": "Which languages",
+    "x": 320,
+    "y": 40,
+    "data": {
+     "items": [
+      {
+       "var": "languages",
+       "value": "=[\"Hindi\", \"Kannada\", \"Assamese\", \"Tamil\", \"Telugu\", \"Bengali\"]"
+      }
+     ]
+    },
+    "flow": "announce"
+   },
+   "a_each": {
+    "id": "a_each",
+    "type": "batch",
+    "title": "All at the same time",
+    "x": 660,
+    "y": 20,
+    "data": {
+     "what": "each",
+     "list": "languages",
+     "flow": "into",
+     "item": "language",
+     "atOnce": 3,
+     "var": "made"
+    },
+    "flow": "announce"
+   },
+   "a_text": {
+    "id": "a_text",
+    "type": "set",
+    "title": "Put it together",
+    "x": 980,
+    "y": 0,
+    "data": {
+     "items": [
+      {
+       "var": "page",
+       "value": "# Announcement\n\n{{text}}\n\n{{join(map(made, \"## \" + it.language + \"\\n\\n\" + it.text), \"\\n\\n\")}}"
+      }
+     ]
+    },
+    "flow": "announce"
+   },
+   "a_file": {
+    "id": "a_file",
+    "type": "file",
+    "title": "A page to print",
+    "x": 1300,
+    "y": 20,
+    "data": {
+     "op": "make",
+     "name": "announcement",
+     "kind": "html",
+     "data": "{{page}}",
+     "var": "file"
+    },
+    "flow": "announce"
+   },
+   "a_set": {
+    "id": "a_set",
+    "type": "set",
+    "title": "",
+    "x": 1640,
+    "y": 40,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "{{page}}\n\n[{{file.name}}]({{file.url}})"
+      }
+     ]
+    },
+    "flow": "announce"
+   },
+   "a_bad": {
+    "id": "a_bad",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 140,
+    "data": {
+     "failed": "It could not be translated: {{error}}"
+    },
+    "flow": "announce"
+   },
+   "a_end": {
+    "id": "a_end",
+    "type": "end",
+    "title": "",
+    "x": 1960,
+    "y": 60,
+    "data": {
+     "back": true
+    },
+    "flow": "announce"
+   },
+   "t0": {
+    "id": "t0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 60,
+    "data": {},
+    "flow": "into"
+   },
+   "t_ai": {
+    "id": "t_ai",
+    "type": "ai",
+    "title": "Translate",
+    "x": 320,
+    "y": 20,
+    "data": {
+     "instructions": "Translate this announcement of a museum into {{language}}, the way people there really speak. Keep names, numbers and times as they are. Give only the translation.",
+     "input": "{{text}}",
+     "start": "answer",
+     "useKnowledge": false,
+     "history": 0,
+     "say": false,
+     "var": "done"
+    },
+    "flow": "into",
+    "retry": {
+     "times": 1,
+     "wait": 1
+    }
+   },
+   "t_set": {
+    "id": "t_set",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={language: language, text: done}"
+      }
+     ]
+    },
+    "flow": "into"
+   },
+   "t_bad": {
+    "id": "t_bad",
+    "type": "end",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "failed": "{{language}}: {{error || \"no model is running\"}}"
+    },
+    "flow": "into"
+   },
+   "t_end": {
+    "id": "t_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 80,
+    "data": {},
+    "flow": "into"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "ask"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "ask",
+    "port": "next",
+    "to": "go"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "go",
+    "port": "next",
+    "to": "tell"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "tell",
+    "port": "next",
+    "to": "ask"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "a0",
+    "port": "next",
+    "to": "a_list"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "a_list",
+    "port": "next",
+    "to": "a_each"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "a_each",
+    "port": "next",
+    "to": "a_text"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "a_text",
+    "port": "next",
+    "to": "a_file"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "a_file",
+    "port": "next",
+    "to": "a_set"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "a_set",
+    "port": "next",
+    "to": "a_end"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "a_each",
+    "port": "else",
+    "to": "a_bad"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "a_file",
+    "port": "else",
+    "to": "a_set"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "t0",
+    "port": "next",
+    "to": "t_ai"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "t_ai",
+    "port": "next",
+    "to": "t_set"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "t_set",
+    "port": "next",
+    "to": "t_end"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "t_ai",
+    "port": "else",
+    "to": "t_bad"
+   }
+  },
+  "routines": {
+   "form": {
+    "order": 0,
+    "on": true,
+    "name": "Translate an announcement",
+    "when": "form",
+    "flow": "announce",
+    "open": false,
+    "reply": true,
+    "title": {
+     "en": "Announce something"
+    },
+    "text": {
+     "en": "It is translated into six languages. This takes a minute or two."
+    },
+    "button": {
+     "en": "Translate it"
+    },
+    "sample": {
+     "body": {
+      "text": "The planetarium is closed today, because the projector is being repaired. All other shows take place at the usual times."
+     }
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "announce",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 240,
+    "text": "### Announcements in many languages\n**Try it:** open Automate, “Translate an announcement”, and press “Run it now”. The result has every language and a page to print.\n\n**What to look at:** the languages are in the first step. Each one is a run of the flow “Into one language”, three at a time. The variable of the first step is a list, and you can put in as many as you like.\n\n**Before you use it:** have someone who speaks the language read the text. Small models make mistakes, above all in Assamese and Kannada.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Six languages at once",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "## Assamese"
+       },
+       {
+        "kind": "result",
+        "value": "announcement.html"
+       }
+      ]
+     }
+    ],
+    "routine": "form",
+    "replies": {
+     "t_ai": "(a translation)"
+    }
+   }
+  }
+ }
+}

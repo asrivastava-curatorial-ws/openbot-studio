@@ -1,0 +1,40 @@
+{
+  "id": "mail-api",
+  "kind": "email",
+  "name": "Mail service with a web API",
+  "about": "A template for services that send email when they get a web request. Edit the API to match yours.",
+  "docs": "",
+  "fields": [
+    {
+      "key": "url",
+      "label": "Address",
+      "required": true
+    },
+    {
+      "key": "key",
+      "label": "API key",
+      "secret": true
+    },
+    {
+      "key": "from",
+      "label": "Sender",
+      "required": true
+    }
+  ],
+  "calls": {
+    "send": {
+      "url": "{{url}}",
+      "headers": {
+        "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}"
+      },
+      "body": {
+        "from": "{{from}}",
+        "to": "=to",
+        "reply_to": "=if(replyTo, replyTo, null)",
+        "subject": "{{subject}}",
+        "text": "=text",
+        "html": "=html"
+      }
+    }
+  }
+}

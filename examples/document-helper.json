@@ -1,0 +1,161 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "chat",
+  "name": "Document helper",
+  "about": "Answers from the PDFs you add. Works with or without a model.",
+  "needs": [
+   "model?"
+  ],
+  "open": "flow"
+ },
+ "bot": {
+  "format": "openbot/1",
+  "id": "",
+  "name": "Document helper",
+  "description": "Answers only from the documents you add, and says so when they don't cover something.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "autoLanguage": true,
+  "ai": {
+   "system": "You help people find answers in an organisation's own documents.",
+   "temperature": 0.3,
+   "maxTokens": 400,
+   "model": ""
+  },
+  "look": {
+   "title": {
+    "en": "Document helper",
+    "hi": "दस्तावेज़ सहायक",
+    "kn": "ದಾಖಲೆ ಸಹಾಯಕ",
+    "as": "নথি সহায়ক"
+   },
+   "subtitle": {
+    "en": "Answers from our documents",
+    "hi": "हमारे दस्तावेज़ों से उत्तर",
+    "kn": "ನಮ್ಮ ದಾಖಲೆಗಳಿಂದ ಉತ್ತರಗಳು",
+    "as": "আমাৰ নথিৰ পৰা উত্তৰ"
+   },
+   "avatar": "📚",
+   "accent": "#2f81f7",
+   "theme": "dark",
+   "stage": false
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "",
+    "x": 320,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "Hello! Ask a question and I'll look it up in our documents.",
+       "hi": "नमस्ते! सवाल पूछिए, मैं हमारे दस्तावेज़ों में देखकर बताऊँगा।",
+       "kn": "ನಮಸ್ಕಾರ! ಪ್ರಶ್ನೆ ಕೇಳಿ, ನಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಹುಡುಕಿ ಹೇಳುತ್ತೇನೆ.",
+       "as": "নমস্কাৰ! প্ৰশ্ন সোধক, মই আমাৰ নথিত বিচাৰি ক'ম।"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "id": "ai",
+    "type": "ai",
+    "title": "Answer from documents",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "instructions": "",
+     "input": "{{last}}",
+     "start": "auto",
+     "useKnowledge": true,
+     "grounded": true,
+     "top": 5,
+     "history": 8,
+     "keepGoing": true,
+     "exits": [],
+     "fallback": {
+      "en": "Our documents don't say anything about that.",
+      "hi": "हमारे दस्तावेज़ों में इसकी जानकारी नहीं है।",
+      "kn": "ನಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಇದರ ಮಾಹಿತಿ ಇಲ್ಲ.",
+      "as": "আমাৰ নথিত এই বিষয়ে একো নাই।"
+     }
+    }
+   },
+   "bye": {
+    "id": "bye",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "text": {
+      "en": "Glad to help. Goodbye!",
+      "hi": "मदद करके खुशी हुई। नमस्ते!",
+      "kn": "ಸಹಾಯ ಮಾಡಲು ಸಂತೋಷವಾಯಿತು. ನಮಸ್ಕಾರ!",
+      "as": "সহায় কৰি ভাল লাগিল। নমস্কাৰ!"
+     }
+    }
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "hello",
+    "port": "next",
+    "to": "ai"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "ai",
+    "port": "next",
+    "to": "bye"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Never guesses what no document says",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "look it up"
+       }
+      ]
+     },
+     {
+      "say": "When does the garden open?",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "don't say anything about that"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

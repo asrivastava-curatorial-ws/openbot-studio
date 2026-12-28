@@ -1,0 +1,195 @@
+{
+  "id": "telegram",
+  "kind": "channel",
+  "name": "Telegram",
+  "about": "Create a bot with @BotFather in Telegram and paste its token. Works from any network with internet; no public address needed.",
+  "docs": "https://core.telegram.org/bots/api",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Bot token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://api.telegram.org"
+    }
+  ],
+  "markup": "html",
+  "limit": 4000,
+  "read": {
+    "items": "body.result",
+    "cursor": "item.update_id + 1",
+    "id": "item.update_id",
+    "peer": "default(item.message.chat.id, item.callback_query.message.chat.id)",
+    "name": "default(item.message.from.first_name, item.callback_query.from.first_name)",
+    "lang": "default(item.message.from.language_code, item.callback_query.from.language_code)",
+    "text": "default(item.message.text, item.message.caption)",
+    "choice": "item.callback_query.data",
+    "voice": "default(item.message.voice.file_id, item.message.audio.file_id)",
+    "file": "js: (m => m ? (m.photo ? m.photo[m.photo.length - 1].file_id : (m.document || m.video || {}).file_id) : null)(item.message)",
+    "fileName": "default(item.message.document.file_name, if(item.message.photo, \"photo.jpg\", \"\"))",
+    "lat": "item.message.location.latitude",
+    "lon": "item.message.location.longitude",
+    "start": "starts(item.message.text, \"/start\")",
+    "reply": "item.callback_query.id"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/bot{{token}}/getMe",
+      "read": {
+        "name": "\"@\" + response.result.username"
+      }
+    },
+    "poll": {
+      "url": "{{url}}/bot{{token}}/getUpdates",
+      "timeout": 65,
+      "body": {
+        "offset": "=cursor",
+        "timeout": 50,
+        "allowed_updates": [
+          "message",
+          "callback_query"
+        ]
+      }
+    },
+    "ack": {
+      "when": "reply",
+      "url": "{{url}}/bot{{token}}/answerCallbackQuery",
+      "body": {
+        "callback_query_id": "=reply"
+      }
+    },
+    "typing": {
+      "url": "{{url}}/bot{{token}}/sendChatAction",
+      "body": {
+        "chat_id": "=peer",
+        "action": "typing"
+      }
+    },
+    "text": {
+      "url": "{{url}}/bot{{token}}/sendMessage",
+      "body": {
+        "chat_id": "=peer",
+        "text": "=text",
+        "parse_mode": "HTML"
+      }
+    },
+    "choices": {
+      "url": "{{url}}/bot{{token}}/sendMessage",
+      "body": {
+        "chat_id": "=peer",
+        "text": "=text",
+        "parse_mode": "HTML",
+        "reply_markup": {
+          "inline_keyboard": {
+            "$each": "choices",
+            "$do": [
+              {
+                "text": "{{it.label}}{{if(it.note, \" · \" + it.note, \"\")}}",
+                "callback_data": "{{it.id}}"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "links": {
+      "url": "{{url}}/bot{{token}}/sendMessage",
+      "body": {
+        "chat_id": "=peer",
+        "text": "=text",
+        "parse_mode": "HTML",
+        "reply_markup": {
+          "inline_keyboard": {
+            "$each": "links",
+            "$do": [
+              {
+                "text": "{{it.label}}",
+                "url": "{{it.url}}"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "place": {
+      "url": "{{url}}/bot{{token}}/sendMessage",
+      "body": {
+        "chat_id": "=peer",
+        "text": "=text",
+        "reply_markup": {
+          "keyboard": [
+            [
+              {
+                "text": "📍",
+                "request_location": true
+              }
+            ]
+          ],
+          "resize_keyboard": true,
+          "one_time_keyboard": true
+        }
+      }
+    },
+    "image": {
+      "url": "{{url}}/bot{{token}}/sendPhoto",
+      "form": {
+        "chat_id": "{{peer}}",
+        "caption": "{{caption}}",
+        "parse_mode": "HTML",
+        "photo": "@image"
+      }
+    },
+    "audio": {
+      "url": "{{url}}/bot{{token}}/sendAudio",
+      "form": {
+        "chat_id": "{{peer}}",
+        "caption": "{{caption}}",
+        "parse_mode": "HTML",
+        "audio": "@audio"
+      }
+    },
+    "video": {
+      "url": "{{url}}/bot{{token}}/sendVideo",
+      "form": {
+        "chat_id": "{{peer}}",
+        "caption": "{{caption}}",
+        "parse_mode": "HTML",
+        "video": "@video"
+      }
+    },
+    "file": {
+      "url": "{{url}}/bot{{token}}/sendDocument",
+      "form": {
+        "chat_id": "{{peer}}",
+        "caption": "{{caption}}",
+        "parse_mode": "HTML",
+        "document": "@document"
+      }
+    },
+    "voice": {
+      "url": "{{url}}/bot{{token}}/sendVoice",
+      "form": {
+        "chat_id": "{{peer}}",
+        "voice": "@audio"
+      }
+    },
+    "media": {
+      "url": "{{url}}/bot{{token}}/getFile",
+      "body": {
+        "file_id": "=media"
+      },
+      "read": {
+        "url": "response.result.file_path"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{url}}/file/bot{{token}}/{{media}}"
+    }
+  }
+}

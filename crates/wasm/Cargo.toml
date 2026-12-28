@@ -1,0 +1,16 @@
+[package]
+name = "openbot-wasm"
+description = "The OpenBot engine for exported websites"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+openbot-core.workspace = true
+serde_json.workspace = true

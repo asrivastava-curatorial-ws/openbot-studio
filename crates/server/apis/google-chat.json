@@ -1,0 +1,57 @@
+{
+  "id": "google-chat",
+  "kind": "channel",
+  "name": "Google Chat",
+  "about": "Configure a Chat app in the Google Cloud console with the HTTP endpoint shown here and the project number as its audience. Needs this server on a public HTTPS address. Replies have to be ready within 30 seconds, and nothing can be sent later.",
+  "docs": "https://developers.google.com/workspace/chat/receive-respond-interactions",
+  "fields": [
+    {
+      "key": "project",
+      "label": "Project number",
+      "required": true
+    },
+    {
+      "key": "issuer",
+      "label": "Issuer",
+      "value": "chat@system.gserviceaccount.com"
+    },
+    {
+      "key": "keys",
+      "label": "Address of the keys",
+      "value": "https://www.googleapis.com/service_accounts/v1/jwk/chat@system.gserviceaccount.com"
+    }
+  ],
+  "markup": "slack",
+  "webhook": {
+    "jwt": {
+      "issuer": "{{issuer}}",
+      "audience": "{{project}}",
+      "keys": "{{keys}}"
+    },
+    "answer": {
+      "$if": "body.chat",
+      "$then": {
+        "hostAppDataAction": {
+          "chatDataAction": {
+            "createMessageAction": {
+              "message": {
+                "text": "=text"
+              }
+            }
+          }
+        }
+      },
+      "$else": {
+        "text": "=text"
+      }
+    }
+  },
+  "read": {
+    "items": "js: body.chat && body.chat.messagePayload ? [{ ...body.chat.messagePayload.message, space: body.chat.messagePayload.space, user: body.chat.user }] : body.type === 'MESSAGE' || body.eventType === 'MESSAGE' ? [{ ...body.message, space: body.space, user: body.user }] : []",
+    "id": "item.name",
+    "peer": "js: item.space.name + '/' + ((item.user || item.sender || {}).name || '')",
+    "name": "default(item.user.displayName, item.sender.displayName)",
+    "text": "trim(default(item.argumentText, item.text))"
+  },
+  "calls": {}
+}

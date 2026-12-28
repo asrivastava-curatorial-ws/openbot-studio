@@ -1,0 +1,6 @@
+{
+  "id": "tts-program", "kind": "tts", "name": "Any voice program",
+  "about": "Runs a program on this computer. It gets the text on standard input and writes a WAV file to {{output}}.", "docs": "",
+  "fields": [{ "key": "model", "label": "Model or setting", "hint": "Available as {{model}}" }],
+  "run": ["piper", "-m", "{{default(voice, model)}}", "-f", "{{output}}"]
+}

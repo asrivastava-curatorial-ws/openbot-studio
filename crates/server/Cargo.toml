@@ -1,0 +1,71 @@
+[package]
+name = "openbot-server"
+description = "OpenBot Studio server: editor, API, voice and channels in one binary"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "openbot_server"
+
+[[bin]]
+name = "openbot-server"
+path = "src/main.rs"
+
+[dependencies]
+openbot-core = { workspace = true, features = ["detect", "languages"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+anyhow = "1"
+argon2 = "0.5"
+axum = { version = "0.8", features = ["ws", "multipart"] }
+axum-server = { version = "0.7", default-features = false, features = ["tls-rustls-no-provider"] }
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+chrono-tz = { version = "0.10", default-features = false }
+flate2 = "1"
+futures-util = "0.3"
+regex-lite = "0.1"
+hmac = "0.12"
+if-addrs = "0.13"
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "rustls-native-certs", "hostname"] }
+mail-parser = "0.11"
+mime_guess = "2"
+mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust", "rustls-tls", "ring", "tls12"] }
+pdf_oxide = { version = "0.3", default-features = false }
+sherpa-onnx = "=1.13.8"
+sherpa-onnx-sys = "=1.13.8"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "alternative-backend", "api-24"] }
+bzip2 = "0.5"
+tar = "0.4"
+fs4 = "0.13"
+rand = "0.9"
+rcgen = { version = "0.13", default-features = false, features = ["pem", "ring"] }
+ring = "0.17"
+rquickjs = "0.15"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "stream", "multipart", "json", "charset", "http2"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+rust-embed = "8"
+rustls-native-certs = "0.8"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_yaml_ng = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+subtle = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "process", "io-util", "signal", "fs"] }
+tokio-postgres = "0.7"
+tokio-postgres-rustls = "0.14"
+tokio-rustls = { version = "0.26", default-features = false }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-native-roots"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-normalization = "0.1"
+url = "2"
+which = "7"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]

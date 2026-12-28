@@ -1,0 +1,12 @@
+{
+  "id": "whisper", "kind": "stt", "name": "whisper.cpp",
+  "about": "Good for English and Hindi, usable for Kannada, weak for Assamese.", "docs": "https://github.com/ggml-org/whisper.cpp/tree/master/examples/server",
+  "fields": [{ "key": "url", "label": "Address", "value": "http://127.0.0.1:8178" }],
+  "calls": {
+    "listen": {
+      "url": "{{url}}/inference", "timeout": 60,
+      "form": { "file": "@audio", "language": "{{lang}}", "response_format": "json", "temperature": "0.0", "suppress_nst": "true" },
+      "read": { "text": "response.text", "error": "response.error" }
+    }
+  }
+}

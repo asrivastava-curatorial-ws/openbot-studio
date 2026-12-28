@@ -1,0 +1,46 @@
+{
+  "id": "google-signin",
+  "kind": "signin",
+  "name": "Google",
+  "about": "Works in the name of the person who signs in: spreadsheets, calendar, mail and files. In the Google Cloud console, switch on the APIs you need, and make an OAuth client of the type \"Web application\" under Google Auth Platform, Clients.",
+  "docs": "https://developers.google.com/identity/protocols/oauth2/web-server",
+  "fields": [
+    { "key": "client", "label": "Client ID", "required": true, "hint": "Ends with .apps.googleusercontent.com" },
+    { "key": "secret", "label": "Client secret", "secret": true, "required": true },
+    {
+      "key": "scopes", "label": "What bots may do", "required": true, "value": "https://www.googleapis.com/auth/spreadsheets",
+      "parts": [
+        ["https://www.googleapis.com/auth/spreadsheets", "Read and change spreadsheets"],
+        ["https://www.googleapis.com/auth/calendar.events", "Read and change events in calendars"],
+        ["https://www.googleapis.com/auth/gmail.send", "Send emails"],
+        ["https://www.googleapis.com/auth/gmail.readonly", "Read emails"],
+        ["https://www.googleapis.com/auth/drive.readonly", "Find and read files in Drive"],
+        ["https://www.googleapis.com/auth/drive.file", "Put files into Drive, and change those"],
+        ["https://mail.google.com/", "The whole mailbox, for a mail server connection (IMAP and SMTP)"]
+      ]
+    }
+  ],
+  "calls": {
+    "open": {
+      "method": "GET",
+      "url": "https://accounts.google.com/o/oauth2/v2/auth",
+      "body": {
+        "client_id": "{{client}}", "redirect_uri": "{{back}}", "response_type": "code", "scope": "{{scopes}}", "state": "{{state}}",
+        "code_challenge": "{{challenge}}", "code_challenge_method": "S256", "access_type": "offline", "prompt": "consent"
+      }
+    },
+    "token": {
+      "url": "https://oauth2.googleapis.com/token",
+      "encode": "form",
+      "body": { "grant_type": "authorization_code", "code": "{{code}}", "redirect_uri": "{{back}}", "client_id": "{{client}}", "client_secret": "{{secret}}", "code_verifier": "{{verifier}}" },
+      "read": { "token": "response.access_token", "refresh": "response.refresh_token", "seconds": "response.expires_in", "scopes": "response.scope" }
+    },
+    "refresh": {
+      "url": "https://oauth2.googleapis.com/token",
+      "encode": "form",
+      "body": { "grant_type": "refresh_token", "refresh_token": "{{refresh}}", "client_id": "{{client}}", "client_secret": "{{secret}}" },
+      "read": { "token": "response.access_token", "refresh": "response.refresh_token", "seconds": "response.expires_in", "scopes": "response.scope" }
+    },
+    "revoke": { "url": "https://oauth2.googleapis.com/revoke", "encode": "form", "body": { "token": "=default(refresh, access)" } }
+  }
+}

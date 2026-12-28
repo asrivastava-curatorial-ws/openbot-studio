@@ -1,0 +1,186 @@
+{
+  "id": "discord",
+  "kind": "channel",
+  "name": "Discord",
+  "about": "Create an application at discord.com/developers, add a bot and paste its token. No public address needed. It answers direct messages, and in servers when it is mentioned.",
+  "docs": "https://docs.discord.com/developers/events/gateway",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Bot token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "intents",
+      "label": "Intents",
+      "value": "4609",
+      "hint": "4609 is servers, their messages and direct messages"
+    },
+    {
+      "key": "gateway",
+      "label": "Gateway",
+      "value": "wss://gateway.discord.gg/?v=10&encoding=json"
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://discord.com/api/v10"
+    }
+  ],
+  "markup": "markdown",
+  "limit": 2000,
+  "socket": {
+    "url": "{{gateway}}",
+    "keep": {
+      "seq": "event.s",
+      "me": "if(event.t == \"READY\", event.d.user.id, null)"
+    },
+    "every": "event.d.heartbeat_interval / 1000",
+    "beat": {
+      "op": 1,
+      "d": "=seq"
+    },
+    "send": [
+      {
+        "when": "event.op == 10",
+        "body": {
+          "op": 2,
+          "d": {
+            "token": "{{token}}",
+            "intents": "=number(intents)",
+            "properties": {
+              "os": "linux",
+              "browser": "openbot",
+              "device": "openbot"
+            }
+          }
+        }
+      },
+      {
+        "when": "event.op == 1",
+        "body": {
+          "op": 1,
+          "d": "=seq"
+        }
+      }
+    ],
+    "again": "event.op == 7",
+    "fail": "if(event.op == 9, \"Discord ended the session\", \"\")"
+  },
+  "read": {
+    "items": "js: body.t === 'MESSAGE_CREATE' && !body.d.author.bot && (!body.d.guild_id || (body.d.mentions || []).some(m => m.id === fields.me)) ? [body.d] : body.t === 'INTERACTION_CREATE' && body.d.type === 3 ? [body.d] : []",
+    "id": "item.id",
+    "peer": "item.channel_id",
+    "name": "js: (u => u && (u.global_name || u.username))(item.author || item.user || (item.member || {}).user)",
+    "lang": "item.locale",
+    "text": "js: (item.content || '').replace(/<@!?\\d+>/g, '').trim()",
+    "choice": "item.data.custom_id",
+    "file": "item.attachments[0].url",
+    "fileName": "item.attachments[0].filename",
+    "keep": "if(item.token, item, null)"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/users/@me",
+      "headers": {
+        "Authorization": "Bot {{token}}"
+      },
+      "read": {
+        "name": "response.username"
+      }
+    },
+    "ack": {
+      "when": "keep.token",
+      "url": "{{url}}/interactions/{{keep.id}}/{{keep.token}}/callback",
+      "body": {
+        "type": 6
+      }
+    },
+    "typing": {
+      "url": "{{url}}/channels/{{peer}}/typing",
+      "headers": {
+        "Authorization": "Bot {{token}}"
+      }
+    },
+    "text": {
+      "url": "{{url}}/channels/{{peer}}/messages",
+      "headers": {
+        "Authorization": "Bot {{token}}"
+      },
+      "body": {
+        "content": "=text",
+        "allowed_mentions": {
+          "parse": []
+        }
+      }
+    },
+    "choices": {
+      "max": 25,
+      "url": "{{url}}/channels/{{peer}}/messages",
+      "headers": {
+        "Authorization": "Bot {{token}}"
+      },
+      "body": {
+        "content": "=text",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "components": {
+          "$each": "chunk(choices, 5)",
+          "$do": {
+            "type": 1,
+            "components": {
+              "$each": "it",
+              "$do": {
+                "type": 2,
+                "style": 1,
+                "label": "{{cut(it.label, 80)}}",
+                "custom_id": "{{it.id}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "max": 5,
+      "url": "{{url}}/channels/{{peer}}/messages",
+      "headers": {
+        "Authorization": "Bot {{token}}"
+      },
+      "body": {
+        "content": "=text",
+        "components": [
+          {
+            "type": 1,
+            "components": {
+              "$each": "links",
+              "$do": {
+                "type": 2,
+                "style": 5,
+                "label": "{{cut(it.label, 80)}}",
+                "url": "{{it.url}}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "attach": {
+      "url": "{{url}}/channels/{{peer}}/messages",
+      "headers": {
+        "Authorization": "Bot {{token}}"
+      },
+      "form": {
+        "content": "{{caption}}",
+        "files[0]": "@file"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}"
+    }
+  }
+}

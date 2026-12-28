@@ -1,0 +1,1435 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "chat",
+  "name": "Show booking",
+  "about": "Books seats, keeps them in a table, reminds people and cancels. In four languages.",
+  "needs": [],
+  "open": "flow"
+ },
+ "bot": {
+  "format": "openbot/1",
+  "id": "",
+  "name": "Show booking",
+  "description": "Books seats for daily shows, keeps the bookings in a table, reminds people and cancels, in four languages.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "autoLanguage": true,
+  "look": {
+   "title": {
+    "en": "Show booking",
+    "hi": "शो बुकिंग",
+    "kn": "ಪ್ರದರ್ಶನ ಕಾಯ್ದಿರಿಸುವಿಕೆ",
+    "as": "প্ৰদৰ্শনী সংৰক্ষণ"
+   },
+   "subtitle": {
+    "en": "Free seats for our daily shows",
+    "hi": "हमारे रोज़ के शो के लिए मुफ़्त सीटें",
+    "kn": "ದೈನಂದಿನ ಪ್ರದರ್ಶನಗಳಿಗೆ ಉಚಿತ ಆಸನಗಳು",
+    "as": "দৈনিক প্ৰদৰ্শনীৰ বাবে বিনামূলীয়া আসন"
+   },
+   "launcher": {
+    "en": "Book a show",
+    "hi": "शो बुक करें",
+    "kn": "ಪ್ರದರ್ಶನ ಕಾಯ್ದಿರಿಸಿ",
+    "as": "প্ৰদৰ্শনী সংৰক্ষণ"
+   },
+   "avatar": "🎟️",
+   "accent": "#8957e5",
+   "theme": "dark"
+  },
+  "flows": {
+   "book": {
+    "name": "Book seats",
+    "order": 1,
+    "about": "Books seats for a show on a day the visitor chooses.",
+    "inputs": [],
+    "output": "booking"
+   },
+   "cancel": {
+    "name": "Cancel a booking",
+    "order": 2,
+    "about": "Cancels a booking by its number.",
+    "inputs": [],
+    "output": ""
+   },
+   "reminder": {
+    "name": "Reminder",
+    "order": 3,
+    "about": "Sent the evening before a booked show.",
+    "inputs": [],
+    "output": ""
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 300,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "Greeting",
+    "x": 280,
+    "y": 280,
+    "data": {
+     "texts": [
+      {
+       "en": "Welcome! I can book free seats for our daily shows, or cancel a booking.",
+       "hi": "स्वागत है! मैं हमारे रोज़ के शो के लिए मुफ़्त सीटें बुक कर सकता हूँ, या बुकिंग रद्द कर सकता हूँ।",
+       "kn": "ಸ್ವಾಗತ! ನಮ್ಮ ದೈನಂದಿನ ಪ್ರದರ್ಶನಗಳಿಗೆ ಉಚಿತ ಆಸನಗಳನ್ನು ಕಾಯ್ದಿರಿಸಬಲ್ಲೆ, ಅಥವಾ ಕಾಯ್ದಿರಿಸಿದ್ದನ್ನು ರದ್ದುಮಾಡಬಲ್ಲೆ.",
+       "as": "স্বাগতম! মই আমাৰ দৈনিক প্ৰদৰ্শনীৰ বাবে বিনামূলীয়া আসন সংৰক্ষণ কৰিব পাৰোঁ, বা সংৰক্ষণ বাতিল কৰিব পাৰোঁ।"
+      }
+     ]
+    }
+   },
+   "menu": {
+    "id": "menu",
+    "type": "route",
+    "title": "What do they want?",
+    "x": 580,
+    "y": 240,
+    "data": {
+     "text": {},
+     "wait": true,
+     "threshold": 0.5,
+     "suggest": [
+      {
+       "en": "Book seats",
+       "hi": "सीट बुक करें",
+       "kn": "ಆಸನ ಕಾಯ್ದಿರಿಸಿ",
+       "as": "আসন সংৰক্ষণ কৰক"
+      },
+      {
+       "en": "Cancel my booking",
+       "hi": "मेरी बुकिंग रद्द करें",
+       "kn": "ನನ್ನ ಬುಕಿಂಗ್ ರದ್ದುಮಾಡಿ",
+       "as": "মোৰ সংৰক্ষণ বাতিল কৰক"
+      }
+     ],
+     "intents": [
+      {
+       "id": "book",
+       "label": "Book",
+       "phrases": [
+        "book seats",
+        "I want to book a show",
+        "reserve two seats for tomorrow",
+        "which shows are there",
+        "what can I see today",
+        "tickets for the 3D film",
+        "book for friday",
+        "show timings",
+        "सीट बुक करें",
+        "मुझे शो बुक करना है",
+        "कौन से शो हैं",
+        "कल के लिए दो सीटें",
+        "शो का समय",
+        "ಆಸನ ಕಾಯ್ದಿರಿಸಿ",
+        "ಪ್ರದರ್ಶನ ಬುಕ್ ಮಾಡಬೇಕು",
+        "ಯಾವ ಪ್ರದರ್ಶನಗಳಿವೆ",
+        "ನಾಳೆಗೆ ಎರಡು ಆಸನ",
+        "ಪ್ರದರ್ಶನದ ಸಮಯ",
+        "আসন সংৰক্ষণ কৰক",
+        "প্ৰদৰ্শনী বুক কৰিব লাগে",
+        "কি কি প্ৰদৰ্শনী আছে",
+        "কাইলৈৰ বাবে দুখন আসন",
+        "প্ৰদৰ্শনীৰ সময়",
+        "tickets",
+        "seats",
+        "टिकट चाहिए",
+        "ಟಿಕೆಟ್ ಬೇಕು",
+        "টিকট লাগে"
+       ]
+      },
+      {
+       "id": "cancel",
+       "label": "Cancel",
+       "phrases": [
+        "cancel my booking",
+        "I can not come",
+        "I want to cancel",
+        "delete my reservation",
+        "we are not coming",
+        "मेरी बुकिंग रद्द करें",
+        "मैं नहीं आ सकता",
+        "रद्द करना है",
+        "ನನ್ನ ಬುಕಿಂಗ್ ರದ್ದುಮಾಡಿ",
+        "ನಾನು ಬರಲು ಆಗುವುದಿಲ್ಲ",
+        "ರದ್ದು ಮಾಡಬೇಕು",
+        "মোৰ সংৰক্ষণ বাতিল কৰক",
+        "মই আহিব নোৱাৰোঁ",
+        "বাতিল কৰিব লাগে",
+        "cancel my tickets",
+        "cancel the seats",
+        "मेरे टिकट रद्द करें",
+        "ನನ್ನ ಟಿಕೆಟ್ ರದ್ದುಮಾಡಿ",
+        "মোৰ টিকট বাতিল কৰক"
+       ]
+      }
+     ]
+    }
+   },
+   "do_book": {
+    "id": "do_book",
+    "type": "flow",
+    "title": "Book",
+    "x": 920,
+    "y": 120,
+    "data": {
+     "flow": "book",
+     "values": [],
+     "back": true
+    }
+   },
+   "do_cancel": {
+    "id": "do_cancel",
+    "type": "flow",
+    "title": "Cancel",
+    "x": 920,
+    "y": 300,
+    "data": {
+     "flow": "cancel",
+     "values": [],
+     "back": true
+    }
+   },
+   "again": {
+    "id": "again",
+    "type": "message",
+    "title": "What next?",
+    "x": 1240,
+    "y": 220,
+    "data": {
+     "texts": [
+      {
+       "en": "Can I do anything else for you?",
+       "hi": "क्या मैं आपके लिए कुछ और कर सकता हूँ?",
+       "kn": "ನಿಮಗಾಗಿ ಇನ್ನೇನಾದರೂ ಮಾಡಲೇ?",
+       "as": "আপোনাৰ বাবে আৰু কিবা কৰিব পাৰোঁনে?"
+      }
+     ]
+    }
+   },
+   "sorry": {
+    "id": "sorry",
+    "type": "message",
+    "title": "Not understood",
+    "x": 920,
+    "y": 480,
+    "data": {
+     "texts": [
+      {
+       "en": "Sorry, I can only book shows and cancel bookings.",
+       "hi": "माफ़ कीजिए, मैं केवल शो बुक कर सकता हूँ और बुकिंग रद्द कर सकता हूँ।",
+       "kn": "ಕ್ಷಮಿಸಿ, ನಾನು ಪ್ರದರ್ಶನಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲು ಮತ್ತು ರದ್ದುಮಾಡಲು ಮಾತ್ರ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ.",
+       "as": "ক্ষমা কৰিব, মই কেৱল প্ৰদৰ্শনী সংৰক্ষণ আৰু বাতিল কৰিব পাৰোঁ।"
+      }
+     ]
+    }
+   },
+   "b_start": {
+    "id": "b_start",
+    "type": "start",
+    "title": "",
+    "x": -60,
+    "y": 260,
+    "data": {},
+    "flow": "book"
+   },
+   "b_day": {
+    "id": "b_day",
+    "type": "question",
+    "title": "Which day?",
+    "x": 260,
+    "y": 240,
+    "data": {
+     "text": {
+      "en": "Which day would you like to come?",
+      "hi": "आप किस दिन आना चाहेंगे?",
+      "kn": "ಯಾವ ದಿನ ಬರಲು ಬಯಸುತ್ತೀರಿ?",
+      "as": "আপুনি কোন দিনা আহিব বিচাৰে?"
+     },
+     "expect": "date",
+     "var": "day",
+     "min": "=today()",
+     "max": "=add_days(today(), 30)",
+     "choices": [],
+     "retry": {},
+     "maxRetries": 2,
+     "skipKnown": true
+    },
+    "flow": "book"
+   },
+   "b_shows": {
+    "id": "b_shows",
+    "type": "table",
+    "title": "Look up the shows",
+    "x": 540,
+    "y": 240,
+    "data": {
+     "table": "shows",
+     "op": "find",
+     "filters": [],
+     "values": [],
+     "sort": "time",
+     "descending": false,
+     "top": 20,
+     "var": "shows"
+    },
+    "flow": "book"
+   },
+   "b_which": {
+    "id": "b_which",
+    "type": "question",
+    "title": "Which show?",
+    "x": 820,
+    "y": 220,
+    "data": {
+     "text": {
+      "en": "These shows run on {{day}}. Which one would you like to see?",
+      "hi": "{{day}} को ये शो हैं। आप कौन सा देखना चाहेंगे?",
+      "kn": "{{day}} ರಂದು ಈ ಪ್ರದರ್ಶನಗಳಿವೆ. ಯಾವುದನ್ನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?",
+      "as": "{{day}} ত এই প্ৰদৰ্শনীবোৰ আছে। আপুনি কোনটো চাব বিচাৰে?"
+     },
+     "expect": "choice",
+     "var": "show",
+     "choices": [],
+     "list": "shows",
+     "listLabel": "name",
+     "listValue": "",
+     "listNote": "time",
+     "listImage": "picture",
+     "show": "cards",
+     "retry": {},
+     "maxRetries": 2,
+     "skipKnown": true
+    },
+    "flow": "book"
+   },
+   "b_taken": {
+    "id": "b_taken",
+    "type": "table",
+    "title": "Seats taken that day",
+    "x": 1100,
+    "y": 220,
+    "data": {
+     "table": "bookings",
+     "op": "find",
+     "filters": [
+      {
+       "column": "show",
+       "is": "is",
+       "value": "{{show.name}}"
+      },
+      {
+       "column": "day",
+       "is": "is",
+       "value": "{{day}}"
+      }
+     ],
+     "values": [],
+     "sort": "",
+     "descending": false,
+     "top": 1000,
+     "var": "taken"
+    },
+    "flow": "book"
+   },
+   "b_left": {
+    "id": "b_left",
+    "type": "set",
+    "title": "Seats left",
+    "x": 1380,
+    "y": 220,
+    "data": {
+     "items": [
+      {
+       "var": "left",
+       "value": "=show.seats - sum(taken, \"people\")"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_any": {
+    "id": "b_any",
+    "type": "condition",
+    "title": "Any left?",
+    "x": 1660,
+    "y": 220,
+    "data": {
+     "branches": [
+      {
+       "id": "yes",
+       "label": "Seats left",
+       "expr": "left > 0"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_full": {
+    "id": "b_full",
+    "type": "message",
+    "title": "Full",
+    "x": 1940,
+    "y": 420,
+    "data": {
+     "texts": [
+      {
+       "en": "{{show.label}} is fully booked on {{day}}. Please choose another day.",
+       "hi": "{{day}} को {{show.label}} पूरी तरह बुक है। कृपया कोई और दिन चुनिए।",
+       "kn": "{{day}} ರಂದು {{show.label}} ಸಂಪೂರ್ಣ ಭರ್ತಿಯಾಗಿದೆ. ದಯವಿಟ್ಟು ಬೇರೆ ದಿನ ಆರಿಸಿ.",
+       "as": "{{day}} ত {{show.label}} সম্পূৰ্ণ ভৰ্তি। অনুগ্ৰহ কৰি অন্য এটা দিন বাছক।"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_form": {
+    "id": "b_form",
+    "type": "form",
+    "title": "Who is coming?",
+    "x": 1940,
+    "y": 140,
+    "data": {
+     "text": {
+      "en": "{{show.label}}, {{day}}, {{show.time}}",
+      "hi": "{{show.label}}, {{day}}, {{show.time}}",
+      "kn": "{{show.label}}, {{day}}, {{show.time}}",
+      "as": "{{show.label}}, {{day}}, {{show.time}}"
+     },
+     "confirm": true,
+     "var": "",
+     "useAi": false,
+     "fields": [
+      {
+       "id": "people",
+       "label": {
+        "en": "Seats",
+        "hi": "सीटें",
+        "kn": "ಆಸನಗಳು",
+        "as": "আসন"
+       },
+       "text": {
+        "en": "How many seats? {{left}} are left.",
+        "hi": "कितनी सीटें? {{left}} बची हैं।",
+        "kn": "ಎಷ್ಟು ಆಸನಗಳು? {{left}} ಉಳಿದಿವೆ.",
+        "as": "কিমান আসন? {{left}}খন বাকী আছে।"
+       },
+       "expect": "number",
+       "var": "people",
+       "min": "1",
+       "max": "=min(left, 10)",
+       "choices": []
+      },
+      {
+       "id": "name",
+       "label": {
+        "en": "Name",
+        "hi": "नाम",
+        "kn": "ಹೆಸರು",
+        "as": "নাম"
+       },
+       "text": {
+        "en": "What name shall I put it under?",
+        "hi": "बुकिंग किस नाम से करूँ?",
+        "kn": "ಯಾವ ಹೆಸರಿನಲ್ಲಿ ಕಾಯ್ದಿರಿಸಲಿ?",
+        "as": "কি নামত সংৰক্ষণ কৰিম?"
+       },
+       "expect": "text",
+       "var": "contact.name",
+       "choices": [],
+       "when": "empty(contact.name)"
+      },
+      {
+       "id": "phone",
+       "label": {
+        "en": "Phone",
+        "hi": "फ़ोन",
+        "kn": "ದೂರವಾಣಿ",
+        "as": "ফোন"
+       },
+       "text": {
+        "en": "And a phone number, in case something changes?",
+        "hi": "और एक फ़ोन नंबर, अगर कुछ बदल जाए?",
+        "kn": "ಬದಲಾವಣೆ ಆದರೆ ತಿಳಿಸಲು ಒಂದು ದೂರವಾಣಿ ಸಂಖ್ಯೆ?",
+        "as": "আৰু কিবা সলনি হ’লে জনাবলৈ এটা ফোন নম্বৰ?"
+       },
+       "expect": "phone",
+       "var": "contact.phone",
+       "choices": [],
+       "when": "empty(contact.phone)"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_save": {
+    "id": "b_save",
+    "type": "table",
+    "title": "Write it down",
+    "x": 2220,
+    "y": 140,
+    "data": {
+     "table": "bookings",
+     "op": "add",
+     "filters": [],
+     "values": [
+      {
+       "var": "show",
+       "value": "{{show.name}}"
+      },
+      {
+       "var": "day",
+       "value": "{{day}}"
+      },
+      {
+       "var": "time",
+       "value": "{{show.time}}"
+      },
+      {
+       "var": "people",
+       "value": "=people"
+      },
+      {
+       "var": "name",
+       "value": "{{contact.name}}"
+      },
+      {
+       "var": "phone",
+       "value": "{{contact.phone}}"
+      }
+     ],
+     "sort": "",
+     "descending": false,
+     "top": 1,
+     "var": "booking"
+    },
+    "flow": "book"
+   },
+   "b_count": {
+    "id": "b_count",
+    "type": "track",
+    "title": "Count it",
+    "x": 2500,
+    "y": 140,
+    "data": {
+     "name": "Seats booked",
+     "values": [
+      {
+       "var": "people",
+       "value": "=people"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_done": {
+    "id": "b_done",
+    "type": "message",
+    "title": "Booked",
+    "x": 2780,
+    "y": 140,
+    "data": {
+     "texts": [
+      {
+       "en": "Done! {{people}} seats for {{show.label}} on {{day}} at {{show.time}}. Your booking number is **{{booking.id}}**. Please be there ten minutes early.",
+       "hi": "हो गया! {{day}} को {{show.time}} बजे {{show.label}} के लिए {{people}} सीटें। आपका बुकिंग नंबर **{{booking.id}}** है। कृपया दस मिनट पहले पहुँचिए।",
+       "kn": "ಆಯಿತು! {{day}} ರಂದು {{show.time}} ಗಂಟೆಗೆ {{show.label}} ಗಾಗಿ {{people}} ಆಸನಗಳು. ನಿಮ್ಮ ಬುಕಿಂಗ್ ಸಂಖ್ಯೆ **{{booking.id}}**. ದಯವಿಟ್ಟು ಹತ್ತು ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಬನ್ನಿ.",
+       "as": "হ’ল! {{day}} ত {{show.time}} বজাত {{show.label}}ৰ বাবে {{people}}খন আসন। আপোনাৰ সংৰক্ষণ নম্বৰ **{{booking.id}}**। অনুগ্ৰহ কৰি দহ মিনিট আগতে আহিব।"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_later": {
+    "id": "b_later",
+    "type": "later",
+    "title": "Remind them the day before",
+    "x": 3060,
+    "y": 140,
+    "data": {
+     "flow": "reminder",
+     "after": 1,
+     "unit": "days",
+     "at": "=add_days(day, -1) + \" 17:00\"",
+     "cancel": false
+    },
+    "flow": "book"
+   },
+   "b_end": {
+    "id": "b_end",
+    "type": "end",
+    "title": "",
+    "x": 3340,
+    "y": 140,
+    "data": {
+     "text": {},
+     "back": true,
+     "exit": ""
+    },
+    "flow": "book"
+   },
+   "b_none": {
+    "id": "b_none",
+    "type": "message",
+    "title": "No shows",
+    "x": 820,
+    "y": 460,
+    "data": {
+     "texts": [
+      {
+       "en": "There are no shows at the moment.",
+       "hi": "अभी कोई शो नहीं है।",
+       "kn": "ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಪ್ರದರ್ಶನಗಳಿಲ್ಲ.",
+       "as": "এতিয়া কোনো প্ৰদৰ্শনী নাই।"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_stop": {
+    "id": "b_stop",
+    "type": "message",
+    "title": "Left it",
+    "x": 2220,
+    "y": 420,
+    "data": {
+     "texts": [
+      {
+       "en": "All right, I have not booked anything.",
+       "hi": "ठीक है, मैंने कुछ भी बुक नहीं किया है।",
+       "kn": "ಸರಿ, ನಾನು ಏನನ್ನೂ ಕಾಯ್ದಿರಿಸಿಲ್ಲ.",
+       "as": "ঠিক আছে, মই একো সংৰক্ষণ কৰা নাই।"
+      }
+     ]
+    },
+    "flow": "book"
+   },
+   "b_out": {
+    "id": "b_out",
+    "type": "end",
+    "title": "",
+    "x": 2500,
+    "y": 420,
+    "data": {
+     "text": {},
+     "back": true,
+     "exit": ""
+    },
+    "flow": "book"
+   },
+   "c_start": {
+    "id": "c_start",
+    "type": "start",
+    "title": "",
+    "x": -60,
+    "y": 200,
+    "data": {},
+    "flow": "cancel"
+   },
+   "c_which": {
+    "id": "c_which",
+    "type": "question",
+    "title": "Which booking?",
+    "x": 260,
+    "y": 180,
+    "data": {
+     "text": {
+      "en": "What is your booking number?",
+      "hi": "आपका बुकिंग नंबर क्या है?",
+      "kn": "ನಿಮ್ಮ ಬುಕಿಂಗ್ ಸಂಖ್ಯೆ ಏನು?",
+      "as": "আপোনাৰ সংৰক্ষণ নম্বৰ কি?"
+     },
+     "expect": "number",
+     "var": "booking_number",
+     "min": "1",
+     "max": "",
+     "choices": [],
+     "retry": {},
+     "maxRetries": 1,
+     "skipKnown": true
+    },
+    "flow": "cancel"
+   },
+   "c_phone": {
+    "id": "c_phone",
+    "type": "question",
+    "title": "Is it theirs?",
+    "x": 540,
+    "y": 180,
+    "data": {
+     "text": {
+      "en": "And the phone number you gave?",
+      "hi": "और आपने जो फ़ोन नंबर दिया था?",
+      "kn": "ನೀವು ಕೊಟ್ಟ ದೂರವಾಣಿ ಸಂಖ್ಯೆ?",
+      "as": "আৰু আপুনি দিয়া ফোন নম্বৰটো?"
+     },
+     "expect": "phone",
+     "var": "given_phone",
+     "choices": [],
+     "retry": {},
+     "maxRetries": 1,
+     "skipKnown": true
+    },
+    "flow": "cancel"
+   },
+   "c_remove": {
+    "id": "c_remove",
+    "type": "table",
+    "title": "Remove it",
+    "x": 820,
+    "y": 180,
+    "data": {
+     "table": "bookings",
+     "op": "remove",
+     "filters": [
+      {
+       "column": "id",
+       "is": "is",
+       "value": "{{booking_number}}"
+      },
+      {
+       "column": "phone",
+       "is": "is",
+       "value": "{{given_phone}}"
+      }
+     ],
+     "values": [],
+     "sort": "",
+     "descending": false,
+     "top": 1,
+     "var": ""
+    },
+    "flow": "cancel"
+   },
+   "c_plan": {
+    "id": "c_plan",
+    "type": "later",
+    "title": "No reminder then",
+    "x": 1100,
+    "y": 100,
+    "data": {
+     "flow": "reminder",
+     "after": 1,
+     "unit": "days",
+     "at": "",
+     "cancel": true
+    },
+    "flow": "cancel"
+   },
+   "c_done": {
+    "id": "c_done",
+    "type": "message",
+    "title": "Cancelled",
+    "x": 1380,
+    "y": 100,
+    "data": {
+     "texts": [
+      {
+       "en": "Your booking is cancelled. Thank you for telling us, someone else can have the seats now.",
+       "hi": "आपकी बुकिंग रद्द हो गई है। बताने के लिए धन्यवाद, अब ये सीटें किसी और को मिल सकती हैं।",
+       "kn": "ನಿಮ್ಮ ಬುಕಿಂಗ್ ರದ್ದಾಗಿದೆ. ತಿಳಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು, ಈಗ ಬೇರೆಯವರಿಗೆ ಆಸನ ಸಿಗುತ್ತದೆ.",
+       "as": "আপোনাৰ সংৰক্ষণ বাতিল কৰা হ’ল। জনোৱাৰ বাবে ধন্যবাদ, এতিয়া আসনবোৰ আন কোনোবাই পাব।"
+      }
+     ]
+    },
+    "flow": "cancel"
+   },
+   "c_no": {
+    "id": "c_no",
+    "type": "message",
+    "title": "Not found",
+    "x": 1100,
+    "y": 320,
+    "data": {
+     "texts": [
+      {
+       "en": "I found no booking with that number and phone number. Please check them, or ask at the information desk.",
+       "hi": "इस नंबर और फ़ोन नंबर से कोई बुकिंग नहीं मिली। कृपया जाँच लीजिए, या सूचना डेस्क पर पूछिए।",
+       "kn": "ಆ ಸಂಖ್ಯೆ ಮತ್ತು ದೂರವಾಣಿ ಸಂಖ್ಯೆಯ ಬುಕಿಂಗ್ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಅಥವಾ ಮಾಹಿತಿ ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
+       "as": "সেই নম্বৰ আৰু ফোন নম্বৰৰ কোনো সংৰক্ষণ পোৱা নগ’ল। অনুগ্ৰহ কৰি পৰীক্ষা কৰক, বা তথ্য ডেস্কত সোধক।"
+      }
+     ]
+    },
+    "flow": "cancel"
+   },
+   "c_end": {
+    "id": "c_end",
+    "type": "end",
+    "title": "",
+    "x": 1660,
+    "y": 200,
+    "data": {
+     "text": {},
+     "back": true,
+     "exit": ""
+    },
+    "flow": "cancel"
+   },
+   "r_start": {
+    "id": "r_start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 120,
+    "data": {},
+    "flow": "reminder"
+   },
+   "r_say": {
+    "id": "r_say",
+    "type": "message",
+    "title": "See you tomorrow",
+    "x": 280,
+    "y": 100,
+    "data": {
+     "texts": [
+      {
+       "en": "A reminder: tomorrow at {{show.time}} you have {{people}} seats for {{show.label}}. If you can’t come, just write “cancel my booking”.",
+       "hi": "याद दिला दें: कल {{show.time}} बजे {{show.label}} के लिए आपकी {{people}} सीटें हैं। अगर नहीं आ सकते, तो बस “मेरी बुकिंग रद्द करें” लिखिए।",
+       "kn": "ನೆನಪಿಸುತ್ತಿದ್ದೇವೆ: ನಾಳೆ {{show.time}} ಗಂಟೆಗೆ {{show.label}} ಗಾಗಿ ನಿಮ್ಮ {{people}} ಆಸನಗಳಿವೆ. ಬರಲು ಆಗದಿದ್ದರೆ “ನನ್ನ ಬುಕಿಂಗ್ ರದ್ದುಮಾಡಿ” ಎಂದು ಬರೆಯಿರಿ.",
+       "as": "মনত পেলাই দিছোঁ: কাইলৈ {{show.time}} বজাত {{show.label}}ৰ বাবে আপোনাৰ {{people}}খন আসন আছে। আহিব নোৱাৰিলে মাত্ৰ “মোৰ সংৰক্ষণ বাতিল কৰক” বুলি লিখক।"
+      }
+     ]
+    },
+    "flow": "reminder"
+   },
+   "r_end": {
+    "id": "r_end",
+    "type": "end",
+    "title": "",
+    "x": 560,
+    "y": 100,
+    "data": {
+     "text": {},
+     "back": true,
+     "exit": ""
+    },
+    "flow": "reminder"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "hello",
+    "port": "next",
+    "to": "menu"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "menu",
+    "port": "book",
+    "to": "do_book"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "menu",
+    "port": "cancel",
+    "to": "do_cancel"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "menu",
+    "port": "else",
+    "to": "sorry"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "sorry",
+    "port": "next",
+    "to": "menu"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "do_book",
+    "port": "next",
+    "to": "again"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "do_cancel",
+    "port": "next",
+    "to": "again"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "again",
+    "port": "next",
+    "to": "menu"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "b_start",
+    "port": "next",
+    "to": "b_day"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "b_day",
+    "port": "next",
+    "to": "b_shows"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "b_day",
+    "port": "else",
+    "to": "b_stop"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "b_shows",
+    "port": "next",
+    "to": "b_which"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "b_shows",
+    "port": "else",
+    "to": "b_none"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "b_none",
+    "port": "next",
+    "to": "b_out"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "b_which",
+    "port": "next",
+    "to": "b_taken"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "b_which",
+    "port": "else",
+    "to": "b_stop"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "b_taken",
+    "port": "next",
+    "to": "b_left"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "b_taken",
+    "port": "else",
+    "to": "b_left"
+   },
+   "e20": {
+    "id": "e20",
+    "from": "b_left",
+    "port": "next",
+    "to": "b_any"
+   },
+   "e21": {
+    "id": "e21",
+    "from": "b_any",
+    "port": "yes",
+    "to": "b_form"
+   },
+   "e22": {
+    "id": "e22",
+    "from": "b_any",
+    "port": "else",
+    "to": "b_full"
+   },
+   "e23": {
+    "id": "e23",
+    "from": "b_full",
+    "port": "next",
+    "to": "b_day"
+   },
+   "e24": {
+    "id": "e24",
+    "from": "b_form",
+    "port": "next",
+    "to": "b_save"
+   },
+   "e25": {
+    "id": "e25",
+    "from": "b_form",
+    "port": "else",
+    "to": "b_stop"
+   },
+   "e26": {
+    "id": "e26",
+    "from": "b_stop",
+    "port": "next",
+    "to": "b_out"
+   },
+   "e27": {
+    "id": "e27",
+    "from": "b_save",
+    "port": "next",
+    "to": "b_count"
+   },
+   "e28": {
+    "id": "e28",
+    "from": "b_save",
+    "port": "else",
+    "to": "b_stop"
+   },
+   "e29": {
+    "id": "e29",
+    "from": "b_count",
+    "port": "next",
+    "to": "b_done"
+   },
+   "e30": {
+    "id": "e30",
+    "from": "b_done",
+    "port": "next",
+    "to": "b_later"
+   },
+   "e31": {
+    "id": "e31",
+    "from": "b_later",
+    "port": "next",
+    "to": "b_end"
+   },
+   "e32": {
+    "id": "e32",
+    "from": "c_start",
+    "port": "next",
+    "to": "c_which"
+   },
+   "e33": {
+    "id": "e33",
+    "from": "c_which",
+    "port": "next",
+    "to": "c_phone"
+   },
+   "e34": {
+    "id": "e34",
+    "from": "c_which",
+    "port": "else",
+    "to": "c_no"
+   },
+   "e35": {
+    "id": "e35",
+    "from": "c_phone",
+    "port": "next",
+    "to": "c_remove"
+   },
+   "e36": {
+    "id": "e36",
+    "from": "c_phone",
+    "port": "else",
+    "to": "c_no"
+   },
+   "e37": {
+    "id": "e37",
+    "from": "c_remove",
+    "port": "next",
+    "to": "c_plan"
+   },
+   "e38": {
+    "id": "e38",
+    "from": "c_remove",
+    "port": "else",
+    "to": "c_no"
+   },
+   "e39": {
+    "id": "e39",
+    "from": "c_plan",
+    "port": "next",
+    "to": "c_done"
+   },
+   "e40": {
+    "id": "e40",
+    "from": "c_done",
+    "port": "next",
+    "to": "c_end"
+   },
+   "e41": {
+    "id": "e41",
+    "from": "c_no",
+    "port": "next",
+    "to": "c_end"
+   },
+   "e42": {
+    "id": "e42",
+    "from": "r_start",
+    "port": "next",
+    "to": "r_say"
+   },
+   "e43": {
+    "id": "e43",
+    "from": "r_say",
+    "port": "next",
+    "to": "r_end"
+   }
+  },
+  "tests": {
+   "t_book": {
+    "name": "Two seats for the film",
+    "lang": "",
+    "vars": {},
+    "replies": {},
+    "steps": [
+     {
+      "say": "",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "book free seats",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "which shows are there",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Which day",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "tomorrow",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "offers",
+        "value": "3D film",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "",
+      "choose": "3D film",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "50 are left",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "2",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "What name",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "Asha",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "phone number",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "98765 43210",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Asha",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "yes",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "2 seats for 3D film",
+        "var": ""
+       },
+       {
+        "kind": "var",
+        "value": "2",
+        "var": "people"
+       }
+      ]
+     }
+    ],
+    "empty": [
+     "bookings"
+    ]
+   },
+   "t_cancel": {
+    "name": "Cancelling something that is not there",
+    "lang": "hi",
+    "vars": {},
+    "replies": {},
+    "steps": [
+     {
+      "say": "",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "स्वागत है",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "मेरी बुकिंग रद्द करें",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "बुकिंग नंबर",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "999",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "फ़ोन नंबर",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "9876543210",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "step",
+        "value": "c_no",
+        "var": ""
+       }
+      ]
+     }
+    ],
+    "empty": [
+     "bookings"
+    ]
+   },
+   "t_once": {
+    "name": "Everything in one sentence",
+    "lang": "",
+    "vars": {},
+    "replies": {},
+    "steps": [
+     {
+      "say": "",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "book free seats",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "book two seats for the 3D film tomorrow",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "What name",
+        "var": ""
+       },
+       {
+        "kind": "var",
+        "value": "2",
+        "var": "people"
+       }
+      ]
+     },
+     {
+      "say": "Asha",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "phone number",
+        "var": ""
+       }
+      ]
+     }
+    ],
+    "empty": [
+     "bookings"
+    ]
+   },
+   "t_kannada": {
+    "name": "Two seats for tomorrow, in Kannada",
+    "lang": "kn",
+    "vars": {},
+    "replies": {},
+    "steps": [
+     {
+      "say": "",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "ಸ್ವಾಗತ",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "ನಾಳೆಗೆ ಎರಡು ಆಸನ",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "offers",
+        "value": "3D ಚಲನಚಿತ್ರ",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "",
+      "choose": "3D ಚಲನಚಿತ್ರ",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "ಹೆಸರಿನಲ್ಲಿ",
+        "var": ""
+       },
+       {
+        "kind": "var",
+        "value": "2",
+        "var": "people"
+       }
+      ]
+     }
+    ],
+    "empty": [
+     "bookings"
+    ]
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "shows",
+   "name": "Shows",
+   "columns": [
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "name_hi",
+     "kind": "text"
+    },
+    {
+     "name": "name_kn",
+     "kind": "text"
+    },
+    {
+     "name": "name_as",
+     "kind": "text"
+    },
+    {
+     "name": "time",
+     "kind": "time"
+    },
+    {
+     "name": "seats",
+     "kind": "number"
+    },
+    {
+     "name": "picture",
+     "kind": "image"
+    }
+   ],
+   "rows": [
+    {
+     "name": "A walk through the night sky",
+     "name_hi": "रात के आकाश की सैर",
+     "name_kn": "ರಾತ್ರಿಯ ಆಕಾಶದಲ್ಲಿ ಒಂದು ನಡಿಗೆ",
+     "name_as": "নিশাৰ আকাশত এখোজ",
+     "time": "11:00",
+     "seats": 80
+    },
+    {
+     "name": "Science demonstration",
+     "name_hi": "विज्ञान प्रदर्शन",
+     "name_kn": "ವಿಜ್ಞಾನ ಪ್ರಾತ್ಯಕ್ಷಿಕೆ",
+     "name_as": "বিজ্ঞান প্ৰদৰ্শন",
+     "time": "12:30",
+     "seats": 60
+    },
+    {
+     "name": "3D film",
+     "name_hi": "3D फ़िल्म",
+     "name_kn": "3D ಚಲನಚಿತ್ರ",
+     "name_as": "3D চলচ্চিত্ৰ",
+     "time": "15:00",
+     "seats": 50
+    }
+   ]
+  },
+  {
+   "id": "bookings",
+   "name": "Bookings",
+   "columns": [
+    {
+     "name": "show",
+     "kind": "text"
+    },
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "time",
+     "kind": "time"
+    },
+    {
+     "name": "people",
+     "kind": "number"
+    },
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "phone",
+     "kind": "text"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "bhashini",
+  "kind": "translate",
+  "name": "Bhashini",
+  "about": "The Government of India's translation service for Indian languages. Needs a free account at bhashini.gov.in. Texts are sent there.",
+  "docs": "https://dibd-bhashini.gitbook.io/bhashini-apis/",
+  "fields": [
+    {
+      "key": "user",
+      "label": "User ID",
+      "required": true
+    },
+    {
+      "key": "key",
+      "label": "ULCA API key",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "pipeline",
+      "label": "Pipeline ID",
+      "value": "64392f96daac500b55c543cd"
+    },
+    {
+      "key": "config",
+      "label": "Address",
+      "value": "https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/getModelsPipeline"
+    }
+  ],
+  "calls": {
+    "token": {
+      "url": "{{config}}",
+      "headers": {
+        "userID": "{{user}}",
+        "ulcaApiKey": "{{key}}"
+      },
+      "body": {
+        "pipelineTasks": [
+          {
+            "taskType": "translation",
+            "config": {
+              "language": {
+                "sourceLanguage": "{{from}}",
+                "targetLanguage": "{{to}}"
+              }
+            }
+          }
+        ],
+        "pipelineConfig": {
+          "pipelineId": "{{pipeline}}"
+        }
+      },
+      "read": {
+        "token": "js: ({ url: response.pipelineInferenceAPIEndPoint.callbackUrl, key: response.pipelineInferenceAPIEndPoint.inferenceApiKey.value, service: response.pipelineResponseConfig[0].config[0].serviceId })"
+      }
+    },
+    "translate": {
+      "url": "{{accessToken.url}}",
+      "headers": {
+        "Authorization": "{{accessToken.key}}"
+      },
+      "timeout": 60,
+      "body": {
+        "pipelineTasks": [
+          {
+            "taskType": "translation",
+            "config": {
+              "language": {
+                "sourceLanguage": "{{from}}",
+                "targetLanguage": "{{to}}"
+              },
+              "serviceId": "{{accessToken.service}}"
+            }
+          }
+        ],
+        "inputData": {
+          "input": {
+            "$each": "texts",
+            "$do": {
+              "source": "=it"
+            }
+          }
+        }
+      },
+      "read": {
+        "texts": "each(response, \"pipelineResponse.0.output.*.target\")"
+      }
+    }
+  }
+}

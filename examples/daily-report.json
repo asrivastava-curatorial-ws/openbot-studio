@@ -1,0 +1,727 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Daily feedback report",
+  "about": "Collects feedback in a chat and sums it up every evening: numbers by hall, what went wrong, and a short summary.",
+  "needs": [
+   "model?",
+   "mail?"
+  ],
+  "open": "runs/evening"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Daily feedback report",
+  "description": "Collects feedback in a chat, and sums it up every evening: numbers by hall, what went wrong, and a short summary by a model when there is one.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "How was your visit?"
+   },
+   "avatar": "📊",
+   "accent": "#d29922"
+  },
+  "flows": {
+   "report": {
+    "name": "Write the report",
+    "order": 1,
+    "about": "Sums up all feedback since the last report.",
+    "inputs": [],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {}
+   },
+   "ask": {
+    "id": "ask",
+    "type": "form",
+    "title": "How was it?",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "text": {
+      "en": "Thank you for visiting! Three short questions:"
+     },
+     "fields": [
+      {
+       "id": "h",
+       "var": "hall",
+       "text": {
+        "en": "Which place would you like to tell us about?"
+       },
+       "expect": "choice",
+       "choices": [
+        {
+         "id": "planetarium",
+         "label": {
+          "en": "Planetarium"
+         }
+        },
+        {
+         "id": "engine",
+         "label": {
+          "en": "Engine hall"
+         }
+        },
+        {
+         "id": "light",
+         "label": {
+          "en": "Light gallery"
+         }
+        },
+        {
+         "id": "garden",
+         "label": {
+          "en": "Garden"
+         }
+        },
+        {
+         "id": "canteen",
+         "label": {
+          "en": "Canteen"
+         }
+        }
+       ]
+      },
+      {
+       "id": "s",
+       "var": "stars",
+       "text": {
+        "en": "How many stars, from 1 to 5?"
+       },
+       "expect": "rating",
+       "max": "5"
+      },
+      {
+       "id": "t",
+       "var": "text",
+       "text": {
+        "en": "What should we know?"
+       },
+       "expect": "text",
+       "optional": true
+      }
+     ]
+    }
+   },
+   "keep": {
+    "id": "keep",
+    "type": "table",
+    "title": "Write it down",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "table": "feedback",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "hall",
+       "value": "{{hall}}"
+      },
+      {
+       "var": "stars",
+       "value": "=stars"
+      },
+      {
+       "var": "text",
+       "value": "{{text}}"
+      }
+     ],
+     "var": ""
+    }
+   },
+   "thanks": {
+    "id": "thanks",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "text": {
+      "en": "Thank you! We read every answer."
+     }
+    }
+   },
+   "d0": {
+    "id": "d0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "report"
+   },
+   "d_last": {
+    "id": "d_last",
+    "type": "table",
+    "title": "The last report",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "table": "reports",
+     "op": "find",
+     "sort": "upto",
+     "descending": true,
+     "top": 1,
+     "var": "before"
+    },
+    "flow": "report"
+   },
+   "d_new": {
+    "id": "d_new",
+    "type": "table",
+    "title": "Feedback since then",
+    "x": 660,
+    "y": 60,
+    "data": {
+     "table": "feedback",
+     "op": "find",
+     "filters": [
+      {
+       "column": "id",
+       "is": "more",
+       "value": "=before.upto || 0"
+      }
+     ],
+     "sort": "id",
+     "top": 5000,
+     "var": "rows"
+    },
+    "flow": "report"
+   },
+   "d_none": {
+    "id": "d_none",
+    "type": "end",
+    "title": "Nothing new",
+    "x": 980,
+    "y": 180,
+    "data": {
+     "text": {
+      "en": "Nobody has given feedback since the last report."
+     }
+    },
+    "flow": "report"
+   },
+   "d_halls": {
+    "id": "d_halls",
+    "type": "data",
+    "title": "By hall",
+    "x": 980,
+    "y": 0,
+    "data": {
+     "list": "rows",
+     "ops": [
+      {
+       "what": "group",
+       "columns": [
+        "hall"
+       ],
+       "sums": [
+        {
+         "name": "answers",
+         "how": "count"
+        },
+        {
+         "name": "stars",
+         "how": "average",
+         "column": "stars"
+        }
+       ]
+      },
+      {
+       "what": "sort",
+       "columns": [
+        "stars"
+       ]
+      }
+     ],
+     "var": "halls"
+    },
+    "flow": "report"
+   },
+   "d_low": {
+    "id": "d_low",
+    "type": "data",
+    "title": "What went wrong",
+    "x": 1300,
+    "y": 60,
+    "data": {
+     "list": "rows",
+     "ops": [
+      {
+       "what": "filter",
+       "filters": [
+        {
+         "column": "stars",
+         "is": "atmost",
+         "value": "2"
+        },
+        {
+         "column": "text",
+         "is": "filled",
+         "value": ""
+        }
+       ]
+      },
+      {
+       "what": "sort",
+       "columns": [
+        "stars"
+       ]
+      },
+      {
+       "what": "limit",
+       "count": "8"
+      }
+     ],
+     "var": "low"
+    },
+    "flow": "report"
+   },
+   "d_sum": {
+    "id": "d_sum",
+    "type": "ai",
+    "title": "A summary",
+    "x": 1640,
+    "y": 60,
+    "data": {
+     "instructions": "You write the daily feedback report for the team of a museum. From the answers of visitors, write three to five plain sentences: what people liked, what annoyed them, and one thing to do first tomorrow. Name the halls. Only use what the answers say.",
+     "input": "{{join(map(rows, it.hall + \", \" + it.stars + \" stars: \" + it.text), \"\\n\")}}",
+     "start": "answer",
+     "useKnowledge": false,
+     "history": 0,
+     "say": false,
+     "var": "summary"
+    },
+    "flow": "report"
+   },
+   "d_without": {
+    "id": "d_without",
+    "type": "set",
+    "title": "Without a model",
+    "x": 1960,
+    "y": 140,
+    "data": {
+     "items": [
+      {
+       "var": "summary",
+       "value": ""
+      }
+     ]
+    },
+    "flow": "report"
+   },
+   "d_text": {
+    "id": "d_text",
+    "type": "set",
+    "title": "Put it together",
+    "x": 1960,
+    "y": 0,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "# Feedback on {{format(today(), \"d MMMM yyyy\")}}\n\n{{summary}}\n\n| Place | Answers | Stars |\n| --- | --- | --- |\n{{join(map(halls, \"| \" + it.hall + \" | \" + it.answers + \" | \" + round(it.stars, 1) + \" |\"), \"\\n\")}}\n\n{{if(empty(low), \"\", \"**What went wrong**\\n\\n\" + join(map(low, \"- \" + it.hall + \": \" + it.text), \"\\n\"))}}"
+      }
+     ]
+    },
+    "flow": "report"
+   },
+   "d_keep": {
+    "id": "d_keep",
+    "type": "table",
+    "title": "Remember it",
+    "x": 2280,
+    "y": 60,
+    "data": {
+     "table": "reports",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "upto",
+       "value": "=largest(rows, \"id\")"
+      },
+      {
+       "var": "answers",
+       "value": "=len(rows)"
+      },
+      {
+       "var": "stars",
+       "value": "=round(average(rows, \"stars\"), 2)"
+      },
+      {
+       "var": "text",
+       "value": "{{result}}"
+      }
+     ],
+     "var": ""
+    },
+    "flow": "report"
+   },
+   "d_end": {
+    "id": "d_end",
+    "type": "end",
+    "title": "",
+    "x": 2600,
+    "y": 100,
+    "data": {},
+    "flow": "report"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "ask"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "ask",
+    "port": "next",
+    "to": "keep"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "keep",
+    "port": "next",
+    "to": "thanks"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "d0",
+    "port": "next",
+    "to": "d_last"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "d_last",
+    "port": "next",
+    "to": "d_new"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "d_new",
+    "port": "next",
+    "to": "d_halls"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "d_halls",
+    "port": "next",
+    "to": "d_low"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "d_low",
+    "port": "next",
+    "to": "d_sum"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "d_sum",
+    "port": "next",
+    "to": "d_text"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "d_text",
+    "port": "next",
+    "to": "d_keep"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "d_keep",
+    "port": "next",
+    "to": "d_end"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "d_last",
+    "port": "else",
+    "to": "d_new"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "d_new",
+    "port": "else",
+    "to": "d_none"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "d_low",
+    "port": "else",
+    "to": "d_sum"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "d_sum",
+    "port": "else",
+    "to": "d_without"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "d_without",
+    "port": "next",
+    "to": "d_text"
+   }
+  },
+  "routines": {
+   "evening": {
+    "order": 0,
+    "on": true,
+    "name": "Every evening",
+    "when": "time",
+    "at": "18:30",
+    "flow": "report",
+    "late": true
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "report",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### Daily feedback report\n**Try it:** open Automate, “Every evening”, and press “Run it now”. The first report covers the twelve sample answers. Run it again, and it says that nothing is new. Give some feedback in the test chat, and run it once more.\n\n**What to look at:** the report remembers the last answer it has read, so none is missed or counted twice. The numbers come from table and list steps. Only the summary is written by a model, and the report works without one.\n\n**Make it yours:** put your address under “Send the result to”, and change the time.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Sums up the sample answers",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "| Light gallery | 2 | 1.5 |"
+       },
+       {
+        "kind": "result",
+        "value": "The hologram flickers"
+       },
+       {
+        "kind": "result",
+        "value": "People loved the planetarium"
+       }
+      ]
+     }
+    ],
+    "routine": "evening",
+    "empty": [
+     "reports"
+    ],
+    "replies": {
+     "model": [
+      "People loved the planetarium. The Light Gallery needs a look first."
+     ]
+    }
+   },
+   "t2": {
+    "name": "Says when nothing is new",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Nobody has given feedback"
+       }
+      ]
+     }
+    ],
+    "routine": "evening",
+    "empty": [
+     "feedback"
+    ]
+   },
+   "t3": {
+    "name": "A visitor gives feedback",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Three short questions"
+       }
+      ]
+     },
+     {
+      "choose": "Garden",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "How many stars"
+       }
+      ]
+     },
+     {
+      "say": "5",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "What should we know"
+       }
+      ]
+     },
+     {
+      "say": "Lovely",
+      "expect": [
+       {
+        "kind": "ended",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "hall",
+     "kind": "text"
+    },
+    {
+     "name": "stars",
+     "kind": "number"
+    },
+    {
+     "name": "text",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "day": "2026-12-22",
+     "hall": "Planetarium",
+     "stars": 5,
+     "text": "Wonderful show, my son wants to be an astronaut now."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Engine hall",
+     "stars": 4,
+     "text": "Great to see the beam engine run."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Light gallery",
+     "stars": 2,
+     "text": "Half of the lasers were off."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Canteen",
+     "stars": 2,
+     "text": "We waited 25 minutes for two cups of tea."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Planetarium",
+     "stars": 5,
+     "text": "Loved the commentary in Kannada!"
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Light gallery",
+     "stars": 1,
+     "text": "The hologram flickers so much that it hurts."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Engine hall",
+     "stars": 5,
+     "text": ""
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Garden",
+     "stars": 4,
+     "text": "More shade, please."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Canteen",
+     "stars": 3,
+     "text": "Good food, few seats."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Planetarium",
+     "stars": 4,
+     "text": "A little cold inside."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Engine hall",
+     "stars": 4,
+     "text": "The signs are hard to read from a wheelchair."
+    },
+    {
+     "day": "2026-12-22",
+     "hall": "Garden",
+     "stars": 5,
+     "text": "The whispering dishes are magic."
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "upto",
+     "kind": "number"
+    },
+    {
+     "name": "answers",
+     "kind": "number"
+    },
+    {
+     "name": "stars",
+     "kind": "number"
+    },
+    {
+     "name": "text",
+     "kind": "text"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

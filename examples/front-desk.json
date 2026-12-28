@@ -1,0 +1,808 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "chat",
+  "name": "Front desk",
+  "about": "Takes reports with photos and calls your staff in opening hours. In four languages.",
+  "needs": [
+   "mail?"
+  ],
+  "open": "flow"
+ },
+ "bot": {
+  "format": "openbot/1",
+  "id": "",
+  "name": "Front desk",
+  "description": "Takes reports with photos, finds lost things, answers from your documents and calls your staff during opening hours.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "autoLanguage": true,
+  "hours": {
+   "days": [
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ]
+   ],
+   "closed": [],
+   "zone": ""
+  },
+  "look": {
+   "title": {
+    "en": "Front desk",
+    "hi": "स्वागत डेस्क",
+    "kn": "ಸ್ವಾಗತ ಕೇಂದ್ರ",
+    "as": "অভ্যৰ্থনা কক্ষ"
+   },
+   "subtitle": {
+    "en": "Problems, lost things, or a person to talk to",
+    "hi": "समस्याएँ, खोई चीज़ें, या किसी से बात",
+    "kn": "ಸಮಸ್ಯೆಗಳು, ಕಳೆದ ವಸ್ತುಗಳು, ಅಥವಾ ಮಾತನಾಡಲು ಒಬ್ಬರು",
+    "as": "সমস্যা, হেৰোৱা বস্তু, বা কথা পাতিবলৈ এজন"
+   },
+   "avatar": "🛎️",
+   "accent": "#1b7c83",
+   "theme": "dark",
+   "feedback": true
+  },
+  "flows": {
+   "staff": {
+    "name": "Talk to a person",
+    "order": 1,
+    "about": "Calls a colleague, at any moment of the conversation.",
+    "inputs": [],
+    "output": ""
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": -60,
+    "y": 300,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "Greeting",
+    "x": 260,
+    "y": 280,
+    "data": {
+     "texts": [
+      {
+       "en": "Hello, this is the front desk. How can I help?",
+       "hi": "नमस्ते, यह स्वागत डेस्क है। मैं क्या मदद कर सकता हूँ?",
+       "kn": "ನಮಸ್ಕಾರ, ಇದು ಸ್ವಾಗತ ಕೇಂದ್ರ. ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
+       "as": "নমস্কাৰ, এইটো অভ্যৰ্থনা কক্ষ। মই কেনেকৈ সহায় কৰিব পাৰোঁ?"
+      }
+     ]
+    }
+   },
+   "menu": {
+    "id": "menu",
+    "type": "route",
+    "title": "What is it about?",
+    "x": 540,
+    "y": 220,
+    "data": {
+     "text": {},
+     "wait": true,
+     "threshold": 0.5,
+     "suggest": [
+      {
+       "en": "Report a problem",
+       "hi": "समस्या बताएँ",
+       "kn": "ಸಮಸ್ಯೆ ತಿಳಿಸಿ",
+       "as": "সমস্যা জনাওক"
+      },
+      {
+       "en": "Lost and found",
+       "hi": "खोया-पाया",
+       "kn": "ಕಳೆದುಹೋದ ವಸ್ತು",
+       "as": "হেৰোৱা বস্তু"
+      },
+      {
+       "en": "Talk to a person",
+       "hi": "किसी से बात करें",
+       "kn": "ಸಿಬ್ಬಂದಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ",
+       "as": "কৰ্মচাৰীৰ লগত কথা পাতক"
+      }
+     ],
+     "intents": [
+      {
+       "id": "problem",
+       "label": "A problem",
+       "phrases": [
+        "report a problem",
+        "something is broken",
+        "the lift does not work",
+        "the washroom is dirty",
+        "I want to complain",
+        "an exhibit is not working",
+        "समस्या बताएँ",
+        "कुछ टूट गया है",
+        "लिफ़्ट काम नहीं कर रही",
+        "शिकायत करनी है",
+        "ಸಮಸ್ಯೆ ತಿಳಿಸಿ",
+        "ಏನೋ ಕೆಟ್ಟಿದೆ",
+        "ಲಿಫ್ಟ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ",
+        "ದೂರು ಕೊಡಬೇಕು",
+        "সমস্যা জনাওক",
+        "কিবা এটা ভাঙিছে",
+        "লিফ্ট কাম কৰা নাই",
+        "অভিযোগ কৰিব লাগে"
+       ]
+      },
+      {
+       "id": "lost",
+       "label": "Lost something",
+       "phrases": [
+        "lost and found",
+        "I lost my phone",
+        "I left my bag here",
+        "have you found an umbrella",
+        "खोया-पाया",
+        "मेरा फ़ोन खो गया",
+        "मेरा बैग यहाँ रह गया",
+        "ಕಳೆದುಹೋದ ವಸ್ತು",
+        "ನನ್ನ ಫೋನ್ ಕಳೆದುಹೋಗಿದೆ",
+        "ನನ್ನ ಚೀಲ ಇಲ್ಲೇ ಬಿಟ್ಟೆ",
+        "হেৰোৱা বস্তু",
+        "মোৰ ফোন হেৰাল",
+        "মোৰ বেগ ইয়াতে থাকি গ’ল",
+        "I lost my",
+        "I have lost something",
+        "I forgot my umbrella here",
+        "I cannot find my wallet",
+        "मेरा खो गया",
+        "मेरा पर्स नहीं मिल रहा",
+        "ಕಳೆದುಕೊಂಡೆ",
+        "ನನ್ನ ಪರ್ಸ್ ಸಿಗುತ್ತಿಲ್ಲ",
+        "মোৰ হেৰাল",
+        "মোৰ পাৰ্ছ বিচাৰি পোৱা নাই"
+       ]
+      }
+     ]
+    }
+   },
+   "form": {
+    "id": "form",
+    "type": "form",
+    "title": "What happened?",
+    "x": 880,
+    "y": 40,
+    "data": {
+     "text": {
+      "en": "Thank you for telling us. I have a few questions.",
+      "hi": "बताने के लिए धन्यवाद। मेरे कुछ सवाल हैं।",
+      "kn": "ತಿಳಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನನ್ನ ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿವೆ.",
+      "as": "জনোৱাৰ বাবে ধন্যবাদ। মোৰ কেইটামান প্ৰশ্ন আছে।"
+     },
+     "confirm": false,
+     "var": "",
+     "useAi": false,
+     "fields": [
+      {
+       "id": "what",
+       "label": {
+        "en": "Problem",
+        "hi": "समस्या",
+        "kn": "ಸಮಸ್ಯೆ",
+        "as": "সমস্যা"
+       },
+       "text": {
+        "en": "What is wrong?",
+        "hi": "क्या गड़बड़ है?",
+        "kn": "ಏನು ತೊಂದರೆ?",
+        "as": "কি হৈছে?"
+       },
+       "expect": "text",
+       "var": "problem",
+       "choices": [],
+       "fromMessage": true
+      },
+      {
+       "id": "where",
+       "label": {
+        "en": "Where",
+        "hi": "कहाँ",
+        "kn": "ಎಲ್ಲಿ",
+        "as": "ক’ত"
+       },
+       "text": {
+        "en": "Where is it?",
+        "hi": "यह कहाँ है?",
+        "kn": "ಅದು ಎಲ್ಲಿದೆ?",
+        "as": "সেইটো ক’ত আছে?"
+       },
+       "expect": "text",
+       "var": "place",
+       "choices": []
+      },
+      {
+       "id": "photo",
+       "label": {
+        "en": "Photo",
+        "hi": "फ़ोटो",
+        "kn": "ಚಿತ್ರ",
+        "as": "ফটো"
+       },
+       "text": {
+        "en": "Can you send a photo?",
+        "hi": "क्या आप एक फ़ोटो भेज सकते हैं?",
+        "kn": "ಒಂದು ಚಿತ್ರ ಕಳುಹಿಸಬಹುದೇ?",
+        "as": "এখন ফটো পঠিয়াব পাৰিবনে?"
+       },
+       "expect": "file",
+       "accept": "image",
+       "var": "photo",
+       "optional": true,
+       "choices": []
+      }
+     ]
+    }
+   },
+   "save": {
+    "id": "save",
+    "type": "table",
+    "title": "Write it down",
+    "x": 1160,
+    "y": 40,
+    "data": {
+     "table": "reports",
+     "op": "add",
+     "filters": [],
+     "values": [
+      {
+       "var": "kind",
+       "value": "problem"
+      },
+      {
+       "var": "text",
+       "value": "{{problem}}"
+      },
+      {
+       "var": "place",
+       "value": "{{place}}"
+      },
+      {
+       "var": "photo",
+       "value": "{{photo.url}}"
+      },
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "done",
+       "value": "=false"
+      }
+     ],
+     "sort": "",
+     "descending": false,
+     "top": 1,
+     "var": "report"
+    }
+   },
+   "mail": {
+    "id": "mail",
+    "type": "email",
+    "title": "Tell the office",
+    "x": 1440,
+    "y": 40,
+    "data": {
+     "to": "[office email address]",
+     "replyTo": "",
+     "subject": {
+      "en": "Problem {{report.id}}: {{problem}}",
+      "hi": "Problem {{report.id}}: {{problem}}",
+      "kn": "Problem {{report.id}}: {{problem}}",
+      "as": "Problem {{report.id}}: {{problem}}"
+     },
+     "text": {
+      "en": "Where: {{place}}\n\n{{problem}}\n\nReported through the front desk bot.",
+      "hi": "Where: {{place}}\n\n{{problem}}\n\nReported through the front desk bot.",
+      "kn": "Where: {{place}}\n\n{{problem}}\n\nReported through the front desk bot.",
+      "as": "Where: {{place}}\n\n{{problem}}\n\nReported through the front desk bot."
+     }
+    }
+   },
+   "noted": {
+    "id": "noted",
+    "type": "message",
+    "title": "Noted",
+    "x": 1720,
+    "y": 40,
+    "data": {
+     "texts": [
+      {
+       "en": "Noted, as number {{report.id}}. Someone will look at it soon.",
+       "hi": "दर्ज कर लिया, नंबर {{report.id}}। जल्द ही कोई देखेगा।",
+       "kn": "ದಾಖಲಿಸಿದ್ದೇನೆ, ಸಂಖ್ಯೆ {{report.id}}. ಶೀಘ್ರದಲ್ಲೇ ಯಾರಾದರೂ ನೋಡುತ್ತಾರೆ.",
+       "as": "লিখি থলোঁ, নম্বৰ {{report.id}}। সোনকালে কোনোবাই চাব।"
+      }
+     ]
+    }
+   },
+   "lost": {
+    "id": "lost",
+    "type": "question",
+    "title": "What was lost?",
+    "x": 880,
+    "y": 300,
+    "data": {
+     "text": {
+      "en": "What did you lose, and where did you last have it?",
+      "hi": "आपने क्या खोया, और आख़िरी बार वह कहाँ था?",
+      "kn": "ಏನನ್ನು ಕಳೆದುಕೊಂಡಿರಿ, ಕೊನೆಯದಾಗಿ ಎಲ್ಲಿತ್ತು?",
+      "as": "আপুনি কি হেৰুৱালে, আৰু শেষবাৰ ক’ত আছিল?"
+     },
+     "expect": "text",
+     "var": "lost",
+     "choices": [],
+     "retry": {},
+     "maxRetries": 1,
+     "fromMessage": true
+    }
+   },
+   "lostphone": {
+    "id": "lostphone",
+    "type": "question",
+    "title": "How to reach them",
+    "x": 1160,
+    "y": 300,
+    "data": {
+     "text": {
+      "en": "On which number can we call you if it turns up?",
+      "hi": "मिलने पर हम आपको किस नंबर पर बताएँ?",
+      "kn": "ಸಿಕ್ಕರೆ ಯಾವ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಲಿ?",
+      "as": "পোৱা গ’লে কোন নম্বৰত ফোন কৰিম?"
+     },
+     "expect": "phone",
+     "var": "contact.phone",
+     "choices": [],
+     "retry": {},
+     "maxRetries": 1
+    }
+   },
+   "savelost": {
+    "id": "savelost",
+    "type": "table",
+    "title": "Write it down",
+    "x": 1440,
+    "y": 300,
+    "data": {
+     "table": "reports",
+     "op": "add",
+     "filters": [],
+     "values": [
+      {
+       "var": "kind",
+       "value": "lost"
+      },
+      {
+       "var": "text",
+       "value": "{{lost}}"
+      },
+      {
+       "var": "phone",
+       "value": "{{contact.phone}}"
+      },
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "done",
+       "value": "=false"
+      }
+     ],
+     "sort": "",
+     "descending": false,
+     "top": 1,
+     "var": "report"
+    }
+   },
+   "person": {
+    "id": "person",
+    "type": "handoff",
+    "title": "Call a colleague",
+    "x": 280,
+    "y": 180,
+    "data": {
+     "text": {},
+     "note": "{{last}}",
+     "timeout": 120,
+     "inHours": true,
+     "team": ""
+    },
+    "flow": "staff"
+   },
+   "nobody": {
+    "id": "nobody",
+    "type": "message",
+    "title": "Nobody there",
+    "x": 560,
+    "y": 320,
+    "data": {
+     "texts": [
+      {
+       "en": "Nobody can answer right now. Leave a message here, and we will read it when we are back.",
+       "hi": "अभी कोई उत्तर नहीं दे सकता। यहाँ संदेश छोड़ दीजिए, लौटने पर हम पढ़ेंगे।",
+       "kn": "ಈಗ ಯಾರೂ ಉತ್ತರಿಸಲು ಆಗುವುದಿಲ್ಲ. ಇಲ್ಲಿ ಸಂದೇಶ ಬಿಡಿ, ಬಂದ ಮೇಲೆ ಓದುತ್ತೇವೆ.",
+       "as": "এতিয়া কোনেও উত্তৰ দিব নোৱাৰে। ইয়াতে বাৰ্তা এৰি যাওক, ঘূৰি আহি পঢ়িম।"
+      }
+     ]
+    },
+    "flow": "staff"
+   },
+   "answer": {
+    "id": "answer",
+    "type": "knowledge",
+    "title": "Look in the documents",
+    "x": 540,
+    "y": 520,
+    "data": {
+     "query": "{{last}}",
+     "start": "auto",
+     "top": 3,
+     "minScore": 0.35,
+     "say": true,
+     "var": "",
+     "labels": []
+    }
+   },
+   "unsure": {
+    "id": "unsure",
+    "type": "message",
+    "title": "Not understood",
+    "x": 540,
+    "y": 740,
+    "data": {
+     "texts": [
+      {
+       "en": "I am not sure about that. Shall I call a colleague? Just write “talk to a person”.",
+       "hi": "इसके बारे में मुझे पक्का नहीं पता। किसी को बुलाऊँ? बस “किसी से बात करें” लिखिए।",
+       "kn": "ಇದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ. ಯಾರನ್ನಾದರೂ ಕರೆಯಲೇ? “ಸಿಬ್ಬಂದಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ” ಎಂದು ಬರೆಯಿರಿ.",
+       "as": "এই বিষয়ে মই নিশ্চিত নহয়। কাৰোবাক মাতিমনে? মাত্ৰ “কৰ্মচাৰীৰ লগত কথা পাতক” বুলি লিখক।"
+      }
+     ]
+    }
+   },
+   "s_start": {
+    "id": "s_start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 200,
+    "data": {
+     "on": "phrases",
+     "phrases": [
+      "talk to a person",
+      "can I speak to someone",
+      "call the staff",
+      "I need a human",
+      "किसी से बात करें",
+      "कर्मचारी को बुलाइए",
+      "ಸಿಬ್ಬಂದಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ",
+      "ಯಾರನ್ನಾದರೂ ಕರೆಯಿರಿ",
+      "কৰ্মচাৰীৰ লগত কথা পাতক",
+      "কাৰোবাক মাতি দিয়ক"
+     ],
+     "event": "",
+     "after": 60,
+     "resume": true
+    },
+    "flow": "staff"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "hello",
+    "port": "next",
+    "to": "menu"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "menu",
+    "port": "problem",
+    "to": "form"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "menu",
+    "port": "lost",
+    "to": "lost"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "menu",
+    "port": "else",
+    "to": "answer"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "answer",
+    "port": "next",
+    "to": "menu"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "answer",
+    "port": "else",
+    "to": "unsure"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "unsure",
+    "port": "next",
+    "to": "menu"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "form",
+    "port": "next",
+    "to": "save"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "form",
+    "port": "else",
+    "to": "menu"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "save",
+    "port": "next",
+    "to": "mail"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "save",
+    "port": "else",
+    "to": "noted"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "mail",
+    "port": "next",
+    "to": "noted"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "mail",
+    "port": "else",
+    "to": "noted"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "noted",
+    "port": "next",
+    "to": "menu"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "lost",
+    "port": "next",
+    "to": "lostphone"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "lost",
+    "port": "else",
+    "to": "menu"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "lostphone",
+    "port": "next",
+    "to": "savelost"
+   },
+   "e20": {
+    "id": "e20",
+    "from": "lostphone",
+    "port": "else",
+    "to": "savelost"
+   },
+   "e21": {
+    "id": "e21",
+    "from": "savelost",
+    "port": "next",
+    "to": "noted"
+   },
+   "e22": {
+    "id": "e22",
+    "from": "savelost",
+    "port": "else",
+    "to": "noted"
+   },
+   "s1": {
+    "id": "s1",
+    "from": "s_start",
+    "port": "next",
+    "to": "person"
+   },
+   "s2": {
+    "id": "s2",
+    "from": "person",
+    "port": "else",
+    "to": "nobody"
+   }
+  },
+  "tests": {
+   "t_report": {
+    "name": "A fault is written down",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "front desk"
+       }
+      ]
+     },
+     {
+      "say": "the lift does not work",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Where is it"
+       },
+       {
+        "kind": "var",
+        "value": "the lift does not work",
+        "var": "problem"
+       }
+      ]
+     },
+     {
+      "say": "second floor",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "photo"
+       }
+      ]
+     },
+     {
+      "say": "no",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "number 1"
+       }
+      ]
+     }
+    ],
+    "empty": [
+     "reports"
+    ]
+   },
+   "t_lost": {
+    "name": "Something was lost",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "front desk"
+       }
+      ]
+     },
+     {
+      "say": "I lost my umbrella near the engine hall",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "On which number"
+       }
+      ]
+     },
+     {
+      "say": "98450 12345",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "number 1"
+       }
+      ]
+     }
+    ],
+    "empty": [
+     "reports"
+    ]
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "reports",
+   "name": "Reports",
+   "columns": [
+    {
+     "name": "kind",
+     "kind": "text"
+    },
+    {
+     "name": "text",
+     "kind": "text"
+    },
+    {
+     "name": "place",
+     "kind": "text"
+    },
+    {
+     "name": "phone",
+     "kind": "text"
+    },
+    {
+     "name": "photo",
+     "kind": "image"
+    },
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "done",
+     "kind": "yesno"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

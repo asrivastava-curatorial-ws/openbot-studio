@@ -1,0 +1,8870 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "OpenBot Studio",
+  "version": "{version}",
+  "summary": "Talk to published bots, and manage everything the studio does.",
+  "description": "Conversations need no key. Everything else needs `Authorization: Bearer KEY`, with a key from Settings, API keys. A key can be limited to some bots, to reading, and to a number of days.",
+  "license": {
+   "name": "GPL-3.0-or-later",
+   "identifier": "GPL-3.0-or-later"
+  }
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "tags": [
+  {
+   "name": "Conversations"
+  },
+  {
+   "name": "Automations and agents"
+  },
+  {
+   "name": "Bots"
+  },
+  {
+   "name": "Publishing"
+  },
+  {
+   "name": "Tables and documents"
+  },
+  {
+   "name": "Testing and improving"
+  },
+  {
+   "name": "Inbox and people"
+  },
+  {
+   "name": "Settings"
+  },
+  {
+   "name": "Accounts, keys and webhooks"
+  },
+  {
+   "name": "Backups and storage"
+  }
+ ],
+ "security": [
+  {
+   "key": []
+  }
+ ],
+ "paths": {
+  "/api/v1/bots": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Bots that are published",
+    "operationId": "get-v1-bots",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "description": {
+            "type": "string"
+           },
+           "languages": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/bots/{bot}": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "What a client needs to show a bot",
+    "operationId": "get-v1-bots-bot",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "draft",
+      "in": "query",
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "The draft instead of the published version. Needs an editor."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "languages": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "code": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "native": {
+              "type": "string"
+             },
+             "listen": {
+              "type": "boolean"
+             },
+             "speak": {
+              "type": "boolean"
+             }
+            }
+           }
+          },
+          "look": {
+           "type": "object"
+          },
+          "kiosk": {
+           "type": "object"
+          },
+          "strings": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/bots/{bot}/button": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "How the button on websites looks",
+    "operationId": "get-v1-bots-bot-button",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/bots/{bot}/media/{id}": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "A picture, sound or video of the bot",
+    "operationId": "get-v1-bots-bot-media-id",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/bots/{bot}/sessions": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Start a conversation",
+    "operationId": "post-v1-bots-bot-sessions",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lang": {
+          "type": "string",
+          "description": "The language to begin in. Otherwise the bot's first one."
+         },
+         "vars": {
+          "type": "object",
+          "description": "Starting values, such as `{\"hall\": \"B\"}`."
+         },
+         "channel": {
+          "type": "string",
+          "description": "`page`, `widget` or `kiosk`. Anything else is counted as `api`."
+         },
+         "quiet": {
+          "type": "boolean",
+          "description": "The bot waits for the first message instead of greeting."
+         },
+         "visitor": {
+          "type": "string",
+          "description": "Who this is: the `visitor` that an earlier conversation returned, or, with an API key, an id of your own. The bot then remembers them."
+         },
+         "name": {
+          "type": "string"
+         },
+         "draft": {
+          "type": "boolean",
+          "description": "Talk to the draft. Needs an editor."
+         }
+        }
+       },
+       "example": {
+        "lang": "kn",
+        "vars": {
+         "hall": "B"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Reply"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "The conversation so far",
+    "operationId": "get-v1-sessions-id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "session": {
+           "type": "string"
+          },
+          "messages": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Message"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}/messages": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Say something",
+    "operationId": "post-v1-sessions-id-messages",
+    "description": "Send one of `text`, `choice` (the id of a button; several with commas), `lang`, or `lat` and `lon`. With `Accept: text/event-stream` the events arrive one by one, as the reply is written.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "choice": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         },
+         "lat": {
+          "type": "number"
+         },
+         "lon": {
+          "type": "number"
+         }
+        }
+       },
+       "example": {
+        "text": "When are you open?"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Reply"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}/audio": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Say something aloud",
+    "operationId": "post-v1-sessions-id-audio",
+    "description": "The body is a WAV file. The answer also has `heard`: what was understood.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "audio/wav": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Reply"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}/files": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Send a picture or document",
+    "operationId": "post-v1-sessions-id-files",
+    "description": "The body is the file, up to 20 MB.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The file's name."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Reply"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}/rating": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Say whether an answer helped",
+    "operationId": "post-v1-sessions-id-rating",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "description": "The message's id."
+         },
+         "up": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "id",
+         "up"
+        ]
+       },
+       "example": {
+        "id": "m4",
+        "up": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}/events": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Tell the conversation that something happened",
+    "operationId": "post-v1-sessions-id-events",
+    "description": "Starts the bot's flow for this event, for example once a payment has gone through. Needs an operator.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event": {
+          "type": "string"
+         },
+         "data": {
+          "description": "Becomes the variable `event`."
+         }
+        },
+        "required": [
+         "event"
+        ]
+       },
+       "example": {
+        "event": "paid",
+        "data": {
+         "amount": 100
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Reply"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/v1/sessions/{id}/speech": {
+   "post": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "Read a sentence aloud",
+    "operationId": "post-v1-sessions-id-speech",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text"
+        ]
+       },
+       "example": {
+        "text": "ನಮಸ್ಕಾರ",
+        "lang": "kn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "audio/wav": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/sessions/{id}/ws": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "The same as a WebSocket",
+    "operationId": "get-v1-sessions-id-ws",
+    "description": "Send `{\"t\": \"start\"}`, `{\"t\": \"text\", \"text\": …}`, `{\"t\": \"choice\", \"id\": …}`, `{\"t\": \"lang\", \"lang\": …}`, `{\"t\": \"place\", \"lat\": …, \"lon\": …}`, `{\"t\": \"rate\", \"id\": …, \"up\": …}`, `{\"t\": \"stop\"}` to interrupt, or a WAV file as a binary message. The first message received is `hello`, with the history; then come events.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done."
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/files/{id}": {
+   "get": {
+    "tags": [
+     "Conversations"
+    ],
+    "summary": "A file from a conversation",
+    "operationId": "get-v1-files-id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/bots/{bot}/flows/{flow}/run": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Run a flow",
+    "operationId": "post-v1-bots-bot-flows-flow-run",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "flow",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The flow's id, which the studio shows in its details."
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "inputs": {
+          "type": "object",
+          "description": "What the flow needs to know, by name."
+         },
+         "event": {
+          "description": "What happened, for the variable `event`."
+         },
+         "wait": {
+          "type": "boolean",
+          "description": "`false` answers at once with the run's id. Otherwise the answer comes when it is finished, or after five minutes."
+         },
+         "draft": {
+          "type": "boolean",
+          "description": "The draft instead of the published version. Needs an editor."
+         }
+        }
+       },
+       "example": {
+        "inputs": {
+         "city": "Mysuru"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Run"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/v1/bots/{bot}/agents/{agent}/run": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Give an agent a task",
+    "operationId": "post-v1-bots-bot-agents-agent-run",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "agent",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The agent's id, as in the studio's address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "task": {
+          "type": "string",
+          "description": "What it has to do, with everything it needs to know."
+         },
+         "event": {
+          "description": "What happened, for the variable `event`."
+         },
+         "wait": {
+          "type": "boolean",
+          "description": "`false` answers at once with the run's id. Otherwise the answer comes when it is finished, or after five minutes."
+         },
+         "draft": {
+          "type": "boolean",
+          "description": "The draft instead of the published version. Needs an editor."
+         }
+        },
+        "required": [
+         "task"
+        ]
+       },
+       "example": {
+        "task": "Sum up what visitors complained about this week."
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Run"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/v1/bots/{bot}/flows/{flow}/many": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Run a flow for every row of a list",
+    "operationId": "post-v1-bots-bot-flows-flow-many",
+    "description": "Give `rows`, `csv` or the id of a `table`, up to 10,000 rows. They aren't kept as runs. Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "flow",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The flow's id, which the studio shows in its details."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "rows": {
+          "type": "array",
+          "items": {
+           "type": "object"
+          }
+         },
+         "csv": {
+          "type": "string"
+         },
+         "table": {
+          "type": "string"
+         },
+         "names": {
+          "type": "object",
+          "description": "Which column goes to which input, where the names differ."
+         },
+         "atOnce": {
+          "type": "integer",
+          "description": "How many at the same time, up to 32."
+         },
+         "draft": {
+          "type": "boolean"
+         }
+        }
+       },
+       "example": {
+        "rows": [
+         {
+          "text": "Hello"
+         },
+         {
+          "text": "ನಮಸ್ಕಾರ"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "rows": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           },
+           "description": "Each row, with what the flow gave added to it."
+          },
+          "csv": {
+           "type": "string"
+          },
+          "failed": {
+           "type": "integer"
+          },
+          "tokens": {
+           "type": "array",
+           "items": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/v1/bots/{bot}/runs/{id}": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "What came of a run",
+    "operationId": "get-v1-bots-bot-runs-id",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Run"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/runs": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Runs, the latest first",
+    "operationId": "get-bots-bot-runs",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "state",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "waiting",
+        "running",
+        "deciding",
+        "done",
+        "failed",
+        "stopped"
+       ]
+      },
+      "description": ""
+     },
+     {
+      "name": "routine",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only those that this automation started."
+     },
+     {
+      "name": "flow",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "agent",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "draft",
+      "in": "query",
+      "schema": {
+       "type": "boolean"
+      },
+      "description": ""
+     },
+     {
+      "name": "before",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Started before this moment, for reading on."
+     },
+     {
+      "name": "count",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "How many at most: 100 if you don't say, up to 1,000."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Run"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/runs/{id}": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "A run with every step",
+    "operationId": "get-bots-bot-runs-id",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Run"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/runs/{id}/stop": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Stop a run",
+    "operationId": "post-bots-bot-runs-id-stop",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/run": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Try an automation, a flow or an agent now",
+    "operationId": "post-bots-bot-run",
+    "description": "Uses the draft, unless `live` is set. Without an `event`, an automation gets an example of what would start it. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "routine": {
+          "type": "string"
+         },
+         "flow": {
+          "type": "string"
+         },
+         "agent": {
+          "type": "string"
+         },
+         "task": {
+          "type": "string"
+         },
+         "event": {},
+         "values": {
+          "type": "object"
+         },
+         "again": {
+          "type": "string",
+          "description": "A run's id, to run the same once more."
+         },
+         "live": {
+          "type": "boolean"
+         }
+        }
+       },
+       "example": {
+        "routine": "daily"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "run": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/routines": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "When automations start next, and how they went last",
+    "operationId": "get-bots-bot-routines",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/agents/draft": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Write an agent from a description",
+    "operationId": "post-bots-bot-agents-draft",
+    "description": "Needs a language model. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "wish": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "wish"
+        ]
+       },
+       "example": {
+        "wish": "Take bookings for guided tours."
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "agent": {
+           "type": "object",
+           "description": "Not saved yet."
+          },
+          "offers": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           },
+           "description": "Ready-made tools it could use."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/agents/{agent}/tools": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "What an agent may use, by the names its model knows",
+    "operationId": "get-bots-bot-agents-agent-tools",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "agent",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The agent's id, as in the studio's address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string"
+           },
+           "label": {
+            "type": "string"
+           },
+           "about": {
+            "type": "string"
+           },
+           "schema": {
+            "type": "object"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/prompt": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Improve instructions",
+    "operationId": "post-bots-bot-prompt",
+    "description": "Needs a language model. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "wish": {
+          "type": "string",
+          "description": "What should be different."
+         },
+         "about": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text"
+        ]
+       },
+       "example": {
+        "text": "Help people.",
+        "wish": "Mention the opening hours."
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/offers": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "What a bot offers to other programs through MCP",
+    "operationId": "get-bots-bot-offers",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "names": {
+           "type": "object",
+           "description": "The name of each tool, by `flow:…`, `agent:…` or `documents`."
+          },
+          "token": {
+           "type": "string",
+           "description": "The secret part of the address `/mcp/{bot}/{token}`."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/address": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Make a new secret address",
+    "operationId": "post-bots-bot-address",
+    "description": "The old one stops working at once. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "what": {
+          "type": "string",
+          "description": "`mcp`, or the id of an automation that others call."
+         }
+        },
+        "required": [
+         "what"
+        ]
+       },
+       "example": {
+        "what": "mcp"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "token": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/tools/services": {
+   "get": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Ready-made tools for common services",
+    "operationId": "get-tools-services",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/tools/read": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Make tools from a description",
+    "operationId": "post-tools-read",
+    "description": "Give `url` or `text` for OpenAPI, `curl` for a command, or `server` for the id of a connected MCP server. Nothing is saved. Needs an editor.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "curl": {
+          "type": "string"
+         },
+         "server": {
+          "type": "string"
+         }
+        }
+       },
+       "example": {
+        "curl": "curl https://api.example.org/v1/shows?day=2027-01-26"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          },
+          "tools": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          },
+          "secrets": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          },
+          "shut": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Hosts that Settings doesn't allow yet."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tools/check": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Compare tools with what their services describe today",
+    "operationId": "post-bots-bot-tools-check",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "tool": {
+          "type": "string",
+          "description": "Only this one."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tools/try": {
+   "post": {
+    "tags": [
+     "Automations and agents"
+    ],
+    "summary": "Use a tool once",
+    "operationId": "post-bots-bot-tools-try",
+    "description": "This really calls the service. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "tool": {
+          "type": "object",
+          "description": "As in the bot."
+         },
+         "input": {
+          "type": "object"
+         },
+         "vars": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "tool"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "asked": {
+           "type": "string"
+          },
+          "status": {
+           "type": "integer"
+          },
+          "got": {},
+          "seen": {
+           "type": "string",
+           "description": "What an agent gets to read."
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "ms": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Every bot",
+    "operationId": "get-bots",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "description": {
+            "type": "string"
+           },
+           "languages": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "live": {
+            "type": "integer",
+            "description": "The published version, or 0."
+           },
+           "changed": {
+            "type": "boolean"
+           },
+           "updated": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Make a bot",
+    "operationId": "post-bots",
+    "description": "Needs an editor.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "template": {
+          "type": "string",
+          "description": "What to begin with: the id of an example. Empty is a blank bot."
+         },
+         "language": {
+          "type": "string"
+         },
+         "copy": {
+          "type": "string",
+          "description": "The id of a bot to copy instead."
+         }
+        }
+       },
+       "example": {
+        "name": "Gallery guide",
+        "template": "guide"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "open": {
+           "type": "string",
+           "description": "The page of the studio that shows the example best."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/templates": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Examples to begin with",
+    "operationId": "get-templates",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "about": {
+            "type": "string"
+           },
+           "kind": {
+            "type": "string",
+            "enum": [
+             "chat",
+             "agent",
+             "automation"
+            ]
+           },
+           "needs": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "`model`, `mail` or `internet`; with a `?` when it also works without."
+           },
+           "languages": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "open": {
+            "type": "string",
+            "description": "The page of the studio that shows it best."
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/import": {
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Make a bot from a file",
+    "operationId": "post-bots-import",
+    "description": "Reads OpenBot files, workflows from n8n and Dify, exports of Dialogflow ES, Botpress 12, Rasa and Typebot, and tables of questions and answers. The file as the body. Needs an editor.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The file's name, by which its kind is recognised."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "open": {
+           "type": "string",
+           "description": "The page of the studio that shows it, after `#/bot/{id}/`."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "What couldn't be carried over."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "A bot's draft",
+    "operationId": "get-bots-bot",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "rev": {
+           "type": "integer"
+          },
+          "doc": {
+           "$ref": "#/components/schemas/Bot"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Delete a bot",
+    "operationId": "delete-bots-bot",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/export": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Save a bot as a file",
+    "operationId": "get-bots-bot-export",
+    "description": "With its documents, tables and pictures. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/problems": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "What needs fixing before publishing",
+    "operationId": "get-bots-bot-problems",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "node": {
+            "type": "string"
+           },
+           "error": {
+            "type": "boolean"
+           },
+           "text": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/media": {
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Add a picture, sound or video",
+    "operationId": "post-bots-bot-media",
+    "description": "The file as the body. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "name",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The file's name."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "mime": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/translate": {
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Translate the missing texts",
+    "operationId": "post-bots-bot-translate",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lang": {
+          "type": "string",
+          "description": "One of the bot's languages."
+         }
+        },
+        "required": [
+         "lang"
+        ]
+       },
+       "example": {
+        "lang": "hi"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/history": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Earlier states of the draft",
+    "operationId": "get-bots-bot-history",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "n": {
+            "type": "integer"
+           },
+           "at": {
+            "type": "integer"
+           },
+           "who": {
+            "type": "string"
+           },
+           "note": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/history/{n}": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "An earlier state, and what has changed since",
+    "operationId": "get-bots-bot-history-n",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "n",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The version's number in the history."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Name an earlier state, or bring it back",
+    "operationId": "post-bots-bot-history-n",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "n",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The version's number in the history."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "note": {
+          "type": "string"
+         },
+         "restore": {
+          "type": "boolean"
+         }
+        }
+       },
+       "example": {
+        "restore": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/comments": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Comments of colleagues",
+    "operationId": "get-bots-bot-comments",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Write a comment",
+    "operationId": "post-bots-bot-comments",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "node": {
+          "type": "string",
+          "description": "The step it is about."
+         },
+         "parent": {
+          "type": "string",
+          "description": "The comment it answers."
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/comments/{id}": {
+   "put": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Finish or delete a comment",
+    "operationId": "put-bots-bot-comments-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "done": {
+          "type": "boolean"
+         },
+         "delete": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/expression": {
+   "post": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Check an expression or a piece of code",
+    "operationId": "post-expression",
+    "description": "With `values`, an expression is worked out as well. Needs an editor.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "expr": {
+          "type": "string"
+         },
+         "code": {
+          "type": "string"
+         },
+         "values": {
+          "type": "object"
+         }
+        }
+       },
+       "example": {
+        "expr": "len(name) > 2",
+        "values": {
+         "name": "Asha"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "string",
+           "description": "What is wrong with it, or null."
+          },
+          "value": {
+           "description": "What comes out."
+          },
+          "problem": {
+           "type": "string",
+           "description": "Why nothing comes out."
+          },
+          "unknown": {
+           "type": "string",
+           "description": "A name that isn't among the values."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/functions": {
+   "get": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Every function for expressions",
+    "operationId": "get-functions",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "group": {
+            "type": "string"
+           },
+           "list": {
+            "type": "array",
+            "items": {
+             "type": "object"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/versions": {
+   "get": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Published versions",
+    "operationId": "get-bots-bot-versions",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "live": {
+           "type": "integer"
+          },
+          "changed": {
+           "type": "boolean"
+          },
+          "versions": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "version": {
+              "type": "integer"
+             },
+             "at": {
+              "type": "integer"
+             },
+             "who": {
+              "type": "string"
+             },
+             "note": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/publish": {
+   "post": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Publish the draft",
+    "operationId": "post-bots-bot-publish",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "note": {
+          "type": "string"
+         }
+        }
+       },
+       "example": {
+        "note": "New opening hours"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "version": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Take a bot offline",
+    "operationId": "delete-bots-bot-publish",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/revert": {
+   "post": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Go back to an earlier version",
+    "operationId": "post-bots-bot-revert",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "version": {
+          "type": "integer"
+         },
+         "draft": {
+          "type": "boolean",
+          "description": "Bring it back into the editor instead of making it live."
+         }
+        },
+        "required": [
+         "version"
+        ]
+       },
+       "example": {
+        "version": 3
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/site": {
+   "get": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "A website that runs the bot without a server",
+    "operationId": "get-bots-bot-site",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/zip": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/site/limits": {
+   "get": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "What such a website can't do",
+    "operationId": "get-bots-bot-site-limits",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/kit": {
+   "get": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Everything to run the bot on a server of your own",
+    "operationId": "get-bots-bot-kit",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/zip": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/deploy": {
+   "post": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Publish to another OpenBot server",
+    "operationId": "post-bots-bot-deploy",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "target": {
+          "type": "string",
+          "description": "The server's id."
+         }
+        },
+        "required": [
+         "target"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "url": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/targets": {
+   "get": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Servers that bots can be published to",
+    "operationId": "get-targets",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "url": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Add such a server",
+    "operationId": "post-targets",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "token": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "url",
+         "token"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/targets/{id}": {
+   "delete": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Forget such a server",
+    "operationId": "delete-targets-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/deploy": {
+   "get": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Whether a deploy token is right",
+    "operationId": "get-deploy",
+    "description": "Send the server's deploy token as `Authorization: Bearer`.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   },
+   "put": {
+    "tags": [
+     "Publishing"
+    ],
+    "summary": "Receive a bot and publish it",
+    "operationId": "put-deploy",
+    "description": "Send the server's deploy token as `Authorization: Bearer`, and an OpenBot file as the body.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "version": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/bots/{bot}/tables": {
+   "get": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "A bot's tables",
+    "operationId": "get-bots-bot-tables",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "columns": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "name": {
+               "type": "string"
+              },
+              "kind": {
+               "type": "string",
+               "enum": [
+                "text",
+                "number",
+                "date",
+                "time",
+                "yesno",
+                "image",
+                "link"
+               ]
+              }
+             },
+             "required": [
+              "name"
+             ]
+            }
+           },
+           "rows": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Make a table",
+    "operationId": "post-bots-bot-tables",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "columns": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string"
+            },
+            "kind": {
+             "type": "string",
+             "enum": [
+              "text",
+              "number",
+              "date",
+              "time",
+              "yesno",
+              "image",
+              "link"
+             ]
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         }
+        },
+        "required": [
+         "name"
+        ]
+       },
+       "example": {
+        "name": "Shows",
+        "columns": [
+         {
+          "name": "title",
+          "kind": "text"
+         },
+         {
+          "name": "at",
+          "kind": "time"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tables/{id}": {
+   "put": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Rename a table or change its columns",
+    "operationId": "put-bots-bot-tables-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "columns": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string"
+            },
+            "kind": {
+             "type": "string"
+            },
+            "was": {
+             "type": "string",
+             "description": "What it was called before, so its values move along."
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Delete a table",
+    "operationId": "delete-bots-bot-tables-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tables/{id}/rows": {
+   "get": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Rows of a table",
+    "operationId": "get-bots-bot-tables-id-rows",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only rows with this text."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A column."
+     },
+     {
+      "name": "descending",
+      "in": "query",
+      "schema": {
+       "type": "boolean"
+      },
+      "description": ""
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Skip this many."
+     },
+     {
+      "name": "count",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Return this many, 100 unless said otherwise."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "integer"
+          },
+          "rows": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Add rows, or change those that have an `id`",
+    "operationId": "post-bots-bot-tables-id-rows",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "oneOf": [
+         {
+          "type": "object"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "object"
+          }
+         }
+        ]
+       },
+       "example": [
+        {
+         "title": "Night sky",
+         "at": "11:00"
+        }
+       ]
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Delete rows",
+    "operationId": "delete-bots-bot-tables-id-rows",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         }
+        },
+        "required": [
+         "ids"
+        ]
+       },
+       "example": {
+        "ids": [
+         4,
+         7
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "removed": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tables/{id}/csv": {
+   "get": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "A table as a CSV file",
+    "operationId": "get-bots-bot-tables-id-csv",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Add rows from a CSV file",
+    "operationId": "post-bots-bot-tables-id-csv",
+    "description": "The first line names the columns; new ones are added. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "replace",
+      "in": "query",
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Remove the rows that are there first."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "text/csv": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/docs": {
+   "get": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Documents the bot answers from",
+    "operationId": "get-bots-bot-docs",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "size": {
+            "type": "integer"
+           },
+           "pages": {
+            "type": "integer"
+           },
+           "labels": {
+            "type": "string"
+           },
+           "source": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Add a document",
+    "operationId": "post-bots-bot-docs",
+    "description": "PDF, Word, LibreOffice, slides, tables, web pages and plain text. The file as the body. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "name",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The file's name."
+     },
+     {
+      "name": "labels",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Labels, with commas between them."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/pages": {
+   "post": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Add pages of a website",
+    "operationId": "post-bots-bot-pages",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string"
+         },
+         "pages": {
+          "type": "integer",
+          "description": "Also read pages it links to, up to this many in all."
+         },
+         "labels": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "url"
+        ]
+       },
+       "example": {
+        "url": "https://example.org/visit",
+        "pages": 20
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/docs/{id}": {
+   "get": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "The passages of a document",
+    "operationId": "get-bots-bot-docs-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Label a document",
+    "operationId": "put-bots-bot-docs-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "labels": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "labels"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Read a web page again",
+    "operationId": "post-bots-bot-docs-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Remove a document",
+    "operationId": "delete-bots-bot-docs-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/search": {
+   "get": {
+    "tags": [
+     "Tables and documents"
+    ],
+    "summary": "Search the documents the way the bot does",
+    "operationId": "get-bots-bot-search",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The question."
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "labels",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tests/run": {
+   "post": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Run all saved tests on the draft",
+    "operationId": "post-bots-bot-tests-run",
+    "description": "`openbot-server test BOT` does the same in scripts, and fails when a test does. Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "tests": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          },
+          "steps": {
+           "type": "integer"
+          },
+          "missed": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Steps that no test comes by."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/tests/{id}/run": {
+   "post": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Run one test",
+    "operationId": "post-bots-bot-tests-id-run",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/misses": {
+   "get": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Questions the bot didn't understand or answer well",
+    "operationId": "get-bots-bot-misses",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "n": {
+            "type": "integer"
+           },
+           "kind": {
+            "type": "string"
+           },
+           "node": {
+            "type": "string"
+           },
+           "text": {
+            "type": "string"
+           },
+           "lang": {
+            "type": "string"
+           },
+           "best": {
+            "type": "string",
+            "description": "The closest topic."
+           },
+           "score": {
+            "type": "number"
+           },
+           "answer": {
+            "type": "string"
+           },
+           "count": {
+            "type": "integer"
+           },
+           "at": {
+            "type": "integer"
+           },
+           "state": {
+            "type": "string"
+           },
+           "session": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Teach the bot, or put a question aside",
+    "operationId": "post-bots-bot-misses",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         "action": {
+          "type": "string",
+          "enum": [
+           "teach",
+           "ignore",
+           "done",
+           "open"
+          ]
+         },
+         "node": {
+          "type": "string"
+         },
+         "topic": {
+          "type": "string"
+         },
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "ids",
+         "action"
+        ]
+       },
+       "example": {
+        "ids": [
+         12
+        ],
+        "action": "teach",
+        "node": "listen",
+        "topic": "hours"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/understanding": {
+   "get": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "How well its topics are told apart",
+    "operationId": "get-bots-bot-understanding",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Which topic a sentence belongs to",
+    "operationId": "post-bots-bot-understanding",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "node": {
+          "type": "string",
+          "description": "The step with the topics."
+         }
+        },
+        "required": [
+         "text",
+         "node"
+        ]
+       },
+       "example": {
+        "node": "listen",
+        "text": "when do you close"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/stats": {
+   "get": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Results of the last days",
+    "operationId": "get-bots-bot-stats",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "days",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "How many, up to 366."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/metrics": {
+   "get": {
+    "tags": [
+     "Testing and improving"
+    ],
+    "summary": "Numbers for Prometheus and Grafana",
+    "operationId": "get--metrics",
+    "description": "In the usual text format. Needs an operator.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/conversations": {
+   "get": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Conversations, the latest first",
+    "operationId": "get-conversations",
+    "description": "Those who wait for a person come before the others, except when reading on with `before`. Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "bot",
+        "human",
+        "ended",
+        "waiting"
+       ]
+      },
+      "description": "`waiting`: for a person, and nobody has answered yet."
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Words in the name or a message."
+     },
+     {
+      "name": "tag",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "staff",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "contact",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "One person's."
+     },
+     {
+      "name": "before",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Last active before this moment, for reading on."
+     },
+     {
+      "name": "count",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "How many at most: 200 if you don't say, up to 5,000."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/conversations/{id}": {
+   "get": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "One conversation",
+    "operationId": "get-conversations-id",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Answer or hand over a conversation",
+    "operationId": "post-conversations-id",
+    "description": "`do` is `take`, `reply` (with `text`), `note` (with `text`, for colleagues only), `give` (with `staff` or `team`), `tag` (with `tags`), `return`, which hands it back to the bot, or `decide` (with `way`, and `note` and `values` if you like) where something waits for a decision. Runs of automations that wait for one are conversations here as well. Needs an operator.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "do": {
+          "type": "string",
+          "enum": [
+           "take",
+           "reply",
+           "note",
+           "give",
+           "tag",
+           "return",
+           "decide"
+          ]
+         },
+         "text": {
+          "type": "string"
+         },
+         "staff": {
+          "type": "string"
+         },
+         "team": {
+          "type": "string"
+         },
+         "tags": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "way": {
+          "type": "string",
+          "description": "`yes` or `no` for an agent's tool; otherwise the id of one of the buttons."
+         },
+         "note": {
+          "type": "string"
+         },
+         "values": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "do"
+        ]
+       },
+       "example": {
+        "do": "reply",
+        "text": "I'm on my way."
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Delete a conversation",
+    "operationId": "delete-conversations-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/conversations/csv": {
+   "get": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "All messages as a CSV file",
+    "operationId": "get-bots-bot-conversations-csv",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/people": {
+   "get": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "People the bot remembers",
+    "operationId": "get-bots-bot-people",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "tag",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "channel",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Skip this many."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/people/csv": {
+   "get": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "The same as a CSV file",
+    "operationId": "get-bots-bot-people-csv",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/people/{id}": {
+   "put": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Change what is remembered",
+    "operationId": "put-bots-bot-people-id",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "tags": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "muted": {
+          "type": "boolean",
+          "description": "Leave them out when writing to many."
+         },
+         "data": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Forget a person and their conversations",
+    "operationId": "delete-bots-bot-people-id",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/people/{id}/data": {
+   "get": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Everything kept about a person",
+    "operationId": "get-bots-bot-people-id-data",
+    "description": "Needs an operator.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/bots/{bot}/broadcast": {
+   "post": {
+    "tags": [
+     "Inbox and people"
+    ],
+    "summary": "Send a flow to many people",
+    "operationId": "post-bots-bot-broadcast",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "bot",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The bot's id, as in its address."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "flow": {
+          "type": "string"
+         },
+         "channel": {
+          "type": "string",
+          "description": "The connection to send through."
+         },
+         "tag": {
+          "type": "string"
+         },
+         "pace": {
+          "type": "integer",
+          "description": "Messages a minute."
+         },
+         "count": {
+          "type": "boolean",
+          "description": "Only say how many it would reach."
+         }
+        },
+        "required": [
+         "flow",
+         "channel"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Whether the server is well",
+    "operationId": "get-health",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "version": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/openapi.json": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "This description",
+    "operationId": "get-openapi.json",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/settings": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "All settings, connections, API definitions and models",
+    "operationId": "get-settings",
+    "description": "Passwords and keys come out hidden. Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Change settings",
+    "operationId": "put-settings",
+    "description": "Send only what changes, in the shape of the answer to GET. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/connections": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Add or change a connection",
+    "operationId": "post-connections",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "api": {
+          "type": "string",
+          "description": "The API definition it uses."
+         },
+         "name": {
+          "type": "string"
+         },
+         "bot": {
+          "type": "string"
+         },
+         "enabled": {
+          "type": "boolean"
+         },
+         "values": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "api",
+         "name"
+        ]
+       },
+       "example": {
+        "api": "telegram",
+        "name": "Telegram",
+        "bot": "museum-guide",
+        "enabled": true,
+        "values": {
+         "token": "…"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/connections/{id}": {
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Remove a connection",
+    "operationId": "delete-connections-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/connections/test": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Try a connection without saving it",
+    "operationId": "post-connections-test",
+    "description": "A model server is asked a question that needs a tool, so the answer says how soon it came and whether the model uses tools. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "connection": {
+          "type": "object"
+         },
+         "def": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "connection"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string",
+           "description": "What came of it, in a sentence."
+          },
+          "models": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "failed": {
+           "type": "boolean",
+           "description": "The server is there, but its model doesn't answer."
+          },
+          "values": {
+           "type": "object",
+           "description": "What had to be set to make it work."
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/signins": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "How the sign-ins to other services are doing",
+    "operationId": "get-signins",
+    "description": "A sign-in is a connection of an API of the kind `signin`. Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "back": {
+           "type": "string",
+           "description": "The redirect address to register at the service."
+          },
+          "list": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/signins/find": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Find out where people sign in to a server",
+    "operationId": "post-signins-find",
+    "description": "Reads what an MCP server says about itself, and registers OpenBot there where that is possible. Nothing is saved. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "url"
+        ]
+       },
+       "example": {
+        "url": "https://mcp.example.org/mcp"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "api": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "values": {
+           "type": "object"
+          },
+          "note": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/signins/{id}": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Begin to sign in",
+    "operationId": "post-signins-id",
+    "description": "Answers with the `url` where a person agrees, or with `done` where none is needed. Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "url": {
+           "type": "string"
+          },
+          "done": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Finish signing in with the address the person was sent to",
+    "operationId": "put-signins-id",
+    "description": "Only needed when their browser can't reach this server. Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "address": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "address"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Sign out",
+    "operationId": "delete-signins-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/apis": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Add or change an API definition",
+    "operationId": "post-apis",
+    "description": "docs/channels.md describes the format. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/apis/{id}": {
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Go back to the definition the app came with",
+    "operationId": "delete-apis-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/apis/preview": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "What a definition would send, or make of a message",
+    "operationId": "post-apis-preview",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/mail/test": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Send a test email",
+    "operationId": "post-mail-test",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/languages": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Languages and what each can do",
+    "operationId": "get-languages",
+    "description": "Needs an operator.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Add or change a language",
+    "operationId": "post-languages",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/languages/known": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Every language the speech recogniser knows",
+    "operationId": "get-languages-known",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/languages/{code}": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "One language with its phrases",
+    "operationId": "get-languages-code",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A language code, such as `kn`."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Remove a language, or undo changes to it",
+    "operationId": "delete-languages-code",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A language code, such as `kn`."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/languages/{code}/fill": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Translate its missing phrases",
+    "operationId": "post-languages-code-fill",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A language code, such as `kn`."
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/memory": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Translations made so far",
+    "operationId": "get-memory",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Correct a translation",
+    "operationId": "put-memory",
+    "description": "Needs an editor.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string"
+         },
+         "result": {
+          "type": "string",
+          "description": "Empty forgets it."
+         }
+        },
+        "required": [
+         "from",
+         "to",
+         "id",
+         "result"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/models/of": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "The language models a server offers",
+    "operationId": "get-models-of",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "server",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection's id. Empty is the one chosen in Settings."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/models/{id}": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Download a voice or speech model",
+    "operationId": "post-models-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "Another address for the same file."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Remove a model",
+    "operationId": "delete-models-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/models/import": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Install a model from a file on the server",
+    "operationId": "post-models-import",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "language": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "path"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/models/upload": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Install a model from an uploaded file",
+    "operationId": "post-models-upload",
+    "description": "The file as the body. Needs the owner.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The file's name."
+     },
+     {
+      "name": "language",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "What the voice speaks, when it doesn't say so."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/jobs/{id}": {
+   "delete": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Stop a download or another long task",
+    "operationId": "delete-jobs-id",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/voice/speak": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Try a voice",
+    "operationId": "post-voice-speak",
+    "description": "Needs an editor.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lang": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "lang",
+         "text"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "audio/wav": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/voice/listen": {
+   "post": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Try speech recognition",
+    "operationId": "post-voice-listen",
+    "description": "Needs an editor.",
+    "parameters": [
+     {
+      "name": "lang",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "audio/wav": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "ms": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/activity": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Who changed what",
+    "operationId": "get-activity",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/ws": {
+   "get": {
+    "tags": [
+     "Settings"
+    ],
+    "summary": "Live changes for the studio",
+    "operationId": "get-ws",
+    "description": "The WebSocket that keeps editors in step. Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "Done."
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/me": {
+   "get": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Who is signed in, and what this server can do",
+    "operationId": "get-me",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/login": {
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Sign in",
+    "operationId": "post-login",
+    "description": "Sets a cookie. Programs use an API key instead.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "key": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         },
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/logout": {
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Sign out",
+    "operationId": "post-logout",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/invite": {
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Use an invite link",
+    "operationId": "post-invite",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "invite": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "invite",
+         "password"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/me/password": {
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Change one's password",
+    "operationId": "post-me-password",
+    "description": "Needs an operator.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "old": {
+          "type": "string"
+         },
+         "new": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "old",
+         "new"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/me/codes": {
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Switch on sign-in codes",
+    "operationId": "post-me-codes",
+    "description": "Without `code` it returns a new secret; with both it is switched on. Needs an operator.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "secret": {
+          "type": "string"
+         },
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Switch off sign-in codes",
+    "operationId": "delete-me-codes",
+    "description": "Needs an operator.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "password": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "password"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/colleagues": {
+   "get": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Names of people who answer visitors",
+    "operationId": "get-colleagues",
+    "description": "Needs an operator.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/users": {
+   "get": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Accounts",
+    "operationId": "get-users",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Add an account",
+    "operationId": "post-users",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "role": {
+          "type": "string",
+          "enum": [
+           "operator",
+           "editor",
+           "owner"
+          ]
+         }
+        },
+        "required": [
+         "name",
+         "role"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "invite": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/users/{id}": {
+   "put": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Change an account",
+    "operationId": "put-users-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "role": {
+          "type": "string"
+         },
+         "disabled": {
+          "type": "boolean"
+         },
+         "invite": {
+          "type": "boolean"
+         },
+         "codesOff": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Delete an account",
+    "operationId": "delete-users-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/keys": {
+   "get": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "API keys",
+    "operationId": "get-keys",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Make an API key",
+    "operationId": "post-keys",
+    "description": "The key is shown this once. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "role": {
+          "type": "string",
+          "enum": [
+           "operator",
+           "editor",
+           "owner"
+          ]
+         },
+         "readonly": {
+          "type": "boolean"
+         },
+         "bots": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "Only these bots; empty means all."
+         },
+         "days": {
+          "type": "integer",
+          "description": "How long it works. 0 is until it is removed."
+         }
+        },
+        "required": [
+         "name",
+         "role"
+        ]
+       },
+       "example": {
+        "name": "Avatar kiosk",
+        "role": "operator",
+        "bots": [
+         "museum-guide"
+        ],
+        "days": 365
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "key": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/keys/{id}": {
+   "delete": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Remove an API key",
+    "operationId": "delete-keys-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/hooks": {
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Add or change a webhook",
+    "operationId": "post-hooks",
+    "description": "Your address is called with JSON when something happens. `x-openbot-signature` is `sha256=` and the HMAC of `{x-openbot-timestamp}.{body}` with the webhook's secret. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "events": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "started",
+            "message",
+            "handoff",
+            "ended",
+            "goal",
+            "miss",
+            "rating"
+           ]
+          }
+         },
+         "bots": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "enabled": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "url",
+         "events"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/hooks/{id}": {
+   "get": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "The last deliveries of a webhook",
+    "operationId": "get-hooks-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Send a test delivery",
+    "operationId": "post-hooks-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Accounts, keys and webhooks"
+    ],
+    "summary": "Remove a webhook",
+    "operationId": "delete-hooks-id",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/backups": {
+   "get": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Backups on the server",
+    "operationId": "get-backups",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string"
+           },
+           "size": {
+            "type": "integer"
+           },
+           "at": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Make a backup now",
+    "operationId": "post-backups",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Upload a backup",
+    "operationId": "put-backups",
+    "description": "The file as the body. Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/backups/{name}": {
+   "get": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Download a backup",
+    "operationId": "get-backups-name",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The backup's file name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Restore a backup",
+    "operationId": "post-backups-name",
+    "description": "The state before is kept as another backup. Needs the owner.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The backup's file name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Delete a backup",
+    "operationId": "delete-backups-name",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The backup's file name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/storage": {
+   "get": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Where models and projects are kept",
+    "operationId": "get-storage",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/storage/browse": {
+   "get": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Folders on the server",
+    "operationId": "get-storage-browse",
+    "description": "Needs the owner.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/storage/plan": {
+   "post": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "What changing a folder would do",
+    "operationId": "post-storage-plan",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "models",
+           "projects"
+          ]
+         },
+         "to": {
+          "type": "string"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "move",
+           "fresh"
+          ],
+          "description": "`fresh` leaves the old files where they are."
+         }
+        },
+        "required": [
+         "kind",
+         "to"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/storage/move": {
+   "post": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Change a folder",
+    "operationId": "post-storage-move",
+    "description": "Needs the owner.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "models",
+           "projects"
+          ]
+         },
+         "to": {
+          "type": "string"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "move",
+           "fresh"
+          ],
+          "description": "`fresh` leaves the old files where they are."
+         }
+        },
+        "required": [
+         "kind",
+         "to"
+        ]
+       },
+       "example": {
+        "kind": "models",
+        "to": "/data/models",
+        "mode": "move"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/storage/keep": {
+   "post": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Go on with the folder used now",
+    "operationId": "post-storage-keep",
+    "description": "Needs the owner.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/places": {
+   "get": {
+    "tags": [
+     "Backups and storage"
+    ],
+    "summary": "Addresses under which others reach this server",
+    "operationId": "get-places",
+    "description": "Needs an editor.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "4XX": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  },
+  "responses": {
+   "Problem": {
+    "description": "It didn't work.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Problem"
+      }
+     }
+    }
+   }
+  },
+  "schemas": {
+   "Reply": {
+    "type": "object",
+    "properties": {
+     "session": {
+      "type": "string",
+      "description": "The conversation's id. Whoever has it can go on with the conversation."
+     },
+     "reply": {
+      "type": "string",
+      "description": "Everything the bot said, as plain text."
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Event"
+      }
+     },
+     "heard": {
+      "type": "string",
+      "description": "After audio: what was understood."
+     },
+     "visitor": {
+      "type": "string",
+      "description": "Send it along next time, and the bot knows this person again."
+     }
+    },
+    "required": [
+     "session",
+     "reply",
+     "events"
+    ]
+   },
+   "Event": {
+    "description": "One of these, told apart by `t`.",
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Message"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "wait"
+       },
+       "expect": {
+        "type": "string",
+        "description": "`text`, `choice`, `choices` (several), `yesno`, `number`, `email`, `phone`, `url`, `date`, `time`, `rating`, `file` or `location`."
+       },
+       "choices": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          },
+          "image": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "label"
+         ]
+        }
+       },
+       "suggest": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Things the visitor might say."
+       },
+       "show": {
+        "type": "string"
+       },
+       "min": {
+        "type": "string"
+       },
+       "max": {
+        "type": "string"
+       },
+       "accept": {
+        "type": "string"
+       },
+       "optional": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "t",
+       "expect"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "mode"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "bot",
+         "human",
+         "ended"
+        ]
+       }
+      },
+      "required": [
+       "t",
+       "mode"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "lang"
+       },
+       "lang": {
+        "type": "string",
+        "description": "The conversation switched to this language."
+       }
+      },
+      "required": [
+       "t",
+       "lang"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "clear"
+       }
+      },
+      "required": [
+       "t"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "delta"
+       },
+       "id": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "description": "A further piece of a reply that is being written."
+       }
+      },
+      "required": [
+       "t",
+       "id",
+       "text"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "say"
+       },
+       "id": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "description": "A finished sentence, ready to be spoken."
+       }
+      },
+      "required": [
+       "t",
+       "id",
+       "text"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "const": "error"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "t",
+       "text"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "t": {
+        "type": "string",
+        "enum": [
+         "idle",
+         "typing"
+        ],
+        "description": "`idle`: it is the visitor's turn."
+       }
+      },
+      "required": [
+       "t"
+      ]
+     }
+    ]
+   },
+   "Message": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "const": "message"
+     },
+     "id": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "bot",
+       "operator",
+       "user"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "description": "With light formatting: `**bold**`, `*italics*`, `[links](https://…)` and lists."
+     },
+     "lang": {
+      "type": "string"
+     },
+     "image": {
+      "type": "string",
+      "description": "`asset:` and an id for `/api/v1/bots/{bot}/media/{id}`, or an address. `audio:`, `video:` and `file:` in front say what it is."
+     },
+     "alt": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "doc": {
+         "type": "string"
+        },
+        "page": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "t",
+     "id",
+     "role",
+     "text"
+    ]
+   },
+   "Bot": {
+    "type": "object",
+    "description": "A bot as the editor stores it. Save one from the bot list to see the format; docs/api.md describes it."
+   },
+   "Run": {
+    "type": "object",
+    "properties": {
+     "run": {
+      "type": "string",
+      "description": "Its id."
+     },
+     "bot": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "waiting",
+       "running",
+       "deciding",
+       "done",
+       "failed",
+       "stopped"
+      ],
+      "description": "`waiting`: for its turn, a time or another program. `deciding`: for a colleague."
+     },
+     "output": {
+      "description": "What came of it."
+     },
+     "error": {
+      "type": "string"
+     },
+     "routine": {
+      "type": "string"
+     },
+     "flow": {
+      "type": "string"
+     },
+     "agent": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string",
+      "description": "What started it: `time`, `call`, `form`, `mail`, `row`, `feed`, `folder`, `ended`, `failed`, `api`, `mcp` or `test`."
+     },
+     "draft": {
+      "type": "boolean"
+     },
+     "started": {
+      "type": "integer"
+     },
+     "ended": {
+      "type": "integer"
+     },
+     "ms": {
+      "type": "integer",
+      "description": "How long its steps took."
+     },
+     "tokens": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Read and written."
+     },
+     "input": {
+      "description": "What it was given."
+     },
+     "outputSize": {
+      "type": "integer",
+      "description": "Its size in bytes, when it was too much to keep."
+     },
+     "inputSize": {
+      "type": "integer",
+      "description": "The same for what it was given."
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "What each step was sent, got back and stored."
+     }
+    },
+    "required": [
+     "run",
+     "state"
+    ]
+   },
+   "Problem": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What went wrong, in a sentence."
+     }
+    },
+    "required": [
+     "error"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,792 @@
+== zh Chinese (Simplified)
+抱歉，我没听懂。请再试一次。
+请告诉我一个数字。
+请提供有效的电子邮箱地址。
+请提供有效的电话号码。
+请从中选择一项。
+请回答是或不是。
+是
+不是
+我现在无法回答这个问题。
+没有找到相关内容。
+正在为您转接工作人员…
+输入消息
+发送
+点按说话
+请讲…
+请稍等…
+正在说话
+没有听清楚。请再说一遍。
+麦克风不可用。
+关闭语音
+打开语音
+重新开始
+语言
+关闭
+来源
+触摸开始
+对话已结束。
+连接已断开，正在重新连接…
+请告诉我日期，例如12月25日。
+请告诉我时间，例如下午3:30。
+请发送图片或文件。
+跳过
+添加文件
+这有帮助吗？
+谢谢！
+这样对吗？
+需要修改什么？
+保存对话
+完成
+是, 是的, 对, 好, 好的, 可以, 行, 没错, 嗯
+不是, 不, 不要, 不用, 没有, 不行, 现在不要
+再见, 拜拜, 停止, 退出, 就这些, 没有了
+的, 了, 吗, 呢, 吧, 啊, 是, 在, 有, 我, 我们, 你, 你们, 您, 们, 请, 问, 请问, 什么, 哪里, 哪个, 哪儿, 什么时候, 怎么, 怎么样, 多少, 为什么, 谁, 想, 想要, 要, 需要, 能, 能不能, 可以, 这个, 那个, 这里, 一下, 一个, 告诉, 和, 跟, 给
+== zh-Hant Chinese (Traditional)
+抱歉，我沒聽懂。請再試一次。
+請告訴我一個數字。
+請提供有效的電子郵件地址。
+請提供有效的電話號碼。
+請從中選擇一項。
+請回答是或不是。
+是
+不是
+我現在無法回答這個問題。
+沒有找到相關內容。
+正在為您轉接工作人員…
+輸入訊息
+傳送
+點一下說話
+請說…
+請稍候…
+正在說話
+沒有聽清楚。請再說一次。
+無法使用麥克風。
+關閉語音
+開啟語音
+重新開始
+語言
+關閉
+來源
+觸碰開始
+對話已結束。
+連線中斷，正在重新連線…
+請告訴我日期，例如12月25日。
+請告訴我時間，例如下午3:30。
+請傳送圖片或檔案。
+略過
+附加檔案
+這有幫助嗎？
+謝謝！
+這樣對嗎？
+需要修改什麼？
+儲存對話
+完成
+是, 是的, 對, 好, 好的, 可以, 行, 沒錯, 嗯
+不是, 不, 不要, 不用, 沒有, 不行, 現在不要
+再見, 掰掰, 停止, 退出, 就這些, 沒有了
+的, 了, 嗎, 呢, 吧, 啊, 是, 在, 有, 我, 我們, 你, 你們, 您, 們, 請, 問, 請問, 什麼, 哪裡, 哪個, 哪兒, 什麼時候, 怎麼, 怎麼樣, 多少, 為什麼, 誰, 想, 想要, 要, 需要, 能, 能不能, 可以, 這個, 那個, 這裡, 一下, 一個, 告訴, 和, 跟, 給
+== yue Cantonese
+唔好意思，我聽唔明。請再試一次。
+請講一個數字。
+請提供有效嘅電郵地址。
+請提供有效嘅電話號碼。
+請喺入面揀一個。
+請答係定唔係。
+係
+唔係
+我而家答唔到呢個問題。
+搵唔到相關資料。
+幫你轉駁職員…
+輸入訊息
+傳送
+撳一下講嘢
+請講…
+等一陣…
+講緊嘢
+聽得唔清楚。請再講一次。
+用唔到咪高峰。
+熄咗把聲
+開返把聲
+重新開始
+語言
+關閉
+資料來源
+掂一下開始
+傾偈已經完咗。
+斷咗線，重新連接緊…
+請講個日期，例如12月25號。
+請講個時間，例如下晝3:30。
+請傳一張相或者一個檔案。
+跳過
+附加檔案
+幫唔幫到你？
+多謝！
+啱唔啱？
+要改啲咩？
+儲存對話
+搞掂
+係, 係呀, 啱, 好, 好呀, 得, 可以, 冇錯
+唔係, 唔好, 唔使, 冇, 唔得, 而家唔使
+再見, 拜拜, 停, 退出, 就係咁多, 冇喇
+嘅, 咗, 呀, 呢, 吖, 啦, 係, 喺, 有, 冇, 我, 我哋, 你, 你哋, 請, 問, 請問, 唔該, 咩, 乜嘢, 邊度, 邊個, 邊, 幾時, 點, 點樣, 幾多, 點解, 想, 要, 可以, 可唔可以, 呢個, 嗰個, 呢度, 一個, 同
+== ja Japanese
+すみません、わかりませんでした。もう一度お試しください。
+数字を教えてください。
+正しいメールアドレスを入力してください。
+正しい電話番号を入力してください。
+この中から一つ選んでください。
+「はい」か「いいえ」で答えてください。
+はい
+いいえ
+今はお答えできません。
+見つかりませんでした。
+担当者におつなぎしています…
+メッセージを入力
+送信
+タップして話す
+どうぞ…
+少々お待ちください…
+話しています
+よく聞こえませんでした。もう一度お願いします。
+マイクが使えません。
+音声をオフ
+音声をオン
+最初から
+言語
+閉じる
+出典
+タッチして開始
+会話は終了しました。
+接続が切れました。再接続しています…
+日付を教えてください（例：12月25日）。
+時刻を教えてください（例：午後3時30分）。
+画像かファイルを送ってください。
+スキップ
+ファイルを添付
+お役に立ちましたか？
+ありがとうございます！
+これでよろしいですか？
+どこを直しますか？
+会話を保存
+完了
+はい, ええ, うん, そうです, お願いします, いいです, オーケー
+いいえ, いや, ちがいます, 違います, けっこうです, 今はいいです
+さようなら, バイバイ, 終了, やめる, 以上です, もうありません
+の, は, が, を, に, で, と, も, か, や, ね, よ, へ, から, まで, です, ですか, でしょうか, ます, ますか, ました, ください, 何, なに, 何ですか, どこ, どこですか, いつ, どう, どうやって, いくら, いくらですか, なぜ, だれ, 私, あなた, これ, それ, この, その, ここ, 教えて, 教えてください, お願いします, あります, ありますか, います, いますか, したい, したいです, について, できますか
+== ko Korean
+죄송합니다, 이해하지 못했어요. 다시 말씀해 주세요.
+숫자를 말씀해 주세요.
+올바른 이메일 주소를 알려 주세요.
+올바른 전화번호를 알려 주세요.
+이 중에서 하나를 골라 주세요.
+예 또는 아니요로 답해 주세요.
+예
+아니요
+지금은 답해 드릴 수 없어요.
+관련 내용을 찾지 못했어요.
+직원에게 연결하고 있어요…
+메시지 입력
+보내기
+눌러서 말하기
+말씀하세요…
+잠시만요…
+말하는 중
+잘 들리지 않았어요. 다시 말씀해 주세요.
+마이크를 사용할 수 없어요.
+음성 끄기
+음성 켜기
+다시 시작
+언어
+닫기
+출처
+터치하여 시작
+대화가 끝났습니다.
+연결이 끊겼어요. 다시 연결하는 중…
+날짜를 알려 주세요. 예: 12월 25일.
+시간을 알려 주세요. 예: 오후 3시 30분.
+사진이나 파일을 보내 주세요.
+건너뛰기
+파일 첨부
+도움이 되었나요?
+감사합니다!
+이대로 맞나요?
+무엇을 바꿀까요?
+대화 저장
+완료
+예, 네, 응, 그래요, 좋아요, 맞아요, 물론이죠
+아니요, 아니오, 아니, 싫어요, 괜찮아요, 지금은 말고
+안녕히 계세요, 끝, 그만, 됐어요, 더 없어요
+은, 는, 이, 가, 을, 를, 에, 에서, 의, 뭐, 무엇, 어디, 언제, 어떻게, 얼마, 왜, 누구, 저, 제, 나, 이것, 그것, 있나요, 있어요, 주세요, 알려, 싶어요, 인가요
+== vi Vietnamese
+Xin lỗi, tôi chưa hiểu. Vui lòng thử lại.
+Vui lòng cho tôi một con số.
+Vui lòng nhập địa chỉ email hợp lệ.
+Vui lòng nhập số điện thoại hợp lệ.
+Vui lòng chọn một trong các mục này.
+Vui lòng trả lời có hoặc không.
+Có
+Không
+Hiện tôi chưa trả lời được câu này.
+Tôi không tìm thấy gì về điều đó.
+Đang nối máy với nhân viên…
+Nhập tin nhắn
+Gửi
+Chạm để nói
+Mời bạn nói…
+Chờ một chút…
+Đang nói
+Tôi nghe không rõ. Vui lòng nói lại.
+Không dùng được micrô.
+Tắt giọng nói
+Bật giọng nói
+Bắt đầu lại
+Ngôn ngữ
+Đóng
+Nguồn
+Chạm để bắt đầu
+Cuộc trò chuyện đã kết thúc.
+Mất kết nối. Đang kết nối lại…
+Vui lòng cho biết ngày, ví dụ 25 tháng 12.
+Vui lòng cho biết giờ, ví dụ 3:30 chiều.
+Vui lòng gửi ảnh hoặc tệp.
+Bỏ qua
+Đính kèm tệp
+Điều này có hữu ích không?
+Cảm ơn!
+Như vậy đúng chưa?
+Tôi nên sửa gì?
+Lưu cuộc trò chuyện
+Xong
+có, vâng, dạ, ừ, đúng, được, ok, đồng ý
+không, chưa, không cần, bây giờ thì không
+tạm biệt, dừng, thoát, thế thôi, không còn gì
+là, của, và, hoặc, ở, cho, với, gì, nào, khi, đâu, thế, sao, bao, nhiêu, ai, tôi, bạn, này, đó, có, được, muốn, xin, vui, lòng, một, cái
+== th Thai
+ขออภัย ไม่เข้าใจ กรุณาลองอีกครั้ง
+กรุณาบอกตัวเลข
+กรุณาระบุอีเมลที่ถูกต้อง
+กรุณาระบุหมายเลขโทรศัพท์ที่ถูกต้อง
+กรุณาเลือกหนึ่งข้อ
+กรุณาตอบใช่หรือไม่ใช่
+ใช่
+ไม่ใช่
+ตอนนี้ยังตอบไม่ได้
+ไม่พบข้อมูลเกี่ยวกับเรื่องนี้
+กำลังติดต่อเจ้าหน้าที่…
+พิมพ์ข้อความ
+ส่ง
+แตะเพื่อพูด
+เชิญพูดได้เลย…
+รอสักครู่…
+กำลังพูด
+ได้ยินไม่ชัด กรุณาพูดอีกครั้ง
+ใช้ไมโครโฟนไม่ได้
+ปิดเสียง
+เปิดเสียง
+เริ่มใหม่
+ภาษา
+ปิด
+แหล่งที่มา
+แตะเพื่อเริ่ม
+การสนทนาสิ้นสุดแล้ว
+ขาดการเชื่อมต่อ กำลังเชื่อมต่อใหม่…
+กรุณาบอกวันที่ เช่น 25 ธันวาคม
+กรุณาบอกเวลา เช่น บ่าย 3:30
+กรุณาส่งรูปภาพหรือไฟล์
+ข้าม
+แนบไฟล์
+มีประโยชน์ไหม
+ขอบคุณ!
+ถูกต้องไหม
+ต้องการแก้ไขอะไร
+บันทึกการสนทนา
+เสร็จแล้ว
+ใช่, ค่ะ, ครับ, ได้, ตกลง, โอเค, ถูกต้อง
+ไม่ใช่, ไม่, ไม่เอา, ไม่ต้อง, ยังไม่
+ลาก่อน, บาย, หยุด, จบ, แค่นี้, ไม่มีแล้ว
+ที่, ของ, และ, หรือ, ใน, อะไร, ไหน, เมื่อไหร่, เมื่อไร, ที่ไหน, อยู่ที่ไหน, ทางไหน, อย่างไร, ยังไง, เท่าไหร่, เท่าไร, ทำไม, ใคร, ฉัน, ผม, คุณ, นี้, นั้น, เป็น, มี, อยู่, อยาก, ช่วย, หน่อย, ไหม, ครับ, ค่ะ, คะ, จะ, ได้, ได้ไหม, ไป, มา, แล้ว, ให้, สำหรับ, บ้าง
+== lo Lao
+ຂໍອະໄພ, ບໍ່ເຂົ້າໃຈ. ກະລຸນາລອງອີກຄັ້ງ.
+ກະລຸນາບອກຕົວເລກ.
+ກະລຸນາໃສ່ທີ່ຢູ່ອີເມວທີ່ຖືກຕ້ອງ.
+ກະລຸນາໃສ່ເບີໂທທີ່ຖືກຕ້ອງ.
+ກະລຸນາເລືອກໜຶ່ງອັນ.
+ກະລຸນາຕອບ ແມ່ນ ຫຼື ບໍ່ແມ່ນ.
+ແມ່ນ
+ບໍ່ແມ່ນ
+ຕອນນີ້ຍັງຕອບບໍ່ໄດ້.
+ບໍ່ພົບຂໍ້ມູນກ່ຽວກັບເລື່ອງນີ້.
+ກຳລັງຕິດຕໍ່ພະນັກງານ…
+ພິມຂໍ້ຄວາມ
+ສົ່ງ
+ແຕະເພື່ອເວົ້າ
+ເຊີນເວົ້າ…
+ລໍຖ້າບຶດໜຶ່ງ…
+ກຳລັງເວົ້າ
+ໄດ້ຍິນບໍ່ຊັດ. ກະລຸນາເວົ້າອີກຄັ້ງ.
+ໃຊ້ໄມໂຄຣໂຟນບໍ່ໄດ້.
+ປິດສຽງ
+ເປີດສຽງ
+ເລີ່ມໃໝ່
+ພາສາ
+ປິດ
+ແຫຼ່ງທີ່ມາ
+ແຕະເພື່ອເລີ່ມ
+ການສົນທະນາສິ້ນສຸດແລ້ວ.
+ຂາດການເຊື່ອມຕໍ່. ກຳລັງເຊື່ອມຕໍ່ໃໝ່…
+ກະລຸນາບອກວັນທີ, ເຊັ່ນ 25 ທັນວາ.
+ກະລຸນາບອກເວລາ, ເຊັ່ນ ບ່າຍ 3:30.
+ກະລຸນາສົ່ງຮູບ ຫຼື ໄຟລ໌.
+ຂ້າມ
+ແນບໄຟລ໌
+ມີປະໂຫຍດບໍ່?
+ຂອບໃຈ!
+ຖືກຕ້ອງບໍ່?
+ຕ້ອງການແກ້ໄຂຫຍັງ?
+ບັນທຶກການສົນທະນາ
+ສຳເລັດ
+ແມ່ນ, ແມ່ນແລ້ວ, ເຈົ້າ, ໄດ້, ໂອເຄ, ຖືກຕ້ອງ
+ບໍ່ແມ່ນ, ບໍ່, ບໍ່ເອົາ, ຍັງບໍ່
+ລາກ່ອນ, ຢຸດ, ຈົບ, ເທົ່ານີ້, ບໍ່ມີແລ້ວ
+ທີ່, ຂອງ, ແລະ, ຫຼື, ໃນ, ຫຍັງ, ໃດ, ເມື່ອໃດ, ຢູ່ໃສ, ແນວໃດ, ເທົ່າໃດ, ຍ້ອນຫຍັງ, ໃຜ, ຂ້ອຍ, ເຈົ້າ, ນີ້, ນັ້ນ, ມີ, ຢາກ, ກະລຸນາ, ບໍ່
+== my Burmese
+ဝမ်းနည်းပါတယ်၊ နားမလည်လိုက်ပါ။ ထပ်ကြိုးစားကြည့်ပါ။
+ဂဏန်းတစ်ခု ပြောပါ။
+မှန်ကန်တဲ့ အီးမေးလ်လိပ်စာ ပေးပါ။
+မှန်ကန်တဲ့ ဖုန်းနံပါတ် ပေးပါ။
+ဒီထဲက တစ်ခုကို ရွေးပါ။
+ဟုတ်ကဲ့ သို့မဟုတ် မဟုတ်ဘူး လို့ ဖြေပါ။
+ဟုတ်ကဲ့
+မဟုတ်ဘူး
+အခု ဒါကို မဖြေနိုင်သေးပါ။
+ဒီအကြောင်း ဘာမှ ရှာမတွေ့ပါ။
+ဝန်ထမ်းနဲ့ ချိတ်ဆက်ပေးနေပါတယ်…
+စာရိုက်ပါ
+ပို့ပါ
+ပြောရန် နှိပ်ပါ
+ပြောပါ…
+ခဏလေး…
+ပြောနေသည်
+ရှင်းရှင်းလင်းလင်း မကြားရပါ။ ထပ်ပြောပါ။
+မိုက်ခရိုဖုန်း သုံးလို့မရပါ။
+အသံပိတ်ပါ
+အသံဖွင့်ပါ
+ပြန်စပါ
+ဘာသာစကား
+ပိတ်ပါ
+ရင်းမြစ်များ
+စတင်ရန် ထိပါ
+ဒီစကားဝိုင်း ပြီးဆုံးသွားပါပြီ။
+ချိတ်ဆက်မှု ပြတ်သွားသည်။ ပြန်ချိတ်နေသည်…
+ရက်စွဲ ပြောပါ၊ ဥပမာ ၂၅ ဒီဇင်ဘာ။
+အချိန် ပြောပါ၊ ဥပမာ နေ့လယ် ၃:၃၀။
+ပုံ သို့မဟုတ် ဖိုင် ပို့ပါ။
+ကျော်ပါ
+ဖိုင် တွဲပါ
+အထောက်အကူ ဖြစ်ပါသလား။
+ကျေးဇူးတင်ပါတယ်!
+ဒါ မှန်ပါသလား။
+ဘာကို ပြောင်းရမလဲ။
+စကားဝိုင်းကို သိမ်းပါ
+ပြီးပါပြီ
+ဟုတ်ကဲ့, ဟုတ်တယ်, အင်း, ရပါတယ်, ကောင်းပါပြီ, မှန်တယ်
+မဟုတ်ဘူး, မဟုတ်ပါ, မလိုဘူး, အခုမဟုတ်သေးဘူး
+သွားတော့မယ်, ရပ်ပါ, ဒါပဲ, ဘာမှမရှိတော့ဘူး
+က, ကို, မှာ, နဲ့, ဘာ, ဘယ်, ဘယ်မှာ, ဘယ်အချိန်, ဘယ်လို, ဘယ်လောက်, ဘာကြောင့်, ဘယ်သူ, ကျွန်တော်, ကျွန်မ, ဒါ, ဒီ, အဲဒါ, ရှိ, လား, လဲ, ပါ
+== km Khmer
+សូមទោស ខ្ញុំមិនយល់ទេ។ សូមព្យាយាមម្ដងទៀត។
+សូមប្រាប់លេខមួយ។
+សូមផ្ដល់អាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ។
+សូមផ្ដល់លេខទូរសព្ទត្រឹមត្រូវ។
+សូមជ្រើសរើសមួយក្នុងចំណោមនេះ។
+សូមឆ្លើយ បាទ/ចាស ឬ ទេ។
+បាទ/ចាស
+ទេ
+ឥឡូវនេះខ្ញុំមិនអាចឆ្លើយបានទេ។
+ខ្ញុំរកមិនឃើញអ្វីអំពីរឿងនេះទេ។
+កំពុងភ្ជាប់ទៅបុគ្គលិករបស់យើង…
+វាយសារ
+ផ្ញើ
+ចុចដើម្បីនិយាយ
+សូមនិយាយ…
+មួយភ្លែត…
+កំពុងនិយាយ
+ខ្ញុំស្ដាប់មិនច្បាស់ទេ។ សូមនិយាយម្ដងទៀត។
+មីក្រូហ្វូនមិនអាចប្រើបានទេ។
+បិទសំឡេង
+បើកសំឡេង
+ចាប់ផ្ដើមឡើងវិញ
+ភាសា
+បិទ
+ប្រភព
+ប៉ះដើម្បីចាប់ផ្ដើម
+ការសន្ទនានេះបានបញ្ចប់។
+ដាច់ការតភ្ជាប់។ កំពុងភ្ជាប់ឡើងវិញ…
+សូមប្រាប់កាលបរិច្ឆេទ ឧ. ២៥ ធ្នូ។
+សូមប្រាប់ម៉ោង ឧ. ៣:៣០ រសៀល។
+សូមផ្ញើរូបភាព ឬឯកសារ។
+រំលង
+ភ្ជាប់ឯកសារ
+តើនេះមានប្រយោជន៍ទេ?
+អរគុណ!
+តើនេះត្រឹមត្រូវទេ?
+តើត្រូវកែអ្វី?
+រក្សាទុកការសន្ទនា
+រួចរាល់
+បាទ, ចាស, បាទ/ចាស, បាន, យល់ព្រម, ត្រូវហើយ
+ទេ, អត់ទេ, មិនមែន, មិនទាន់ទេ
+លាហើយ, ឈប់, ចប់, ប៉ុណ្ណឹង, គ្មានទៀតទេ
+នៃ, និង, ឬ, នៅ, អ្វី, ណា, ពេលណា, ឯណា, យ៉ាងម៉េច, ប៉ុន្មាន, ហេតុអ្វី, អ្នកណា, ខ្ញុំ, អ្នក, នេះ, នោះ, មាន, ចង់, សូម, តើ
+== id Indonesian
+Maaf, saya kurang paham. Silakan coba lagi.
+Sebutkan sebuah angka.
+Berikan alamat email yang benar.
+Berikan nomor telepon yang benar.
+Pilih salah satu dari ini.
+Jawab ya atau tidak.
+Ya
+Tidak
+Saya belum bisa menjawab itu sekarang.
+Saya tidak menemukan apa pun tentang itu.
+Menghubungkan Anda dengan staf kami…
+Tulis pesan
+Kirim
+Ketuk untuk bicara
+Silakan…
+Sebentar…
+Berbicara
+Suaranya kurang jelas. Silakan ulangi.
+Mikrofon tidak tersedia.
+Matikan suara
+Nyalakan suara
+Mulai lagi
+Bahasa
+Tutup
+Sumber
+Sentuh untuk mulai
+Percakapan ini sudah selesai.
+Koneksi terputus. Menghubungkan lagi…
+Sebutkan tanggal, misalnya 25 Desember.
+Sebutkan waktu, misalnya 15.30.
+Kirim gambar atau berkas.
+Lewati
+Lampirkan berkas
+Apakah ini membantu?
+Terima kasih!
+Apakah ini benar?
+Apa yang perlu diubah?
+Simpan percakapan
+Selesai
+ya, iya, betul, benar, baik, oke, ok, tentu
+tidak, nggak, bukan, jangan, nanti saja, tidak usah
+selamat tinggal, sampai jumpa, berhenti, itu saja, tidak ada lagi
+yang, di, ke, dari, dan, atau, untuk, apa, mana, kapan, bagaimana, berapa, mengapa, kenapa, siapa, saya, aku, anda, ini, itu, ada, adalah, bisa, mau, ingin, tolong, silakan, kah
+== ms Malay
+Maaf, saya tidak faham. Sila cuba lagi.
+Sila beritahu satu nombor.
+Sila beri alamat e-mel yang sah.
+Sila beri nombor telefon yang sah.
+Sila pilih satu daripada ini.
+Sila jawab ya atau tidak.
+Ya
+Tidak
+Saya tidak dapat menjawabnya sekarang.
+Saya tidak menemui apa-apa tentang itu.
+Menyambungkan anda dengan kakitangan kami…
+Taip mesej
+Hantar
+Ketik untuk bercakap
+Silakan…
+Sebentar…
+Bercakap
+Suara kurang jelas. Sila ulang semula.
+Mikrofon tidak tersedia.
+Matikan suara
+Hidupkan suara
+Mula semula
+Bahasa
+Tutup
+Sumber
+Sentuh untuk mula
+Perbualan ini telah tamat.
+Sambungan terputus. Menyambung semula…
+Sila beri tarikh, contohnya 25 Disember.
+Sila beri masa, contohnya 3:30 petang.
+Sila hantar gambar atau fail.
+Langkau
+Lampirkan fail
+Adakah ini membantu?
+Terima kasih!
+Adakah ini betul?
+Apa yang perlu diubah?
+Simpan perbualan
+Selesai
+ya, betul, baik, boleh, okey, ok, sudah tentu
+tidak, tak, bukan, jangan, bukan sekarang, tak perlu
+selamat tinggal, jumpa lagi, berhenti, itu sahaja, tiada lagi
+yang, di, ke, dari, dan, atau, untuk, apa, mana, bila, bagaimana, berapa, mengapa, kenapa, siapa, saya, anda, ini, itu, ada, adalah, boleh, mahu, nak, tolong, sila
+== jv Javanese
+Nyuwun pangapunten, kula dereng mangertos. Mangga dipuncobi malih.
+Mangga paring angka.
+Mangga paring alamat email ingkang leres.
+Mangga paring nomer telpon ingkang leres.
+Mangga pilih salah setunggal.
+Mangga wangsuli inggih utawi mboten.
+Inggih
+Mboten
+Kula dereng saged mangsuli sakmenika.
+Kula mboten manggihaken punapa-punapa.
+Nyambungaken panjenengan kaliyan staf…
+Serat pesen
+Kirim
+Tutul kangge matur
+Mangga…
+Sekedhap…
+Matur
+Swantenipun kirang cetha. Mangga dipunbaleni.
+Mikropon mboten saged dipunginakaken.
+Pejah swanten
+Gesangaken swanten
+Wiwiti malih
+Basa
+Tutup
+Sumber
+Tutul kangge miwiti
+Obrolan menika sampun rampung.
+Sambungan pedhot. Nyambung malih…
+Mangga paring tanggal, tuladhanipun 25 Desember.
+Mangga paring wekdal, tuladhanipun 15.30.
+Mangga kirim gambar utawi berkas.
+Liwati
+Lampiraken berkas
+Punapa menika mbiyantu?
+Matur nuwun!
+Punapa menika leres?
+Punapa ingkang dipunewahi?
+Simpen obrolan
+Rampung
+inggih, nggih, iya, leres, sae, oke
+mboten, ora, sanes, mangke mawon
+pamit, mandheg, cekap, mboten wonten malih
+ingkang, sing, ing, saking, lan, utawi, kangge, punapa, apa, pundi, ngendi, kapan, pripun, piye, pinten, pira, kenging, sinten, sapa, kula, aku, panjenengan, menika, iki, iku, wonten, ana, saged, badhe, mangga
+== su Sundanese
+Hapunten, abdi teu ngartos. Mangga cobian deui.
+Mangga sebatkeun hiji angka.
+Mangga pasihan alamat email anu leres.
+Mangga pasihan nomer telepon anu leres.
+Mangga pilih salah sahiji.
+Mangga jawab leres atanapi henteu.
+Leres
+Henteu
+Abdi teu tiasa ngawaler ayeuna.
+Abdi teu mendakan nanaon ngeunaan éta.
+Nyambungkeun ka staf kami…
+Serat pesen
+Kirim
+Toél pikeun nyarios
+Mangga…
+Sakedap…
+Nyarios
+Sorana kirang jelas. Mangga ulang deui.
+Mikropon teu tiasa dianggo.
+Pareuman sora
+Hurungkeun sora
+Mimitian deui
+Basa
+Tutup
+Sumber
+Toél pikeun ngamimitian
+Obrolan ieu parantos réngsé.
+Sambungan pegat. Nyambungkeun deui…
+Mangga sebatkeun tanggal, contona 25 Désémber.
+Mangga sebatkeun waktos, contona 15.30.
+Mangga kirim gambar atanapi berkas.
+Liwat
+Lampirkeun berkas
+Naha ieu ngabantu?
+Hatur nuhun!
+Naha ieu leres?
+Naon anu kedah dirobih?
+Simpen obrolan
+Réngsé
+leres, muhun, enya, sumuhun, mangga, oke
+henteu, teu, sanés, engké waé
+pamitan, eureun, cekap, teu aya deui
+anu, di, ka, ti, sareng, atanapi, kanggo, pikeun, naon, mana, iraha, kumaha, sabaraha, naha, saha, abdi, anjeun, ieu, éta, aya, tiasa, hoyong, mangga
+== fil Filipino
+Paumanhin, hindi ko naintindihan. Pakisubukang muli.
+Pakisabi ang isang numero.
+Pakibigay ang tamang email address.
+Pakibigay ang tamang numero ng telepono.
+Pumili po ng isa sa mga ito.
+Pakisagot ng oo o hindi.
+Oo
+Hindi
+Hindi ko iyan masasagot ngayon.
+Wala akong nahanap tungkol diyan.
+Ikinokonekta kayo sa aming kawani…
+Mag-type ng mensahe
+Ipadala
+Pindutin para magsalita
+Sige po…
+Sandali lang…
+Nagsasalita
+Hindi ko narinig nang malinaw. Pakiulit po.
+Hindi magamit ang mikropono.
+I-off ang boses
+I-on ang boses
+Magsimula muli
+Wika
+Isara
+Mga pinagmulan
+Pindutin para magsimula
+Tapos na ang usapang ito.
+Naputol ang koneksiyon. Kumokonekta muli…
+Pakibigay ang petsa, halimbawa 25 Disyembre.
+Pakibigay ang oras, halimbawa 3:30 ng hapon.
+Magpadala po ng larawan o file.
+Laktawan
+Maglakip ng file
+Nakatulong ba ito?
+Salamat!
+Tama ba ito?
+Ano ang babaguhin ko?
+I-save ang usapan
+Tapos na
+oo, opo, sige, tama, okay, ok, siyempre
+hindi, huwag, hindi po, hindi ngayon, huwag na
+paalam, tigil, iyon lang, wala na
+ang, ng, mga, sa, at, o, na, ay, ano, alin, kailan, saan, paano, magkano, ilan, bakit, sino, ako, ko, akin, kayo, ito, iyon, may, pwede, gusto, po, ba, paki
+== ceb Cebuano
+Pasensya, wala ko kasabot. Palihog sulayi pag-usab.
+Palihog sultihi og numero.
+Palihog ihatag ang husto nga email address.
+Palihog ihatag ang husto nga numero sa telepono.
+Palihog pilia ang usa niini.
+Palihog tubaga og oo o dili.
+Oo
+Dili
+Dili nako kana matubag karon.
+Wala koy nakit-an bahin niana.
+Gikonekta ka sa among kawani…
+Pagsulat og mensahe
+Ipadala
+Pislita aron mosulti
+Sige…
+Kadali lang…
+Nagsulti
+Wala ko kaayo makadungog. Palihog usba.
+Dili magamit ang mikropono.
+Patya ang tingog
+Ablihi ang tingog
+Sugod pag-usab
+Pinulongan
+Isira
+Mga tinubdan
+Hikapa aron magsugod
+Nahuman na kini nga panag-istorya.
+Naputol ang koneksyon. Nagkonektar pag-usab…
+Palihog ihatag ang petsa, pananglitan 25 Disyembre.
+Palihog ihatag ang oras, pananglitan 3:30 sa hapon.
+Palihog pagpadala og hulagway o file.
+Laktawi
+Ilakip ang file
+Nakatabang ba kini?
+Salamat!
+Husto ba kini?
+Unsay akong usbon?
+Tipigi ang panag-istorya
+Human na
+oo, sige, tama, husto, okay, ok
+dili, wala, ayaw, dili karon
+babay, hunong, mao ra, wala na
+ang, sa, og, ug, o, nga, mga, unsa, asa, kanus-a, unsaon, pila, tagpila, ngano, kinsa, ako, nako, ikaw, imo, kini, kana, naa, adunay, pwede, gusto, palihog, ba
+== si Sinhala
+සමාවන්න, මට තේරුණේ නැහැ. නැවත උත්සාහ කරන්න.
+කරුණාකර අංකයක් කියන්න.
+කරුණාකර නිවැරදි ඊමේල් ලිපිනයක් දෙන්න.
+කරුණාකර නිවැරදි දුරකථන අංකයක් දෙන්න.
+කරුණාකර මෙයින් එකක් තෝරන්න.
+කරුණාකර ඔව් හෝ නැහැ කියා පිළිතුරු දෙන්න.
+ඔව්
+නැහැ
+මට දැන් එයට පිළිතුරු දෙන්න බැහැ.
+ඒ ගැන කිසිවක් හමු වුණේ නැහැ.
+අපේ කාර්ය මණ්ඩලයට සම්බන්ධ කරනවා…
+පණිවිඩයක් ලියන්න
+යවන්න
+කතා කිරීමට ස්පර්ශ කරන්න
+කියන්න…
+මොහොතක්…
+කතා කරනවා
+පැහැදිලිව ඇහුණේ නැහැ. නැවත කියන්න.
+මයික්‍රෆෝනය නැහැ.
+හඬ නවත්වන්න
+හඬ සක්‍රිය කරන්න
+නැවත අරඹන්න
+භාෂාව
+වසන්න
+මූලාශ්‍ර
+ආරම්භ කිරීමට ස්පර්ශ කරන්න
+මෙම සංවාදය අවසන්.
+සම්බන්ධතාව බිඳුණා. නැවත සම්බන්ධ වෙනවා…
+කරුණාකර දිනයක් දෙන්න, උදා. 25 දෙසැම්බර්.
+කරුණාකර වේලාවක් දෙන්න, උදා. ප.ව. 3:30.
+කරුණාකර පින්තූරයක් හෝ ගොනුවක් යවන්න.
+මඟ හරින්න
+ගොනුවක් අමුණන්න
+මෙය ප්‍රයෝජනවත් වුණාද?
+ස්තුතියි!
+මෙය හරිද?
+මම වෙනස් කළ යුත්තේ කුමක්ද?
+සංවාදය සුරකින්න
+නිමයි
+ඔව්, හරි, හොඳයි, අනිවාර්යයෙන්ම
+නැහැ, නෑ, එපා, දැන් එපා
+ආයුබෝවන්, නවතින්න, ඇති, වෙන කිසිවක් නැහැ
+මොකක්ද, කුමක්ද, කොහේද, කවදාද, කොහොමද, කීයද, ඇයි, කවුද, මම, මට, මගේ, ඔබ, මේ, ඒ, එක, සහ, හෝ, කරුණාකර, කියන්න, තියෙනවා, ගැන
+== mn Mongolian
+Уучлаарай, ойлгосонгүй. Дахин оролдоно уу.
+Нэг тоо хэлнэ үү.
+Зөв и-мэйл хаяг өгнө үү.
+Зөв утасны дугаар өгнө үү.
+Эдгээрээс нэгийг сонгоно уу.
+Тийм эсвэл үгүй гэж хариулна уу.
+Тийм
+Үгүй
+Одоогоор үүнд хариулж чадахгүй байна.
+Энэ талаар юу ч олдсонгүй.
+Таныг ажилтантай холбож байна…
+Зурвас бичих
+Илгээх
+Ярихын тулд дарна уу
+Ярина уу…
+Түр хүлээнэ үү…
+Ярьж байна
+Сайн сонсогдсонгүй. Дахин хэлнэ үү.
+Микрофон ашиглах боломжгүй.
+Дууг хаах
+Дууг нээх
+Дахин эхлэх
+Хэл
+Хаах
+Эх сурвалж
+Эхлэхийн тулд хүрнэ үү
+Энэ яриа дууссан.
+Холболт тасарлаа. Дахин холбогдож байна…
+Огноо хэлнэ үү, жишээ нь 12 сарын 25.
+Цаг хэлнэ үү, жишээ нь 15:30.
+Зураг эсвэл файл илгээнэ үү.
+Алгасах
+Файл хавсаргах
+Энэ тус болсон уу?
+Баярлалаа!
+Энэ зөв үү?
+Юуг өөрчлөх вэ?
+Яриаг хадгалах
+Болсон
+тийм, за, болно, зөв, ок
+үгүй, биш, одоо биш, хэрэггүй
+баяртай, зогс, боллоо, өөр юм алга
+юу, ямар, аль, хэзээ, хаана, яаж, хэд, хэдэн, яагаад, хэн, би, надад, миний, та, энэ, тэр, нэг, ба, болон, байна, уу, вэ

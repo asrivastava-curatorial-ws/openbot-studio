@@ -1,0 +1,92 @@
+{
+  "id": "webhook",
+  "kind": "channel",
+  "name": "Custom webhook",
+  "about": "A template for any service that can send and receive JSON over HTTP, such as an SMS gateway or your own app. Edit the API to match it.",
+  "docs": "",
+  "fields": [
+    {
+      "key": "replyUrl",
+      "label": "Send replies to",
+      "required": true
+    },
+    {
+      "key": "secret",
+      "label": "Shared secret",
+      "secret": true,
+      "generate": true
+    }
+  ],
+  "webhook": {
+    "token": {
+      "header": "x-openbot-secret",
+      "secret": "{{secret}}"
+    }
+  },
+  "read": {
+    "items": "if(body.messages, body.messages, [body])",
+    "id": "item.id",
+    "peer": "item.user",
+    "name": "item.name",
+    "lang": "item.lang",
+    "text": "item.text",
+    "choice": "item.choice",
+    "file": "item.file",
+    "fileName": "item.fileName",
+    "lat": "item.lat",
+    "lon": "item.lon",
+    "voice": "item.voice"
+  },
+  "calls": {
+    "text": {
+      "url": "{{replyUrl}}",
+      "headers": {
+        "X-OpenBot-Secret": "{{secret}}"
+      },
+      "body": {
+        "user": "=peer",
+        "text": "=text"
+      }
+    },
+    "choices": {
+      "url": "{{replyUrl}}",
+      "headers": {
+        "X-OpenBot-Secret": "{{secret}}"
+      },
+      "body": {
+        "user": "=peer",
+        "text": "=text",
+        "choices": "=choices"
+      }
+    },
+    "links": {
+      "url": "{{replyUrl}}",
+      "headers": {
+        "X-OpenBot-Secret": "{{secret}}"
+      },
+      "body": {
+        "user": "=peer",
+        "text": "=text",
+        "links": "=links"
+      }
+    },
+    "attach": {
+      "when": "fileUrl",
+      "url": "{{replyUrl}}",
+      "headers": {
+        "X-OpenBot-Secret": "{{secret}}"
+      },
+      "body": {
+        "user": "=peer",
+        "text": "=caption",
+        "file": "=fileUrl",
+        "kind": "=kind"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}"
+    }
+  },
+  "markup": "markdown"
+}

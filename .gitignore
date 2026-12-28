@@ -1,0 +1,9 @@
+/target
+/ui/node_modules
+/ui/dist
+/ui/public/openbot.wasm
+/src-tauri/binaries
+/src-tauri/gen
+*.tar.bz2
+.env
+__pycache__

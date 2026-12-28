@@ -1,0 +1,597 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "agent",
+  "name": "Helpdesk agent",
+  "about": "Answers from a document and a table, writes reports down, and calls a colleague when it has to. In four languages.",
+  "needs": [
+   "model"
+  ],
+  "open": "agents/helpdesk"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Helpdesk agent",
+  "description": "Answers from a document and a table, writes reports down, and calls a colleague when it has to. In four languages.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Riverside Science Centre",
+    "hi": "रिवरसाइड विज्ञान केंद्र",
+    "kn": "ರಿವರ್‌ಸೈಡ್ ವಿಜ್ಞಾನ ಕೇಂದ್ರ",
+    "as": "ৰিভাৰচাইড বিজ্ঞান কেন্দ্ৰ"
+   },
+   "subtitle": {
+    "en": "Ask me anything about your visit",
+    "hi": "अपनी यात्रा के बारे में कुछ भी पूछें",
+    "kn": "ನಿಮ್ಮ ಭೇಟಿಯ ಬಗ್ಗೆ ಏನು ಬೇಕಾದರೂ ಕೇಳಿ",
+    "as": "আপোনাৰ ভ্ৰমণৰ বিষয়ে যিকোনো কথা সোধক"
+   },
+   "avatar": "🛎️",
+   "accent": "#2f81f7",
+   "feedback": true
+  },
+  "flows": {
+   "report": {
+    "name": "Write down a report",
+    "order": 1,
+    "about": "Writes down that something is broken, dirty or lost, for the colleagues who look after it, and gives its number. Use it once you know what happened and where.",
+    "inputs": [
+     {
+      "name": "what",
+      "about": "What is broken, dirty or lost",
+      "kind": "long",
+      "needed": true
+     },
+     {
+      "name": "place",
+      "about": "Where it is, or where it was lost",
+      "needed": true
+     },
+     {
+      "name": "contact",
+      "about": "A phone number or email address, only when they want to hear back"
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {}
+   },
+   "talk": {
+    "id": "talk",
+    "type": "agent",
+    "title": "Helpdesk",
+    "x": 320,
+    "y": 80,
+    "data": {
+     "agent": "helpdesk",
+     "keepGoing": true
+    }
+   },
+   "bye": {
+    "id": "bye",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "Thank you for writing. Enjoy your visit!",
+       "hi": "लिखने के लिए धन्यवाद। आपकी यात्रा शुभ हो!",
+       "kn": "ಬರೆದದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ಭೇಟಿ ಆನಂದಕರವಾಗಿರಲಿ!",
+       "as": "লিখাৰ বাবে ধন্যবাদ। আপোনাৰ ভ্ৰমণ সুখৰ হওক!"
+      }
+     ]
+    }
+   },
+   "staff": {
+    "id": "staff",
+    "type": "handoff",
+    "title": "Call a colleague",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "timeout": 120
+    }
+   },
+   "busy": {
+    "id": "busy",
+    "type": "message",
+    "title": "Nobody free",
+    "x": 980,
+    "y": 80,
+    "data": {
+     "texts": [
+      {
+       "en": "Everyone is busy right now. Please come to the information desk on the ground floor.",
+       "hi": "अभी सभी व्यस्त हैं। कृपया भूतल पर सूचना केंद्र पर आएँ।",
+       "kn": "ಈಗ ಎಲ್ಲರೂ ಕಾರ್ಯನಿರತರಾಗಿದ್ದಾರೆ. ದಯವಿಟ್ಟು ನೆಲಮಹಡಿಯ ಮಾಹಿತಿ ಕೇಂದ್ರಕ್ಕೆ ಬನ್ನಿ.",
+       "as": "এতিয়া সকলো ব্যস্ত। অনুগ্ৰহ কৰি তলৰ মহলাৰ তথ্য কেন্দ্ৰলৈ আহক।"
+      }
+     ]
+    }
+   },
+   "r0": {
+    "id": "r0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {},
+    "flow": "report"
+   },
+   "r_add": {
+    "id": "r_add",
+    "type": "table",
+    "title": "Write it down",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "table": "reports",
+     "op": "add",
+     "values": [
+      {
+       "var": "what",
+       "value": "{{what}}"
+      },
+      {
+       "var": "place",
+       "value": "{{place}}"
+      },
+      {
+       "var": "contact",
+       "value": "{{contact}}"
+      },
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "done",
+       "value": "=false"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "report"
+   },
+   "r_set": {
+    "id": "r_set",
+    "type": "set",
+    "title": "Its number",
+    "x": 660,
+    "y": 20,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={number: row.id, note: \"A colleague will look at it today.\"}"
+      }
+     ]
+    },
+    "flow": "report"
+   },
+   "r_end": {
+    "id": "r_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "back": true
+    },
+    "flow": "report"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "talk"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "talk",
+    "port": "next",
+    "to": "bye"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "talk",
+    "port": "else",
+    "to": "staff"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "staff",
+    "port": "next",
+    "to": "talk"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "staff",
+    "port": "else",
+    "to": "busy"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "busy",
+    "port": "next",
+    "to": "talk"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "r0",
+    "port": "next",
+    "to": "r_add"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "r_add",
+    "port": "next",
+    "to": "r_set"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "r_set",
+    "port": "next",
+    "to": "r_end"
+   }
+  },
+  "agents": {
+   "helpdesk": {
+    "order": 0,
+    "name": "Helpdesk",
+    "icon": "🛎️",
+    "about": "Answers questions of visitors about the museum.",
+    "documents": "first",
+    "grounded": true,
+    "style": "talk",
+    "temperature": 0.2,
+    "instructions": "You answer visitors of the Riverside Science Centre, in the language they write in.\n\n- The documents have the opening hours, tickets, directions and rules.\n- The table Shows has the daily shows. Look there when someone asks what is on, or what suits their children.\n- When something is broken, dirty or lost, ask what and where, then write it down and give them the number.\n- When neither the documents nor the tables have the answer, say so and offer to ask a colleague. Call one when they agree, or when they ask for a person.",
+    "rules": [
+     "Never guess prices, times or rules.",
+     "Ask one question at a time.",
+     "Only ask for a phone number or an email address when they want to hear back."
+    ],
+    "uses": [
+     {
+      "id": "table:shows",
+      "may": [
+       "find"
+      ]
+     },
+     {
+      "id": "flow:report"
+     },
+     {
+      "id": "person"
+     },
+     {
+      "id": "memory"
+     }
+    ],
+    "greeting": {
+     "en": "Welcome! Ask me about tickets, shows, the way, or anything else about your visit.",
+     "hi": "स्वागत है! टिकट, शो, रास्ते या अपनी यात्रा के बारे में कुछ भी पूछें।",
+     "kn": "ಸ್ವಾಗತ! ಟಿಕೆಟ್, ಪ್ರದರ್ಶನ, ದಾರಿ ಅಥವಾ ನಿಮ್ಮ ಭೇಟಿಯ ಬಗ್ಗೆ ಏನು ಬೇಕಾದರೂ ಕೇಳಿ.",
+     "as": "স্বাগতম! টিকট, প্ৰদৰ্শনী, বাট বা আপোনাৰ ভ্ৰমণৰ বিষয়ে যিকোনো কথা সোধক।"
+    },
+    "suggest": [
+     {
+      "en": "What's on today?",
+      "hi": "आज क्या-क्या है?",
+      "kn": "ಇಂದು ಏನೇನಿದೆ?",
+      "as": "আজি কি কি আছে?"
+     },
+     {
+      "en": "How much is a ticket?",
+      "hi": "टिकट कितने का है?",
+      "kn": "ಟಿಕೆಟ್ ಬೆಲೆ ಎಷ್ಟು?",
+      "as": "টিকটৰ দাম কিমান?"
+     },
+     {
+      "en": "Something is broken",
+      "hi": "कुछ टूट गया है",
+      "kn": "ಏನೋ ಕೆಟ್ಟಿದೆ",
+      "as": "কিবা এটা ভাঙিছে"
+     }
+    ],
+    "fallback": {
+     "en": "I can't answer that right now. Please ask at the information desk.",
+     "hi": "मैं अभी इसका जवाब नहीं दे सकता। कृपया सूचना केंद्र पर पूछें।",
+     "kn": "ನಾನು ಈಗ ಅದಕ್ಕೆ ಉತ್ತರಿಸಲಾರೆ. ದಯವಿಟ್ಟು ಮಾಹಿತಿ ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
+     "as": "মই এতিয়া ইয়াৰ উত্তৰ দিব নোৱাৰোঁ। অনুগ্ৰহ কৰি তথ্য কেন্দ্ৰত সোধক।"
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "x": 0,
+    "y": -260,
+    "w": 560,
+    "h": 230,
+    "text": "### Helpdesk agent\n**Try it:** press Test, and ask “What can we do with a girl of nine?”, then “The lift is stuck”.\n\n**What to look at:** under Agents, its job is written in plain words. It reads the document, looks into the table Shows, and uses the flow “Write down a report”. Under Steps in the test you see each of these.\n\n**Make it yours:** put your own files under Documents and your own shows under Tables. The museum here is invented.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Finds a show for a child",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Welcome!"
+       }
+      ]
+     },
+     {
+      "say": "What can we do with a girl of nine?",
+      "expect": [
+       {
+        "kind": "tool",
+        "value": "Shows"
+       },
+       {
+        "kind": "says",
+        "value": "paper bridge"
+       }
+      ]
+     }
+    ],
+    "replies": {
+     "model": [
+      {
+       "calls": [
+        {
+         "name": "find_shows",
+         "input": {}
+        }
+       ]
+      },
+      "At 15:30 she can **build a paper bridge** in the Workshop, for children from 8 to 14 years. It takes 45 minutes."
+     ]
+    }
+   },
+   "t2": {
+    "name": "Writes a report down",
+    "steps": [
+     {
+      "say": "The lift is stuck",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Which floor"
+       }
+      ]
+     },
+     {
+      "say": "The second floor",
+      "expect": [
+       {
+        "kind": "tool",
+        "value": "Write down a report"
+       },
+       {
+        "kind": "says",
+        "value": "number 1"
+       }
+      ]
+     }
+    ],
+    "replies": {
+     "model": [
+      "Oh no! Which floor is it on?",
+      {
+       "calls": [
+        {
+         "name": "write_down_a_report",
+         "input": {
+          "what": "The lift is stuck",
+          "place": "Second floor"
+         }
+        }
+       ]
+      },
+      "Thank you. A colleague will look at it today. It is number 1."
+     ]
+    },
+    "empty": [
+     "reports"
+    ]
+   },
+   "t3": {
+    "name": "Calls a person when asked to",
+    "steps": [
+     {
+      "say": "I want to talk to a person",
+      "expect": [
+       {
+        "kind": "handoff",
+        "value": ""
+       }
+      ]
+     }
+    ],
+    "replies": {
+     "model": [
+      {
+       "calls": [
+        {
+         "name": "ask_a_person",
+         "input": {
+          "reason": "The visitor wants to talk to someone."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "docs": [
+  {
+   "id": "about-the-centre",
+   "name": "about-the-centre.md",
+   "size": 1509,
+   "pages": 0,
+   "chunks": 8
+  }
+ ],
+ "chunks": [
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Riverside Science Centre",
+   "text": "This is an invented museum, so that the example has something to read. Put your own documents in its place."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Opening hours",
+   "text": "The centre is open from Tuesday to Sunday, from 9:30 to 17:30. The last entry is at 16:45. It is closed on Mondays, except when a Monday is a public holiday, and on 1 January."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Tickets",
+   "text": "Adults pay 80 rupees, children from 5 to 17 pay 40 rupees, and children under 5 come in free. School groups of 15 or more pay 25 rupees for each pupil, and one teacher for every 15 pupils comes in free. Tickets are sold at the entrance, for cash, by card or with UPI."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Getting here",
+   "text": "The bus stop Riverside Road is two minutes away, with the lines 12, 47 and 210. The car park has 60 places and costs 30 rupees. Bicycles are free."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Getting around",
+   "text": "There are three floors, with a lift and ramps. Wheelchairs can be borrowed at the information desk. Washrooms are on every floor, next to the lift. The baby care room is on the ground floor."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Food and drinks",
+   "text": "The canteen is on the ground floor and open from 10:00 to 17:00. It always has vegetarian and vegan dishes. Food from home can be eaten in the garden, but not in the galleries."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Rules",
+   "text": "Photos for private use are welcome, but without a flash in the Light Gallery. Tripods need a permit from the office. Pets can't come in, but guide dogs can. Bags that are larger than a backpack go into the lockers, which are free."
+  },
+  {
+   "doc": "about-the-centre",
+   "name": "about-the-centre.md",
+   "head": "Lost and found",
+   "text": "Things that were found are kept at the information desk for 60 days."
+  }
+ ],
+ "tables": [
+  {
+   "id": "shows",
+   "name": "Shows",
+   "columns": [
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "time",
+     "kind": "time"
+    },
+    {
+     "name": "hall",
+     "kind": "text"
+    },
+    {
+     "name": "minutes",
+     "kind": "number"
+    },
+    {
+     "name": "for",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "name": "A walk through the night sky",
+     "time": "11:00",
+     "hall": "Planetarium",
+     "minutes": 35,
+     "for": "everyone from 6 years"
+    },
+    {
+     "name": "Cold as ice: experiments at -196 °C",
+     "time": "12:30",
+     "hall": "Demonstration hall",
+     "minutes": 25,
+     "for": "everyone from 8 years"
+    },
+    {
+     "name": "The beam engine at work",
+     "time": "14:00",
+     "hall": "Engine hall",
+     "minutes": 20,
+     "for": "everyone"
+    },
+    {
+     "name": "Build a paper bridge",
+     "time": "15:30",
+     "hall": "Workshop",
+     "minutes": 45,
+     "for": "children from 8 to 14 years"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "columns": [
+    {
+     "name": "what",
+     "kind": "text"
+    },
+    {
+     "name": "place",
+     "kind": "text"
+    },
+    {
+     "name": "contact",
+     "kind": "text"
+    },
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "done",
+     "kind": "yesno"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

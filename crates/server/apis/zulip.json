@@ -1,0 +1,34 @@
+{
+  "id": "zulip",
+  "kind": "channel",
+  "name": "Zulip",
+  "about": "Add a bot of the type \"Outgoing webhook\" with the address shown here, and paste its token. Works with your own server on a local network.",
+  "docs": "https://zulip.com/api/outgoing-webhooks",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Token of the bot",
+      "hint": "From the bot's zuliprc or its settings",
+      "secret": true,
+      "required": true
+    }
+  ],
+  "markup": "markdown",
+  "webhook": {
+    "token": {
+      "read": "body.token",
+      "secret": "{{token}}"
+    },
+    "answer": {
+      "content": "=text"
+    }
+  },
+  "read": {
+    "items": "[body]",
+    "id": "item.message.id",
+    "peer": "js: [item.message.stream_id || 'dm', item.message.subject || '', item.message.sender_id].join('/')",
+    "name": "item.message.sender_full_name",
+    "text": "js: (item.data || '').replace(/@\\*\\*[^*]+\\*\\*/g, '').trim()"
+  },
+  "calls": {}
+}

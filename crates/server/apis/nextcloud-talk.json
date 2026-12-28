@@ -1,0 +1,56 @@
+{
+  "id": "nextcloud-talk",
+  "kind": "channel",
+  "name": "Nextcloud Talk",
+  "about": "On the server run: occ talk:bot:install \"Name\" SECRET WEBHOOK-ADDRESS, with the secret and address shown here. Then switch the bot on in a conversation's settings. Works on a local network.",
+  "docs": "https://nextcloud-talk.readthedocs.io/en/latest/bots/",
+  "fields": [
+    {
+      "key": "url",
+      "label": "Server",
+      "hint": "https://cloud.example.org",
+      "required": true
+    },
+    {
+      "key": "secret",
+      "label": "Shared secret",
+      "secret": true,
+      "required": true,
+      "generate": true
+    }
+  ],
+  "markup": "markdown",
+  "limit": 32000,
+  "webhook": {
+    "signature": {
+      "header": "x-nextcloud-talk-signature",
+      "secret": "{{secret}}",
+      "over": "{{header.x_nextcloud_talk_random}}{{raw}}"
+    }
+  },
+  "read": {
+    "items": "js: body.type === 'Create' && (body.actor || {}).type === 'Person' && (body.object || {}).name === 'message' ? [{ ...body, said: JSON.parse(body.object.content) }] : []",
+    "id": "item.object.id",
+    "peer": "item.target.id",
+    "name": "item.actor.name",
+    "text": "js: (item.said.message || '').replace(/\\{(mention-[^}]+)\\}/g, '').trim()"
+  },
+  "calls": {
+    "text": {
+      "url": "{{url}}/ocs/v2.php/apps/spreed/api/v1/bot/{{peer}}/message",
+      "headers": {
+        "OCS-APIRequest": "true",
+        "Accept": "application/json"
+      },
+      "sign": {
+        "header": "X-Nextcloud-Talk-Bot-Signature",
+        "random": "X-Nextcloud-Talk-Bot-Random",
+        "secret": "{{secret}}",
+        "over": "{{random}}{{text}}"
+      },
+      "body": {
+        "message": "=text"
+      }
+    }
+  }
+}

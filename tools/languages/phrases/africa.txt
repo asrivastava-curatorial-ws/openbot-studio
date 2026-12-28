@@ -1,0 +1,616 @@
+== sw Swahili
+Samahani, sijaelewa. Tafadhali jaribu tena.
+Tafadhali taja nambari.
+Tafadhali toa barua pepe sahihi.
+Tafadhali toa nambari sahihi ya simu.
+Tafadhali chagua moja kati ya hizi.
+Tafadhali jibu ndiyo au hapana.
+Ndiyo
+Hapana
+Siwezi kujibu hilo kwa sasa.
+Sikupata chochote kuhusu hilo.
+Ninakuunganisha na mfanyakazi wetu…
+Andika ujumbe
+Tuma
+Gusa ili kuzungumza
+Endelea…
+Subiri kidogo…
+Inazungumza
+Sikusikia vizuri. Tafadhali rudia.
+Maikrofoni haipatikani.
+Zima sauti
+Washa sauti
+Anza tena
+Lugha
+Funga
+Vyanzo
+Gusa ili kuanza
+Mazungumzo haya yamekwisha.
+Muunganisho umekatika. Inaunganisha tena…
+Tafadhali taja tarehe, kama 25 Desemba.
+Tafadhali taja saa, kama 3:30.
+Tafadhali tuma picha au faili.
+Ruka
+Ambatisha faili
+Je, hii imesaidia?
+Asante!
+Je, hii ni sahihi?
+Nibadilishe nini?
+Hifadhi mazungumzo
+Imekamilika
+ndiyo, ndio, sawa, hakika, naam
+hapana, la, sio sasa, hapana asante
+kwaheri, acha, basi, hayo tu
+na, au, ya, wa, za, la, kwa, katika, ni, nini, gani, lini, wapi, vipi, jinsi, ngapi, kwa nini, nani, mimi, yangu, wewe, hii, hiyo, kuna, naweza, nataka, tafadhali, je
+== am Amharic
+ይቅርታ፣ አልገባኝም። እባክዎ እንደገና ይሞክሩ።
+እባክዎ ቁጥር ይንገሩኝ።
+እባክዎ ትክክለኛ የኢሜይል አድራሻ ይስጡ።
+እባክዎ ትክክለኛ ስልክ ቁጥር ይስጡ።
+እባክዎ ከእነዚህ አንዱን ይምረጡ።
+እባክዎ አዎ ወይም አይ ይበሉ።
+አዎ
+አይ
+አሁን ይህን መመለስ አልችልም።
+ስለዚህ ምንም አላገኘሁም።
+ከሠራተኛችን ጋር እያገናኘሁዎት ነው…
+መልእክት ይጻፉ
+ላክ
+ለመናገር ይንኩ
+ይቀጥሉ…
+አንድ አፍታ…
+እየተናገረ ነው
+በግልጽ አልሰማሁም። እባክዎ ይድገሙት።
+ማይክሮፎኑ አይገኝም።
+ድምፅ አጥፋ
+ድምፅ አብራ
+እንደገና ጀምር
+ቋንቋ
+ዝጋ
+ምንጮች
+ለመጀመር ይንኩ
+ይህ ውይይት አብቅቷል።
+ግንኙነት ተቋርጧል። እንደገና በመገናኘት ላይ…
+እባክዎ ቀን ይንገሩኝ፣ ለምሳሌ 25 ዲሴምበር።
+እባክዎ ሰዓት ይንገሩኝ፣ ለምሳሌ 3:30።
+እባክዎ ሥዕል ወይም ፋይል ይላኩ።
+ዝለል
+ፋይል አያይዝ
+ይህ ጠቃሚ ነበር?
+አመሰግናለሁ!
+ይህ ትክክል ነው?
+ምን ልቀይር?
+ውይይቱን አስቀምጥ
+ተጠናቋል
+አዎ, እሺ, በትክክል, እርግጥ
+አይ, አይደለም, አሁን አይደለም, አያስፈልግም
+ቻው, ደህና ሁኑ, አቁም, ያ ብቻ ነው
+ምን, የትኛው, መቼ, የት, እንዴት, ስንት, ለምን, ማን, እኔ, የእኔ, እርስዎ, ይህ, ያ, ነው, አለ, እና, ወይም, ስለ, እፈልጋለሁ, እባክዎ
+== ti Tigrinya
+ይቕሬታ፣ ኣይተረድኣንን። በጃኹም ደጊምኩም ፈትኑ።
+በጃኹም ቁጽሪ ንገሩኒ።
+በጃኹም ቅኑዕ ኣድራሻ ኢመይል ሃቡ።
+በጃኹም ቅኑዕ ቁጽሪ ተሌፎን ሃቡ።
+በጃኹም ካብዚኦም ሓደ ምረጹ።
+በጃኹም እወ ወይ ኣይፋል በሉ።
+እወ
+ኣይፋል
+ሕጂ ነዚ ክምልስ ኣይክእልን።
+ብዛዕባ እዚ ዝኾነ ኣይረኸብኩን።
+ምስ ሰራሕተኛና የራኽበኩም ኣለኹ…
+መልእኽቲ ጸሓፉ
+ስደድ
+ንምዝራብ ተንክፉ
+ቀጽሉ…
+ሓንሳብ…
+ይዛረብ ኣሎ
+ብንጹር ኣይሰማዕኩን። በጃኹም ድገሙዎ።
+ማይክሮፎን የለን።
+ድምጺ ኣጥፍእ
+ድምጺ ኣብርህ
+እንደገና ጀምር
+ቋንቋ
+ዕጾ
+ምንጭታት
+ንምጅማር ተንክፉ
+እዚ ዝርርብ ተዛዚሙ።
+ርክብ ተቛሪጹ። እንደገና ይራኸብ ኣሎ…
+በጃኹም ዕለት ንገሩኒ፣ ንኣብነት 25 ታሕሳስ።
+በጃኹም ሰዓት ንገሩኒ፣ ንኣብነት 3:30።
+በጃኹም ስእሊ ወይ ፋይል ስደዱ።
+ዝለል
+ፋይል ኣተሓሕዝ
+እዚ ሓጋዚ ነይሩ ዶ?
+የቐንየለይ!
+እዚ ቅኑዕ ድዩ?
+እንታይ ክቕይር?
+እዚ ዝርርብ ዓቅብ
+ተወዲኡ
+እወ, ሕራይ, ቅኑዕ
+ኣይፋል, ኣይኮነን, ሕጂ ኣይኮነን
+ደሓን ኩኑ, ደው በል, እዚ ጥራይ
+እንታይ, ኣየናይ, መዓስ, ኣበይ, ከመይ, ክንደይ, ንምንታይ, መን, ኣነ, ናተይ, ንስኹም, እዚ, እቲ, ኣሎ, ን, ወይ, ብዛዕባ, ይደሊ, በጃኹም
+== so Somali
+Waan ka xumahay, ma fahmin. Fadlan mar kale isku day.
+Fadlan sheeg tiro.
+Fadlan bixi ciwaan iimayl oo sax ah.
+Fadlan bixi lambar taleefan oo sax ah.
+Fadlan mid ka dooro kuwan.
+Fadlan ku jawaab haa ama maya.
+Haa
+Maya
+Hadda taas kama jawaabi karo.
+Waxba kama helin arrintaas.
+Waxaan kugu xirayaa shaqaalahayaga…
+Qor fariin
+Dir
+Taabo si aad u hadasho
+Soco…
+Hal daqiiqo…
+Wuu hadlayaa
+Si fiican uma maqlin. Fadlan ku celi.
+Makarafoonka lama heli karo.
+Codka dami
+Codka shid
+Dib u bilow
+Luqadda
+Xir
+Ilaha
+Taabo si aad u bilowdo
+Wada hadalkani wuu dhammaaday.
+Xiriirku wuu go'ay. Dib ayaa loo xirayaa…
+Fadlan sheeg taariikh, sida 25 Diseembar.
+Fadlan sheeg waqti, sida 3:30.
+Fadlan soo dir sawir ama fayl.
+Ka bood
+Ku dar fayl
+Tani ma ku caawisay?
+Mahadsanid!
+Tani ma sax baa?
+Maxaan beddelaa?
+Kaydi wada hadalka
+Dhammaad
+haa, hee, hagaag, waa yahay, sax
+maya, may, hadda maya
+nabad gelyo, jooji, intaas uun, wax kale ma jiro
+iyo, ama, waa, ka, ku, u, si, maxaa, maxay, kee, goorma, xaggee, halkee, sidee, imisa, waayo, sababta, yaa, aniga, adiga, tan, kan, jira, rabaa, fadlan
+== ha Hausa
+Yi haƙuri, ban gane ba. Da fatan za a sake gwadawa.
+Da fatan a faɗi lamba.
+Da fatan a ba da adireshin imel mai kyau.
+Da fatan a ba da lambar waya mai kyau.
+Da fatan a zaɓi ɗaya daga cikin waɗannan.
+Da fatan a amsa i ko a'a.
+I
+A'a
+Ba zan iya amsa wannan yanzu ba.
+Ban samu komai ba game da wannan.
+Ina haɗa ku da ma'aikacinmu…
+Rubuta saƙo
+Aika
+Taɓa don magana
+Ci gaba…
+Jira kaɗan…
+Yana magana
+Ban ji sosai ba. Da fatan a sake faɗa.
+Babu makirufo.
+Kashe murya
+Kunna murya
+Sake farawa
+Harshe
+Rufe
+Majiyoyi
+Taɓa don farawa
+Wannan tattaunawa ta ƙare.
+Haɗi ya yanke. Ana sake haɗawa…
+Da fatan a faɗi kwanan wata, kamar 25 Disamba.
+Da fatan a faɗi lokaci, kamar 3:30.
+Da fatan a aika hoto ko fayil.
+Tsallake
+Haɗa fayil
+Wannan ya taimaka?
+Na gode!
+Wannan daidai ne?
+Me zan canza?
+Adana tattaunawar
+An gama
+i, eh, to, haka ne, daidai, lafiya
+a'a, ba yanzu ba, a'a na gode
+sai an jima, tsaya, shi ke nan, babu wani abu
+da, ko, a, na, ta, ga, me, mene, wanne, yaushe, ina, yaya, nawa, saboda, wa, ni, nawa, ku, wannan, wancan, akwai, zan, iya, so, fatan
+== yo Yoruba
+Ẹ má bínú, kò yé mi. Ẹ jọ̀ọ́ ẹ tún gbìyànjú.
+Ẹ jọ̀ọ́ ẹ sọ nọ́ńbà kan.
+Ẹ jọ̀ọ́ ẹ fún mi ní àdírẹ́sì ímeèlì tó tọ́.
+Ẹ jọ̀ọ́ ẹ fún mi ní nọ́ńbà fóònù tó tọ́.
+Ẹ jọ̀ọ́ ẹ yan ọ̀kan nínú ìwọ̀nyí.
+Ẹ jọ̀ọ́ ẹ dáhùn bẹ́ẹ̀ ni tàbí rárá.
+Bẹ́ẹ̀ ni
+Rárá
+Mi ò lè dáhùn ìyẹn báyìí.
+Mi ò rí nǹkankan nípa ìyẹn.
+Mò ń so yín pọ̀ mọ́ òṣìṣẹ́ wa…
+Kọ ìfiránṣẹ́
+Firánṣẹ́
+Fọwọ́ kàn láti sọ̀rọ̀
+Ẹ máa bá a lọ…
+Ẹ dúró díẹ̀…
+Ó ń sọ̀rọ̀
+Mi ò gbọ́ dáadáa. Ẹ jọ̀ọ́ ẹ tún un sọ.
+Makirofóònù kò sí.
+Pa ohùn
+Tan ohùn
+Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i
+Èdè
+Pa dé
+Àwọn orísun
+Fọwọ́ kàn láti bẹ̀rẹ̀
+Ìbánisọ̀rọ̀ yìí ti parí.
+Ìsopọ̀ ti já. A tún ń so ó pọ̀…
+Ẹ jọ̀ọ́ ẹ sọ ọjọ́ kan, bíi 25 Oṣù Ọ̀pẹ̀.
+Ẹ jọ̀ọ́ ẹ sọ àkókò kan, bíi 3:30.
+Ẹ jọ̀ọ́ ẹ fi àwòrán tàbí fáìlì ránṣẹ́.
+Fò ó
+So fáìlì mọ́ ọn
+Ṣé èyí ràn yín lọ́wọ́?
+Ẹ ṣé!
+Ṣé èyí tọ̀nà?
+Kí ni kí n yí padà?
+Fi ìbánisọ̀rọ̀ pamọ́
+Ó ti parí
+bẹ́ẹ̀ ni, bẹẹni, ó dára, ó tọ̀nà
+rárá, bẹ́ẹ̀ kọ́, kì í ṣe báyìí
+ó dàbọ̀, dúró, ìyẹn nìkan
+àti, tàbí, ní, sí, fún, láti, kí, kini, èwo, nígbà, ìgbà, níbo, ibo, báwo, mélòó, eélòó, ta, mo, mi, ẹ, yín, èyí, ìyẹn, wà, lè, fẹ́, jọ̀ọ́, ṣé
+== ig Igbo
+Ndo, aghọtaghị m. Biko nwaa ọzọ.
+Biko kwuo nọmba.
+Biko nye adreesị email ziri ezi.
+Biko nye nọmba ekwentị ziri ezi.
+Biko họrọ otu n'ime ndị a.
+Biko zaa ee ma ọ bụ mba.
+Ee
+Mba
+Enweghị m ike ịza nke ahụ ugbu a.
+Ahụghị m ihe ọ bụla banyere nke ahụ.
+Ana m ejikọ gị na onye ọrụ anyị…
+Dee ozi
+Zipu
+Metụ ka ị kwuo okwu
+Gaa n'ihu…
+Chere ntakịrị…
+Ọ na-ekwu okwu
+Anụghị m nke ọma. Biko kwuo ya ọzọ.
+Igwe okwu adịghị.
+Gbanyụọ olu
+Gbanye olu
+Malite ọzọ
+Asụsụ
+Mechie
+Isi mmalite
+Metụ ka ị malite
+Mkparịta ụka a agwụla.
+Njikọ akwụsịla. Na-ejikọ ọzọ…
+Biko kwuo ụbọchị, dịka 25 Disemba.
+Biko kwuo oge, dịka 3:30.
+Biko zite foto ma ọ bụ faịlụ.
+Wụfee
+Tinye faịlụ
+Nke a ọ nyere aka?
+Daalụ!
+Nke a ọ ziri ezi?
+Gịnị ka m ga-agbanwe?
+Chekwaa mkparịta ụka
+Emechaala
+ee, eh, ọ dị mma, ọ bụ eziokwu
+mba, ọ bụghị ugbu a, mba daalụ
+ka ọ dị, kwụsị, ọ bụ naanị ya
+na, ma, maọbụ, n, gịnị, kedu, ole, mgbe, ebe, otú, gị, onye, m, mụ, nke, a, ahụ, dị, nwere, chọrọ, biko
+== zu Zulu
+Uxolo, angizwanga. Sicela uzame futhi.
+Sicela usho inombolo.
+Sicela unikeze ikheli le-imeyili elifanele.
+Sicela unikeze inombolo yocingo efanele.
+Sicela ukhethe okukodwa kulokhu.
+Sicela uphendule ngo-yebo noma cha.
+Yebo
+Cha
+Angikwazi ukuphendula lokho manje.
+Angitholanga lutho ngalokho.
+Ngikuxhumanisa nesisebenzi sethu…
+Bhala umyalezo
+Thumela
+Thinta ukuze ukhulume
+Qhubeka…
+Umzuzwana…
+Iyakhuluma
+Angizwanga kahle. Sicela uphinde.
+Imakrofoni ayitholakali.
+Vala izwi
+Vula izwi
+Qala futhi
+Ulimi
+Vala
+Imithombo
+Thinta ukuze uqale
+Le ngxoxo isiphelile.
+Uxhumano lunqamukile. Kuyaxhunywa futhi…
+Sicela unikeze usuku, njengo-25 Disemba.
+Sicela unikeze isikhathi, njengo-3:30.
+Sicela uthumele isithombe noma ifayela.
+Yeqa
+Namathisela ifayela
+Ingabe lokhu kusizile?
+Ngiyabonga!
+Ingabe lokhu kulungile?
+Ngishintsheni?
+Londoloza ingxoxo
+Kwenziwe
+yebo, ehhe, kulungile, impela
+cha, hhayi, hhayi manje, cha ngiyabonga
+sala kahle, hamba kahle, yima, yilokho kuphela
+futhi, noma, na, ku, yini, ini, nini, kuphi, kanjani, malini, kungani, ubani, mina, wena, lokhu, lokho, kukhona, ngicela, ngifuna, sicela, ingabe
+== xh Xhosa
+Uxolo, andiqondanga. Nceda uzame kwakhona.
+Nceda uxele inombolo.
+Nceda unike idilesi ye-imeyile echanekileyo.
+Nceda unike inombolo yefowuni echanekileyo.
+Nceda ukhethe enye kwezi.
+Nceda uphendule ngo-ewe okanye hayi.
+Ewe
+Hayi
+Andikwazi ukuphendula loo nto ngoku.
+Andifumananga nto malunga naloo nto.
+Ndikudibanisa nomsebenzi wethu…
+Bhala umyalezo
+Thumela
+Cofa ukuze uthethe
+Qhubeka…
+Umzuzwana…
+Iyathetha
+Andivanga kakuhle. Nceda uphinde.
+Imakrofoni ayifumaneki.
+Vala ilizwi
+Vula ilizwi
+Qala kwakhona
+Ulwimi
+Vala
+Imithombo
+Cofa ukuze uqale
+Le ncoko iphelile.
+Uqhagamshelwano luqhawukile. Kuqhagamshelwa kwakhona…
+Nceda unike umhla, njenge-25 Disemba.
+Nceda unike ixesha, njenge-3:30.
+Nceda uthumele umfanekiso okanye ifayile.
+Tsiba
+Qhoboshela ifayile
+Ingaba oku kuncedile?
+Enkosi!
+Ingaba oku kuchanekile?
+Nditshintshe ntoni?
+Gcina incoko
+Kwenziwe
+ewe, kulungile, kakade
+hayi, hayi ngoku, hayi enkosi
+usale kakuhle, yima, kuphelele apho
+kwaye, okanye, na, ku, ntoni, yintoni, nini, phi, njani, malini, kutheni, ngubani, mna, wena, oku, oko, kukho, ndifuna, nceda, ingaba
+== rw Kinyarwanda
+Mbabarira, sinabyumvise. Ongera ugerageze.
+Vuga umubare.
+Tanga aderesi ya imeyili y'ukuri.
+Tanga nimero ya telefoni y'ukuri.
+Hitamo kimwe muri ibi.
+Subiza yego cyangwa oya.
+Yego
+Oya
+Ubu sinshobora kubisubiza.
+Nta cyo nabonye kuri ibyo.
+Ndaguhuza n'umukozi wacu…
+Andika ubutumwa
+Ohereza
+Kanda uvuge
+Komeza…
+Tegereza gato…
+Iravuga
+Sinumvise neza. Ongera ubivuge.
+Mikoro ntiboneka.
+Funga ijwi
+Fungura ijwi
+Ongera utangire
+Ururimi
+Funga
+Inkomoko
+Kora aha utangire
+Iki kiganiro cyarangiye.
+Umuyoboro wacitse. Uri kongera guhuza…
+Tanga itariki, nka 25 Ukuboza.
+Tanga isaha, nka 3:30.
+Ohereza ifoto cyangwa dosiye.
+Simbuka
+Ongeraho dosiye
+Ibi byagufashije?
+Murakoze!
+Ibi ni byo?
+Mpindure iki?
+Bika ikiganiro
+Byarangiye
+yego, ni byo, sawa, nibyo
+oya, si ubu, oya murakoze
+murabeho, hagarara, ni ibyo gusa
+na, cyangwa, mu, ku, kuri, iki, ikihe, ryari, he, hehe, gute, angahe, kuki, nde, njye, jyewe, wowe, mwe, ibi, ibyo, hari, ndashaka, ni
+== sn Shona
+Ndine urombo, handina kunzwisisa. Ndapota edza zvakare.
+Ndapota taura nhamba.
+Ndapota ipa kero yeemail yakanaka.
+Ndapota ipa nhamba yefoni yakanaka.
+Ndapota sarudza chimwe cheizvi.
+Ndapota pindura hongu kana kwete.
+Hongu
+Kwete
+Handikwanise kupindura izvozvo iye zvino.
+Hapana chandawana nezvazvo.
+Ndiri kukubatanidza nemushandi wedu…
+Nyora meseji
+Tumira
+Bata kuti utaure
+Enderera mberi…
+Mirira zvishoma…
+Iri kutaura
+Handina kunzwa zvakanaka. Ndapota dzokorora.
+Maikorofoni haipo.
+Dzima inzwi
+Batidza inzwi
+Tanga zvakare
+Mutauro
+Vhara
+Kwazvakabva
+Bata kuti utange
+Hurukuro iyi yapera.
+Kubatana kwadimburwa. Tiri kubatanidza zvakare…
+Ndapota ipa zuva, se25 Zvita.
+Ndapota ipa nguva, se3:30.
+Ndapota tumira mufananidzo kana faira.
+Svetuka
+Batanidza faira
+Izvi zvabatsira here?
+Ndatenda!
+Izvi ndizvo here?
+Ndichinje chii?
+Chengeta hurukuro
+Zvaitwa
+hongu, ehe, zvakanaka, ndizvo
+kwete, aiwa, kwete iye zvino
+chisarai, mira, ndizvo chete
+ne, kana, pa, ku, mu, chii, ipi, rinhi, kupi, sei, marii, zvingani, nei, ani, ini, iwe, imi, izvi, izvo, pane, ndinoda, ndapota, here
+== ny Chichewa
+Pepani, sindinamvetse. Chonde yesaninso.
+Chonde nenani nambala.
+Chonde perekani imelo yolondola.
+Chonde perekani nambala ya foni yolondola.
+Chonde sankhani chimodzi mwa izi.
+Chonde yankhani inde kapena ayi.
+Inde
+Ayi
+Sindingathe kuyankha zimenezo tsopano.
+Sindinapeze chilichonse pa zimenezo.
+Ndikukulumikizani ndi wogwira ntchito wathu…
+Lembani uthenga
+Tumizani
+Dinani kuti mulankhule
+Pitirizani…
+Dikirani pang'ono…
+Ikulankhula
+Sindinamve bwino. Chonde bwerezani.
+Maikolofoni palibe.
+Zimitsani mawu
+Yatsani mawu
+Yambaninso
+Chilankhulo
+Tsekani
+Magwero
+Dinani kuti muyambe
+Zokambirana izi zatha.
+Kulumikizana kwadulidwa. Tikulumikizanso…
+Chonde perekani tsiku, monga 25 Disembala.
+Chonde perekani nthawi, monga 3:30.
+Chonde tumizani chithunzi kapena fayilo.
+Dumphani
+Onjezani fayilo
+Kodi izi zathandiza?
+Zikomo!
+Kodi izi ndi zolondola?
+Ndisinthe chiyani?
+Sungani zokambirana
+Zatheka
+inde, eya, chabwino, zoona
+ayi, iyayi, osati tsopano
+tsalani bwino, imani, basi, palibe china
+ndi, kapena, pa, ku, mu, chiyani, iti, liti, kuti, bwanji, zingati, chifukwa, ndani, ine, inu, izi, izo, pali, ndikufuna, chonde, kodi
+== mg Malagasy
+Miala tsiny, tsy azoko izany. Andramo indray azafady.
+Milaza isa iray azafady.
+Omeo adiresy mailaka marina azafady.
+Omeo laharana finday marina azafady.
+Mifidiana iray amin'ireto azafady.
+Mamalia eny na tsia azafady.
+Eny
+Tsia
+Tsy afaka mamaly izany aho izao.
+Tsy nahita na inona na inona momba izany aho.
+Mampifandray anao amin'ny mpiasanay…
+Manorata hafatra
+Alefa
+Tsindrio raha hiteny
+Mitenena…
+Andraso kely…
+Miteny
+Tsy henoko tsara. Avereno azafady.
+Tsy misy ny mikrô.
+Vonoy ny feo
+Alefaso ny feo
+Atombohy indray
+Fiteny
+Hidio
+Loharano
+Tsindrio raha hanomboka
+Tapitra ity resaka ity.
+Tapaka ny fifandraisana. Mampifandray indray…
+Omeo daty azafady, ohatra 25 Desambra.
+Omeo ora azafady, ohatra 15:30.
+Mandefasa sary na rakitra azafady.
+Dingano
+Ampio rakitra
+Nanampy ve izany?
+Misaotra!
+Marina ve izany?
+Inona no hovaiko?
+Tehirizo ny resaka
+Vita
+eny, ie, marina, tsara, ekena
+tsia, tsy izao, tsia misaotra
+veloma, ajanony, izay ihany, tsy misy hafa
+ny, sy, na, amin, inona, iza, oviana, aiza, ahoana, firy, ohatrinona, nahoana, aho, ahy, ianao, ity, izany, misy, afaka, te, azafady, ve, momba
+== om Oromo
+Dhiifama, naaf hin galle. Irra deebi'uun yaali.
+Maaloo lakkoofsa himi.
+Maaloo teessoo iimeelii sirrii kenni.
+Maaloo lakkoofsa bilbilaa sirrii kenni.
+Maaloo kana keessaa tokko filadhu.
+Maaloo eeyyee yookaan lakki jedhii deebisi.
+Eeyyee
+Lakki
+Amma sana deebisuu hin danda'u.
+Waa'ee sanaa homaa hin arganne.
+Hojjetaa keenyaan walitti isin qunnamsiisaa jira…
+Ergaa barreessi
+Ergi
+Dubbachuuf tuqi
+Itti fufi…
+Xiqqoo eegi…
+Dubbachaa jira
+Ifatti hin dhageenye. Maaloo irra deebi'i.
+Maayikirofooniin hin jiru.
+Sagalee cufi
+Sagalee bani
+Irra deebi'ii jalqabi
+Afaan
+Cufi
+Maddoota
+Jalqabuuf tuqi
+Haasaan kun xumurameera.
+Quunnamtiin citeera. Irra deebi'ee walitti makamaa jira…
+Maaloo guyyaa himi, fakkeenyaaf 25 Muddee.
+Maaloo sa'aatii himi, fakkeenyaaf 3:30.
+Maaloo suuraa yookaan faayilii ergi.
+Irra darbi
+Faayilii itti maxxansi
+Kun si gargaareeraa?
+Galatoomi!
+Kun sirriidhaa?
+Maal jijjiiru?
+Haasaa kuusi
+Xumurameera
+eeyyee, ee, tole, sirriidha
+lakki, miti, amma miti
+nagaatti, dhaabi, kanuma, homaa hin hafne
+fi, yookaan, irra, keessa, maal, kam, yoom, eessa, akkamitti, meeqa, maaliif, eenyu, ani, koo, ati, isin, kun, sun, jira, barbaada, maaloo, waa'ee

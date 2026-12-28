@@ -1,0 +1,438 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "chat",
+  "name": "Visitor feedback",
+  "about": "Asks a few questions and thanks people for their answers.",
+  "needs": [],
+  "open": "flow"
+ },
+ "bot": {
+  "format": "openbot/1",
+  "id": "",
+  "name": "Visitor feedback",
+  "description": "A short, friendly survey with choices, a condition and an optional email address.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "autoLanguage": true,
+  "ai": {
+   "system": "",
+   "temperature": 0.3,
+   "maxTokens": 400,
+   "model": ""
+  },
+  "look": {
+   "title": {
+    "en": "Your feedback",
+    "hi": "आपकी राय",
+    "kn": "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ",
+    "as": "আপোনাৰ মতামত"
+   },
+   "subtitle": {
+    "en": "It takes one minute",
+    "hi": "बस एक मिनट लगेगा",
+    "kn": "ಒಂದೇ ನಿಮಿಷ ಸಾಕು",
+    "as": "মাত্ৰ এক মিনিট লাগিব"
+   },
+   "avatar": "⭐",
+   "accent": "#2f81f7",
+   "theme": "dark",
+   "stage": false
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 120,
+    "data": {}
+   },
+   "rate": {
+    "id": "rate",
+    "type": "question",
+    "title": "Rating",
+    "x": 320,
+    "y": 40,
+    "data": {
+     "text": {
+      "en": "How was your visit today?",
+      "hi": "आज आपका अनुभव कैसा रहा?",
+      "kn": "ಇಂದಿನ ನಿಮ್ಮ ಭೇಟಿ ಹೇಗಿತ್ತು?",
+      "as": "আজিৰ ভ্ৰমণ কেনে লাগিল?"
+     },
+     "expect": "choice",
+     "var": "rating",
+     "maxRetries": 2,
+     "choices": [
+      {
+       "id": "great",
+       "label": {
+        "en": "Excellent",
+        "hi": "बहुत बढ़िया",
+        "kn": "ಅದ್ಭುತ",
+        "as": "অতি উত্তম"
+       },
+       "value": "",
+       "synonyms": [
+        "great",
+        "wonderful",
+        "amazing",
+        "awesome",
+        "loved it",
+        "fantastic",
+        "superb",
+        "बहुत अच्छा",
+        "शानदार",
+        "लाजवाब",
+        "ಬಹಳ ಚೆನ್ನಾಗಿತ್ತು",
+        "ತುಂಬಾ ಚೆನ್ನಾಗಿತ್ತು",
+        "ಸೂಪರ್",
+        "বহুত ভাল",
+        "অসাধাৰণ"
+       ]
+      },
+      {
+       "id": "good",
+       "label": {
+        "en": "Good",
+        "hi": "अच्छा",
+        "kn": "ಚೆನ್ನಾಗಿತ್ತು",
+        "as": "ভাল"
+       },
+       "value": "",
+       "synonyms": [
+        "nice",
+        "fine",
+        "liked it",
+        "enjoyed it",
+        "अच्छा लगा",
+        "ಇಷ್ಟವಾಯಿತು",
+        "ಒಳ್ಳೆಯದಾಗಿತ್ತು",
+        "ভাল লাগিল"
+       ]
+      },
+      {
+       "id": "okay",
+       "label": {
+        "en": "Okay",
+        "hi": "ठीक-ठाक",
+        "kn": "ಪರವಾಗಿಲ್ಲ",
+        "as": "মোটামুটি"
+       },
+       "value": "",
+       "synonyms": [
+        "average",
+        "so so",
+        "not bad",
+        "ठीक था",
+        "ಸಾಧಾರಣ",
+        "ঠিকেই আছিল"
+       ]
+      },
+      {
+       "id": "poor",
+       "label": {
+        "en": "Poor",
+        "hi": "खराब",
+        "kn": "ಕಳಪೆ",
+        "as": "বেয়া"
+       },
+       "value": "",
+       "synonyms": [
+        "bad",
+        "terrible",
+        "boring",
+        "disappointing",
+        "not good",
+        "बेकार",
+        "अच्छा नहीं",
+        "ಚೆನ್ನಾಗಿರಲಿಲ್ಲ",
+        "ಬೇಸರ",
+        "ভাল নালাগিল",
+        "বেয়া লাগিল",
+        "didn't like it",
+        "did not like it",
+        "अच्छा नहीं लगा",
+        "पसंद नहीं आया",
+        "ಇಷ್ಟವಾಗಲಿಲ್ಲ",
+        "ভাল লগা নাই"
+       ]
+      }
+     ]
+    }
+   },
+   "liked": {
+    "id": "liked",
+    "type": "question",
+    "title": "What went well",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "text": {
+      "en": "Wonderful! What did you like most?",
+      "hi": "वाह! आपको सबसे अच्छा क्या लगा?",
+      "kn": "ಖುಷಿಯಾಯಿತು! ನಿಮಗೆ ಯಾವುದು ಹೆಚ್ಚು ಇಷ್ಟವಾಯಿತು?",
+      "as": "ভাল লাগিল! আপোনাৰ আটাইতকৈ কি ভাল লাগিল?"
+     },
+     "expect": "text",
+     "var": "comment"
+    }
+   },
+   "improve": {
+    "id": "improve",
+    "type": "question",
+    "title": "What to improve",
+    "x": 660,
+    "y": 180,
+    "data": {
+     "text": {
+      "en": "Sorry to hear that. What should we improve?",
+      "hi": "यह जानकर खेद हुआ। हमें क्या सुधारना चाहिए?",
+      "kn": "ಕ್ಷಮಿಸಿ. ನಾವು ಏನನ್ನು ಸುಧಾರಿಸಬೇಕು?",
+      "as": "দুঃখিত। আমি কি উন্নত কৰিব লাগে?"
+     },
+     "expect": "text",
+     "var": "comment"
+    }
+   },
+   "contact": {
+    "id": "contact",
+    "type": "question",
+    "title": "May we write?",
+    "x": 980,
+    "y": 80,
+    "data": {
+     "text": {
+      "en": "May we write to you about this?",
+      "hi": "क्या हम इस बारे में आपको लिख सकते हैं?",
+      "kn": "ಇದರ ಬಗ್ಗೆ ನಾವು ನಿಮಗೆ ಬರೆಯಬಹುದೇ?",
+      "as": "এই বিষয়ে আমি আপোনালৈ লিখিব পাৰোঁনে?"
+     },
+     "expect": "yesno",
+     "var": "contact"
+    }
+   },
+   "email": {
+    "id": "email",
+    "type": "question",
+    "title": "Email",
+    "x": 1300,
+    "y": 20,
+    "data": {
+     "text": {
+      "en": "What is your email address?",
+      "hi": "आपका ईमेल पता क्या है?",
+      "kn": "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಏನು?",
+      "as": "আপোনাৰ ইমেইল ঠিকনা কি?"
+     },
+     "expect": "email",
+     "var": "email",
+     "maxRetries": 2
+    }
+   },
+   "bye": {
+    "id": "bye",
+    "type": "end",
+    "title": "",
+    "x": 1300,
+    "y": 200,
+    "data": {
+     "text": {
+      "en": "Thank you! Your feedback helps us get better.",
+      "hi": "धन्यवाद! आपकी राय से हमें बेहतर बनने में मदद मिलती है।",
+      "kn": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ನಮಗೆ ಸಹಾಯಕವಾಗಿದೆ.",
+      "as": "ধন্যবাদ! আপোনাৰ মতামতে আমাক উন্নত হোৱাত সহায় কৰে।"
+     }
+    }
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "rate"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "rate",
+    "port": "great",
+    "to": "liked"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "rate",
+    "port": "good",
+    "to": "liked"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "rate",
+    "port": "okay",
+    "to": "improve"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "rate",
+    "port": "poor",
+    "to": "improve"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "rate",
+    "port": "else",
+    "to": "liked"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "liked",
+    "port": "next",
+    "to": "contact"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "improve",
+    "port": "next",
+    "to": "contact"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "contact",
+    "port": "yes",
+    "to": "email"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "contact",
+    "port": "no",
+    "to": "bye"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "contact",
+    "port": "else",
+    "to": "bye"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "email",
+    "port": "next",
+    "to": "bye"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "email",
+    "port": "else",
+    "to": "bye"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Someone was happy",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "offers",
+        "value": "Excellent"
+       }
+      ]
+     },
+     {
+      "choose": "Excellent",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "What did you like most"
+       }
+      ]
+     },
+     {
+      "say": "The dome",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "May we write"
+       },
+       {
+        "kind": "var",
+        "value": "The dome",
+        "var": "comment"
+       }
+      ]
+     },
+     {
+      "say": "no",
+      "expect": [
+       {
+        "kind": "ended",
+        "value": ""
+       },
+       {
+        "kind": "says",
+        "value": "Thank you"
+       }
+      ]
+     }
+    ]
+   },
+   "t2": {
+    "name": "Someone was not, and leaves an address",
+    "steps": [
+     {
+      "say": "",
+      "expect": []
+     },
+     {
+      "choose": "Poor",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "What should we improve"
+       }
+      ]
+     },
+     {
+      "say": "More seats",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "May we write"
+       }
+      ]
+     },
+     {
+      "say": "yes",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "email address"
+       }
+      ]
+     },
+     {
+      "say": "asha@example.org",
+      "expect": [
+       {
+        "kind": "ended",
+        "value": ""
+       },
+       {
+        "kind": "var",
+        "value": "asha@example.org",
+        "var": "email"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

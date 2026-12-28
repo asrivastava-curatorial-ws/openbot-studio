@@ -1,0 +1,654 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Weather notice",
+  "about": "Looks at the forecast every morning and decides whether the garden is open. The bot then tells visitors, in four languages.",
+  "needs": [
+   "internet"
+  ],
+  "open": "runs/morning"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Weather notice",
+  "description": "Looks at the forecast every morning and decides whether the garden is open. The bot and the kiosk then tell visitors, in four languages.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "hours": {
+   "zone": "Asia/Kolkata"
+  },
+  "look": {
+   "title": {
+    "en": "Is the garden open?",
+    "hi": "क्या बगीचा खुला है?",
+    "kn": "ಉದ್ಯಾನ ತೆರೆದಿದೆಯೇ?",
+    "as": "বাগিচা খোলা আছে নে?"
+   },
+   "avatar": "🌦️",
+   "accent": "#2f81f7"
+  },
+  "flows": {
+   "look": {
+    "name": "Look at the forecast",
+    "order": 1,
+    "about": "Decides whether the garden is open today.",
+    "inputs": [],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {}
+   },
+   "find": {
+    "id": "find",
+    "type": "table",
+    "title": "The latest notice",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "table": "notices",
+     "op": "find",
+     "sort": "day",
+     "descending": true,
+     "top": 1,
+     "var": "notice"
+    }
+   },
+   "is": {
+    "id": "is",
+    "type": "condition",
+    "title": "Open?",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "branches": [
+      {
+       "id": "yes",
+       "label": "Open",
+       "expr": "notice.open"
+      }
+     ]
+    }
+   },
+   "open": {
+    "id": "open",
+    "type": "message",
+    "title": "",
+    "x": 980,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "The garden is open. Up to {{notice.hottest}} °C are expected.",
+       "hi": "बगीचा खुला है। {{notice.hottest}} °C तक तापमान रहने की संभावना है।",
+       "kn": "ಉದ್ಯಾನ ತೆರೆದಿದೆ. {{notice.hottest}} °C ವರೆಗೆ ತಾಪಮಾನ ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ.",
+       "as": "বাগিচা খোলা আছে। {{notice.hottest}} °C লৈকে উষ্ণতাৰ সম্ভাৱনা আছে।"
+      }
+     ]
+    }
+   },
+   "shut": {
+    "id": "shut",
+    "type": "message",
+    "title": "",
+    "x": 980,
+    "y": 140,
+    "data": {
+     "texts": [
+      {
+       "en": "The garden is closed today because of the weather. The galleries are open.",
+       "hi": "मौसम के कारण आज बगीचा बंद है। दीर्घाएँ खुली हैं।",
+       "kn": "ಹವಾಮಾನದ ಕಾರಣ ಇಂದು ಉದ್ಯಾನ ಮುಚ್ಚಿದೆ. ಗ್ಯಾಲರಿಗಳು ತೆರೆದಿವೆ.",
+       "as": "বতৰৰ বাবে আজি বাগিচা বন্ধ। গেলেৰীবোৰ খোলা আছে।"
+      }
+     ]
+    }
+   },
+   "none": {
+    "id": "none",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "texts": [
+      {
+       "en": "I have no forecast yet.",
+       "hi": "मेरे पास अभी पूर्वानुमान नहीं है।",
+       "kn": "ನನ್ನ ಬಳಿ ಇನ್ನೂ ಮುನ್ಸೂಚನೆ ಇಲ್ಲ.",
+       "as": "মোৰ ওচৰত এতিয়াও পূৰ্বানুমান নাই।"
+      }
+     ]
+    }
+   },
+   "w0": {
+    "id": "w0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 160,
+    "data": {},
+    "flow": "look"
+   },
+   "w_ask": {
+    "id": "w_ask",
+    "type": "tool",
+    "title": "Ask for the forecast",
+    "x": 320,
+    "y": 140,
+    "data": {
+     "tool": "forecast",
+     "values": [
+      {
+       "var": "latitude",
+       "value": "=12.97"
+      },
+      {
+       "var": "longitude",
+       "value": "=77.59"
+      },
+      {
+       "var": "days",
+       "value": "=1"
+      }
+     ],
+     "var": "forecast"
+    },
+    "flow": "look",
+    "retry": {
+     "times": 3,
+     "wait": 20
+    }
+   },
+   "w_read": {
+    "id": "w_read",
+    "type": "set",
+    "title": "Rain and heat",
+    "x": 660,
+    "y": 100,
+    "data": {
+     "items": [
+      {
+       "var": "rain",
+       "value": "=forecast.days.precipitation_probability_max[0]"
+      },
+      {
+       "var": "hottest",
+       "value": "=forecast.days.temperature_2m_max[0]"
+      }
+     ]
+    },
+    "flow": "look"
+   },
+   "w_is": {
+    "id": "w_is",
+    "type": "condition",
+    "title": "Too wet or too hot?",
+    "x": 980,
+    "y": 140,
+    "data": {
+     "branches": [
+      {
+       "id": "rain",
+       "label": "Rain is likely",
+       "expr": "rain >= 60"
+      },
+      {
+       "id": "heat",
+       "label": "Too hot",
+       "expr": "hottest >= 38"
+      }
+     ]
+    },
+    "flow": "look"
+   },
+   "w_rain": {
+    "id": "w_rain",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 0,
+    "data": {
+     "items": [
+      {
+       "var": "open_today",
+       "value": "=false"
+      },
+      {
+       "var": "reason",
+       "value": "rain"
+      }
+     ]
+    },
+    "flow": "look"
+   },
+   "w_heat": {
+    "id": "w_heat",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 140,
+    "data": {
+     "items": [
+      {
+       "var": "open_today",
+       "value": "=false"
+      },
+      {
+       "var": "reason",
+       "value": "heat"
+      }
+     ]
+    },
+    "flow": "look"
+   },
+   "w_fine": {
+    "id": "w_fine",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 300,
+    "data": {
+     "items": [
+      {
+       "var": "open_today",
+       "value": "=true"
+      },
+      {
+       "var": "reason",
+       "value": ""
+      }
+     ]
+    },
+    "flow": "look"
+   },
+   "w_add": {
+    "id": "w_add",
+    "type": "table",
+    "title": "Write the notice",
+    "x": 1640,
+    "y": 140,
+    "data": {
+     "table": "notices",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "=today()"
+      },
+      {
+       "var": "open",
+       "value": "=open_today"
+      },
+      {
+       "var": "reason",
+       "value": "{{reason}}"
+      },
+      {
+       "var": "rain",
+       "value": "=rain"
+      },
+      {
+       "var": "hottest",
+       "value": "=hottest"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "look"
+   },
+   "w_set": {
+    "id": "w_set",
+    "type": "set",
+    "title": "",
+    "x": 1960,
+    "y": 140,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={garden: if(open_today, \"open\", \"closed\"), reason: reason, rain: rain, hottest: hottest}"
+      }
+     ]
+    },
+    "flow": "look"
+   },
+   "w_bad": {
+    "id": "w_bad",
+    "type": "end",
+    "title": "",
+    "x": 660,
+    "y": 260,
+    "data": {
+     "failed": "There is no forecast: {{error}}"
+    },
+    "flow": "look"
+   },
+   "w_end": {
+    "id": "w_end",
+    "type": "end",
+    "title": "",
+    "x": 2280,
+    "y": 180,
+    "data": {},
+    "flow": "look"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "find"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "find",
+    "port": "next",
+    "to": "is"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "is",
+    "port": "yes",
+    "to": "open"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "is",
+    "port": "else",
+    "to": "shut"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "find",
+    "port": "else",
+    "to": "none"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "w0",
+    "port": "next",
+    "to": "w_ask"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "w_ask",
+    "port": "next",
+    "to": "w_read"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "w_read",
+    "port": "next",
+    "to": "w_is"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "w_ask",
+    "port": "else",
+    "to": "w_bad"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "w_is",
+    "port": "rain",
+    "to": "w_rain"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "w_rain",
+    "port": "next",
+    "to": "w_add"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "w_is",
+    "port": "heat",
+    "to": "w_heat"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "w_heat",
+    "port": "next",
+    "to": "w_add"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "w_is",
+    "port": "else",
+    "to": "w_fine"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "w_fine",
+    "port": "next",
+    "to": "w_add"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "w_add",
+    "port": "next",
+    "to": "w_set"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "w_set",
+    "port": "next",
+    "to": "w_end"
+   }
+  },
+  "tools": {
+   "forecast": {
+    "order": 0,
+    "name": "Weather forecast",
+    "about": "The weather now and for up to 16 days, at given coordinates.",
+    "method": "GET",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "latitude": {
+       "type": "number"
+      },
+      "longitude": {
+       "type": "number"
+      },
+      "days": {
+       "type": "integer",
+       "description": "How many days",
+       "minimum": 1,
+       "maximum": 16
+      }
+     },
+     "required": [
+      "latitude",
+      "longitude"
+     ]
+    },
+    "query": [
+     {
+      "name": "latitude",
+      "value": "=input.latitude"
+     },
+     {
+      "name": "longitude",
+      "value": "=input.longitude"
+     },
+     {
+      "name": "current",
+      "value": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m"
+     },
+     {
+      "name": "daily",
+      "value": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset"
+     },
+     {
+      "name": "timezone",
+      "value": "auto"
+     },
+     {
+      "name": "forecast_days",
+      "value": "=input.days || 3"
+     }
+    ],
+    "read": "{now: response.current, days: response.daily, units: response.daily_units}"
+   }
+  },
+  "routines": {
+   "morning": {
+    "order": 0,
+    "on": true,
+    "name": "Every morning",
+    "when": "time",
+    "at": "08:15",
+    "flow": "look",
+    "late": true
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "look",
+    "x": 0,
+    "y": -260,
+    "w": 560,
+    "h": 230,
+    "text": "### Weather notice\n**Before you try it:** allow `api.open-meteo.com` under Settings, Safety. The service is free for non-commercial use and needs no key.\n\n**Try it:** open Automate, “Every morning”, and press “Run it now”. Then ask the bot in the test chat, in any of its languages.\n\n**Make it yours:** put the coordinates of your place into “Ask for the forecast”. They are Bengaluru's now. The limits are in the step after it.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Rain closes the garden",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"garden\":\"closed\""
+       },
+       {
+        "kind": "result",
+        "value": "\"reason\":\"rain\""
+       }
+      ]
+     }
+    ],
+    "routine": "morning",
+    "replies": {
+     "w_ask": {
+      "status": 200,
+      "body": {
+       "current": {},
+       "daily": {
+        "precipitation_probability_max": [
+         85
+        ],
+        "temperature_2m_max": [
+         24
+        ]
+       },
+       "daily_units": {}
+      }
+     }
+    }
+   },
+   "t2": {
+    "name": "A fine day",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"garden\":\"open\""
+       }
+      ]
+     }
+    ],
+    "routine": "morning",
+    "replies": {
+     "w_ask": {
+      "status": 200,
+      "body": {
+       "current": {},
+       "daily": {
+        "precipitation_probability_max": [
+         10
+        ],
+        "temperature_2m_max": [
+         29
+        ]
+       },
+       "daily_units": {}
+      }
+     }
+    }
+   },
+   "t3": {
+    "name": "Visitors ask in Kannada",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "ಉದ್ಯಾನ ತೆರೆದಿದೆ"
+       }
+      ]
+     }
+    ],
+    "lang": "kn"
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "notices",
+   "name": "Notices",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "open",
+     "kind": "yesno"
+    },
+    {
+     "name": "reason",
+     "kind": "text"
+    },
+    {
+     "name": "rain",
+     "kind": "number"
+    },
+    {
+     "name": "hottest",
+     "kind": "number"
+    }
+   ],
+   "rows": [
+    {
+     "day": "2026-12-22",
+     "open": true,
+     "reason": "",
+     "rain": 10,
+     "hottest": 27
+    }
+   ]
+  }
+ ]
+}

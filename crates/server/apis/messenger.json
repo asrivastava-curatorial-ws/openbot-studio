@@ -1,0 +1,214 @@
+{
+  "id": "messenger",
+  "kind": "channel",
+  "name": "Facebook Messenger",
+  "about": "Needs a Facebook page, a Meta app with the Messenger product, and this server on a public HTTPS address. Subscribe the webhook to \"messages\" and \"messaging_postbacks\".",
+  "docs": "https://developers.facebook.com/docs/messenger-platform/",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Access token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "appSecret",
+      "label": "App secret",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "verifyToken",
+      "label": "Verify token",
+      "generate": true
+    },
+    {
+      "key": "version",
+      "label": "Graph API version",
+      "value": "v27.0"
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://graph.facebook.com"
+    }
+  ],
+  "markup": "plain",
+  "limit": 2000,
+  "webhook": {
+    "challenge": "if(query[\"hub.mode\"] == \"subscribe\" and query[\"hub.verify_token\"] == verifyToken, query[\"hub.challenge\"], null)",
+    "signature": {
+      "header": "x-hub-signature-256",
+      "secret": "{{appSecret}}",
+      "prefix": "sha256="
+    }
+  },
+  "read": {
+    "items": "js: (body.entry || []).flatMap(e => e.messaging || []).filter(m => (m.message && !m.message.is_echo) || m.postback)",
+    "id": "default(item.message.mid, item.postback.mid)",
+    "peer": "item.sender.id",
+    "text": "item.message.text",
+    "choice": "default(item.message.quick_reply.payload, if(item.postback.payload == \"GET_STARTED\", \"\", item.postback.payload))",
+    "start": "item.postback.payload == \"GET_STARTED\"",
+    "voice": "js: ((item.message || {}).attachments || []).filter(a => a.type === 'audio').map(a => a.payload.url)[0]",
+    "file": "js: ((item.message || {}).attachments || []).filter(a => ['image', 'video', 'file'].includes(a.type)).map(a => a.payload.url)[0]",
+    "lat": "item.message.attachments[0].payload.coordinates.lat",
+    "lon": "item.message.attachments[0].payload.coordinates.long"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/{{version}}/me?fields=name",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "name": "default(response.name, response.username)"
+      }
+    },
+    "typing": {
+      "url": "{{url}}/{{version}}/me/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "recipient": {
+          "id": "{{peer}}"
+        },
+        "sender_action": "typing_on"
+      }
+    },
+    "text": {
+      "url": "{{url}}/{{version}}/me/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "recipient": {
+          "id": "{{peer}}"
+        },
+        "messaging_type": "RESPONSE",
+        "message": {
+          "text": "=text"
+        }
+      }
+    },
+    "choices": {
+      "max": 13,
+      "url": "{{url}}/{{version}}/me/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "recipient": {
+          "id": "{{peer}}"
+        },
+        "messaging_type": "RESPONSE",
+        "message": {
+          "text": "=text",
+          "quick_replies": {
+            "$each": "choices",
+            "$do": {
+              "content_type": "text",
+              "title": "{{cut(it.label, 20)}}",
+              "payload": "{{it.id}}"
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "max": 3,
+      "when": "len(text) <= 640",
+      "url": "{{url}}/{{version}}/me/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "recipient": {
+          "id": "{{peer}}"
+        },
+        "messaging_type": "RESPONSE",
+        "message": {
+          "attachment": {
+            "type": "template",
+            "payload": {
+              "template_type": "button",
+              "text": "=text",
+              "buttons": {
+                "$each": "links",
+                "$do": {
+                  "type": "web_url",
+                  "url": "{{it.url}}",
+                  "title": "{{cut(it.label, 20)}}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cards": {
+      "max": 10,
+      "url": "{{url}}/{{version}}/me/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "recipient": {
+          "id": "{{peer}}"
+        },
+        "messaging_type": "RESPONSE",
+        "message": {
+          "attachment": {
+            "type": "template",
+            "payload": {
+              "template_type": "generic",
+              "elements": {
+                "$each": "choices",
+                "$do": {
+                  "title": "{{cut(it.label, 80)}}",
+                  "subtitle": "=if(it.note, cut(it.note, 80), null)",
+                  "image_url": "=if(starts(it.image, \"http\"), it.image, null)",
+                  "buttons": [
+                    {
+                      "type": "postback",
+                      "title": "{{cut(it.label, 20)}}",
+                      "payload": "{{it.id}}"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "attach": {
+      "when": "fileUrl",
+      "url": "{{url}}/{{version}}/me/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "recipient": {
+          "id": "{{peer}}"
+        },
+        "messaging_type": "RESPONSE",
+        "message": {
+          "attachment": {
+            "type": "{{kind}}",
+            "payload": {
+              "url": "{{url}}",
+              "is_reusable": true
+            }
+          }
+        }
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}"
+    }
+  }
+}

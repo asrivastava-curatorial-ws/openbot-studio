@@ -1,0 +1,62 @@
+{
+  "id": "openai-responses", "kind": "chat", "name": "OpenAI",
+  "about": "OpenAI's own service, through its Responses API. What visitors write leaves this computer.", "docs": "https://platform.openai.com/docs/api-reference/responses",
+  "fields": [
+    { "key": "key", "label": "API key", "secret": true, "required": true },
+    { "key": "model", "label": "Model", "pick": "models", "required": true },
+    { "key": "reasoning", "label": "Reasoning effort", "value": "", "hint": "Such as low, medium or high. Empty leaves it to the model" },
+    { "key": "sampling", "label": "Send the temperature", "value": "no", "options": ["no", "yes"], "hint": "Reasoning models refuse it" },
+    { "key": "embedModel", "label": "Embedding model", "pick": "models" },
+    { "key": "url", "label": "Address", "value": "https://api.openai.com/v1" }
+  ],
+  "calls": {
+    "models": { "method": "GET", "url": "{{url}}/models", "timeout": 10, "headers": { "Authorization": "Bearer {{key}}" }, "read": { "list": "each(response, \"data.*.id\")" } },
+    "chat": {
+      "url": "{{url}}/responses", "timeout": 300, "stream": "sse", "headers": { "Authorization": "Bearer {{key}}" },
+      "body": {
+        "model": "{{model}}", "stream": true, "store": false, "instructions": "=system", "max_output_tokens": "=maxTokens",
+        "temperature": { "$if": "sampling == \"yes\"", "$then": "=temperature" },
+        "reasoning": { "$if": "reasoning", "$then": { "effort": "{{reasoning}}" } },
+        "include": ["reasoning.encrypted_content"],
+        "input": {
+          "$flat": {
+            "$each": "turns",
+            "$do": {
+              "$if": "it.role == \"assistant\"",
+              "$then": {
+                "$if": "it.keep",
+                "$then": "=it.keep",
+                "$else": {
+                  "$flat": [
+                    { "$if": "it.text", "$then": { "role": "assistant", "content": "=it.text" } },
+                    { "$each": "it.calls", "$do": { "type": "function_call", "call_id": "=it.id", "name": "=it.name", "arguments": "=it.args" } }
+                  ]
+                }
+              },
+              "$else": {
+                "$if": "it.role == \"tools\"",
+                "$then": { "$each": "it.results", "$do": { "type": "function_call_output", "call_id": "=it.call", "output": "=it.text" } },
+                "$else": { "role": "user", "content": { "$flat": [{ "type": "input_text", "text": "=it.text" }, { "$each": "it.pictures", "$do": { "type": "input_image", "image_url": "=it.url" } }] } }
+              }
+            }
+          }
+        },
+        "tools": { "$if": "tools", "$then": { "$each": "tools", "$do": { "type": "function", "name": "=it.name", "description": "=it.about", "parameters": "=it.schema", "strict": false } } },
+        "tool_choice": { "$if": "tools", "$then": "=if(answer, \"none\", \"auto\")" },
+        "text": { "$if": "schema", "$then": { "format": { "type": "json_schema", "name": "answer", "schema": "=schema", "strict": false } } }
+      },
+      "read": {
+        "delta": "if(chunk.type == \"response.output_text.delta\", chunk.delta, null)",
+        "error": "if(chunk.type in [\"error\", \"response.failed\"], default(chunk.message, default(chunk.response.error.message, \"the model failed\")), null)",
+        "keep": "if(chunk.type == \"response.output_item.done\", [chunk.item], null)",
+        "calls": "if(chunk.type == \"response.output_item.done\" and chunk.item.type == \"function_call\", [chunk.item], null)",
+        "callId": "it.call_id", "callName": "it.name", "callInput": "it.arguments",
+        "cut": "chunk.response.incomplete_details.reason == \"max_output_tokens\"", "tokensIn": "chunk.response.usage.input_tokens", "tokensOut": "chunk.response.usage.output_tokens"
+      }
+    },
+    "embed": {
+      "url": "{{url}}/embeddings", "timeout": 120, "headers": { "Authorization": "Bearer {{key}}" },
+      "body": { "model": "{{embedModel}}", "input": "=texts" }, "read": { "vectors": "each(response, \"data.*.embedding\")" }
+    }
+  }
+}

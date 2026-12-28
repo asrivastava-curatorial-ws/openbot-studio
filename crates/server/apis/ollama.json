@@ -1,0 +1,44 @@
+{
+  "id": "ollama", "kind": "chat", "name": "Ollama",
+  "about": "Runs open models on this computer. Agents need a model that can use tools, such as qwen3 or gpt-oss.", "docs": "https://docs.ollama.com/api/chat",
+  "fields": [
+    { "key": "url", "label": "Address", "value": "http://127.0.0.1:11434" },
+    { "key": "model", "label": "Model", "pick": "models", "hint": "Empty picks the first installed model" },
+    { "key": "embedModel", "label": "Embedding model", "pick": "models", "hint": "Optional. bge-m3 finds answers across languages" },
+    { "key": "context", "label": "Context size", "value": "8192", "hint": "Agents do better with 16384 or more" },
+    { "key": "reasoning", "label": "Think before answering", "value": "off", "options": ["off", "on", "low", "medium", "high"], "hint": "Slower, but better at hard tasks. Not every model can" },
+    { "key": "toolStyle", "label": "Tools", "value": "auto", "options": ["auto", "in words"], "hint": "“in words” writes them into the instructions, for models that don't take them otherwise. Test finds out" }
+  ],
+  "calls": {
+    "models": { "method": "GET", "url": "{{url}}/api/tags", "timeout": 5, "read": { "list": "each(response, \"models.*.name\")" } },
+    "chat": {
+      "url": "{{url}}/api/chat", "timeout": 300, "stream": "lines",
+      "body": {
+        "model": "{{model}}", "stream": true, "keep_alive": "30m",
+        "think": "=if(reasoning in [\"low\", \"medium\", \"high\"], reasoning, reasoning == \"on\")",
+        "messages": {
+          "$each": "messages",
+          "$do": {
+            "role": "{{it.role}}", "content": "=it.text",
+            "images": { "$if": "it.pictures", "$then": "=column(it.pictures, \"data\")" },
+            "thinking": "=it.keep",
+            "tool_calls": { "$if": "it.calls", "$then": { "$each": "it.calls", "$do": { "function": { "name": "=it.name", "arguments": "=it.input" } } } },
+            "tool_name": { "$if": "it.role == \"tool\"", "$then": "=it.name" }
+          }
+        },
+        "tools": { "$if": "tools and not answer", "$then": { "$each": "tools", "$do": { "type": "function", "function": { "name": "=it.name", "description": "=it.about", "parameters": "=it.schema" } } } },
+        "format": "=schema",
+        "options": { "temperature": "=temperature", "num_predict": "=maxTokens", "num_ctx": "=number(context)" }
+      },
+      "read": {
+        "delta": "chunk.message.content", "error": "chunk.error", "keep": "chunk.message.thinking",
+        "calls": "chunk.message.tool_calls", "callName": "it.function.name", "callInput": "it.function.arguments", "callId": "it.id",
+        "cut": "chunk.done_reason == \"length\"", "tokensIn": "chunk.prompt_eval_count", "tokensOut": "chunk.eval_count"
+      }
+    },
+    "embed": {
+      "url": "{{url}}/api/embed", "timeout": 120, "body": { "model": "{{embedModel}}", "input": "=texts" },
+      "read": { "vectors": "response.embeddings" }
+    }
+  }
+}

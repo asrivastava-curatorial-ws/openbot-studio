@@ -1,0 +1,578 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "agent",
+  "name": "Exhibit label team",
+  "about": "An editor has a researcher, a writer and a checker work together until the label of an object is right, in four languages.",
+  "needs": [
+   "model"
+  ],
+  "open": "agents/editor"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Exhibit label team",
+  "description": "An editor has a researcher, a writer and a checker work together until a label is right, in four languages.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Exhibit labels"
+   },
+   "subtitle": {
+    "en": "A team of four agents"
+   },
+   "avatar": "🏷️",
+   "accent": "#a371f7"
+  },
+  "flows": {
+   "make": {
+    "name": "Make a label",
+    "order": 1,
+    "about": "Has the team write the label of an object, and keeps it in the table Labels.",
+    "inputs": [
+     {
+      "name": "object",
+      "about": "The name of the object",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "",
+    "x": 320,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "Name one of our objects, and we write its label: Pelton wheel, slide rule, Morse key, Foucault pendulum or Crookes radiometer."
+      }
+     ]
+    }
+   },
+   "talk": {
+    "id": "talk",
+    "type": "agent",
+    "title": "Editor",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "agent": "editor",
+     "keepGoing": true,
+     "start": "wait"
+    }
+   },
+   "shown": {
+    "id": "shown",
+    "type": "message",
+    "title": "The label",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "**{{title}}**\n\n{{english}}\n\n{{hindi}}\n\n{{kannada}}\n\n{{assamese}}"
+      }
+     ]
+    }
+   },
+   "m0": {
+    "id": "m0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 60,
+    "data": {},
+    "flow": "make"
+   },
+   "m_team": {
+    "id": "m_team",
+    "type": "agent",
+    "title": "The team",
+    "x": 320,
+    "y": 40,
+    "data": {
+     "agent": "editor",
+     "input": "Make the label for this object: {{object}}",
+     "start": "answer",
+     "keepGoing": false,
+     "say": false,
+     "var": "result"
+    },
+    "flow": "make"
+   },
+   "m_add": {
+    "id": "m_add",
+    "type": "table",
+    "title": "Keep it",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "table": "labels",
+     "op": "add",
+     "values": [
+      {
+       "var": "object",
+       "value": "{{object}}"
+      },
+      {
+       "var": "title",
+       "value": "{{title}}"
+      },
+      {
+       "var": "english",
+       "value": "{{english}}"
+      },
+      {
+       "var": "hindi",
+       "value": "{{hindi}}"
+      },
+      {
+       "var": "kannada",
+       "value": "{{kannada}}"
+      },
+      {
+       "var": "assamese",
+       "value": "{{assamese}}"
+      },
+      {
+       "var": "made",
+       "value": "=today()"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "make"
+   },
+   "m_set": {
+    "id": "m_set",
+    "type": "set",
+    "title": "What came of it",
+    "x": 980,
+    "y": 40,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={object: object, title: title, english: english, hindi: hindi, kannada: kannada, assamese: assamese}"
+      }
+     ]
+    },
+    "flow": "make"
+   },
+   "m_end": {
+    "id": "m_end",
+    "type": "end",
+    "title": "",
+    "x": 1300,
+    "y": 80,
+    "data": {},
+    "flow": "make"
+   },
+   "m_bad": {
+    "id": "m_bad",
+    "type": "end",
+    "title": "",
+    "x": 660,
+    "y": 180,
+    "data": {
+     "failed": "The team could not finish the label: {{error}}"
+    },
+    "flow": "make"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "hello",
+    "port": "next",
+    "to": "talk"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "talk",
+    "port": "next",
+    "to": "shown"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "shown",
+    "port": "next",
+    "to": "talk"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "m0",
+    "port": "next",
+    "to": "m_team"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "m_team",
+    "port": "next",
+    "to": "m_add"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "m_add",
+    "port": "next",
+    "to": "m_set"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "m_set",
+    "port": "next",
+    "to": "m_end"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "m_team",
+    "port": "else",
+    "to": "m_bad"
+   }
+  },
+  "agents": {
+   "editor": {
+    "order": 0,
+    "name": "Editor",
+    "icon": "🧑‍🏫",
+    "about": "Makes a finished label for an exhibit, with the help of the others.",
+    "documents": "",
+    "style": "text",
+    "rounds": 20,
+    "temperature": 0.2,
+    "instructions": "You are in charge of the labels in a science museum. For the object you are given:\n\n1. Ask the Researcher for the facts.\n2. Ask the Writer for a label. Give it all the facts.\n3. Ask the Checker whether the label fits the facts. When it finds a mistake, have the Writer mend it, at most twice.\n4. Finish with the title and the label in every language.",
+    "rules": [
+     "Don't write or change the label yourself.",
+     "Give every agent everything it needs to know. They see nothing of what the others said."
+    ],
+    "uses": [
+     {
+      "id": "ask:researcher"
+     },
+     {
+      "id": "ask:writer",
+      "most": 4
+     },
+     {
+      "id": "ask:checker",
+      "most": 4
+     }
+    ],
+    "results": [
+     {
+      "name": "title",
+      "about": "A title of up to five words, in English",
+      "needed": true
+     },
+     {
+      "name": "english",
+      "about": "The label in English",
+      "kind": "long",
+      "needed": true
+     },
+     {
+      "name": "hindi",
+      "about": "The label in Hindi",
+      "kind": "long",
+      "needed": true
+     },
+     {
+      "name": "kannada",
+      "about": "The label in Kannada",
+      "kind": "long",
+      "needed": true
+     },
+     {
+      "name": "assamese",
+      "about": "The label in Assamese",
+      "kind": "long",
+      "needed": true
+     }
+    ]
+   },
+   "researcher": {
+    "order": 1,
+    "name": "Researcher",
+    "icon": "🔎",
+    "about": "Finds the facts about an object in the museum's own catalogue.",
+    "documents": "tool",
+    "style": "text",
+    "temperature": 0,
+    "instructions": "Find the object in the table Objects and give back every fact about it, one per line, with nothing added.",
+    "rules": [
+     "Only give facts from the table or the documents. Say so when there are none."
+    ],
+    "uses": [
+     {
+      "id": "table:objects",
+      "may": [
+       "find"
+      ]
+     }
+    ]
+   },
+   "writer": {
+    "order": 2,
+    "name": "Writer",
+    "icon": "✍️",
+    "about": "Writes a label from the facts it is given, in several languages.",
+    "documents": "",
+    "style": "text",
+    "temperature": 0.6,
+    "instructions": "Write a label for the wall beside an object, from the facts you are given. First a title of up to five words, then 40 to 60 words that a child of twelve understands. Begin with what one can see or do. End with a question that makes people look closer.\n\nGive the label in English, Hindi, Kannada and Assamese.",
+    "rules": [
+     "Use only the facts you are given.",
+     "No exclamation marks."
+    ]
+   },
+   "checker": {
+    "order": 3,
+    "name": "Checker",
+    "icon": "🔍",
+    "about": "Compares a label with the facts and says what is wrong.",
+    "documents": "",
+    "style": "text",
+    "temperature": 0,
+    "instructions": "Compare the label with the facts you are given, sentence by sentence, in every language. Answer “OK” when everything is right. Otherwise list each mistake in one line, with the correction."
+   }
+  },
+  "routines": {
+   "label": {
+    "order": 0,
+    "on": true,
+    "name": "Make a label",
+    "when": "form",
+    "flow": "make",
+    "open": false,
+    "reply": true,
+    "title": {
+     "en": "Make a label"
+    },
+    "text": {
+     "en": "The team needs a minute or two, depending on your model."
+    },
+    "button": {
+     "en": "Write it"
+    },
+    "sample": {
+     "body": {
+      "object": "Pelton wheel"
+     }
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### A team of agents\n**Try it:** go to Automate and run “Make a label”. Or run the flow “Make a label” over the whole table Objects, under Run over a list.\n\n**What to look at:** the Editor asks the three others and passes on what they say. In the run you see who said what, with the tokens each one used.\n\n**Make it yours:** put your own objects into the table. The Researcher can also read your Documents, or get a tool such as Wikipedia under Tools. The labels need the eye of someone who speaks the language.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "The team makes a label",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "tool",
+        "value": "ask_researcher"
+       },
+       {
+        "kind": "tool",
+        "value": "ask_checker"
+       },
+       {
+        "kind": "result",
+        "value": "What a splash"
+       }
+      ]
+     }
+    ],
+    "routine": "label",
+    "empty": [
+     "labels"
+    ],
+    "replies": {
+     "model": [
+      {
+       "calls": [
+        {
+         "name": "ask_researcher",
+         "input": {
+          "task": "Facts about the Pelton wheel"
+         }
+        }
+       ]
+      },
+      {
+       "calls": [
+        {
+         "name": "find_objects",
+         "input": {
+          "name": "Pelton"
+         }
+        }
+       ]
+      },
+      "A water turbine for water that falls from a great height.",
+      {
+       "calls": [
+        {
+         "name": "ask_writer",
+         "input": {
+          "task": "Facts: A water turbine for water that falls from a great height."
+         }
+        }
+       ]
+      },
+      "What a splash: Look at the spoons on the rim…",
+      {
+       "calls": [
+        {
+         "name": "ask_checker",
+         "input": {
+          "task": "Compare…"
+         }
+        }
+       ]
+      },
+      "OK",
+      {
+       "calls": [
+        {
+         "name": "finish",
+         "input": {
+          "title": "What a splash",
+          "english": "Look at the spoons on the rim of this wheel.",
+          "hindi": "इस पहिये के किनारे लगे चम्मचों को देखिए।",
+          "kannada": "ಈ ಚಕ್ರದ ಅಂಚಿನಲ್ಲಿರುವ ಚಮಚಗಳನ್ನು ನೋಡಿ.",
+          "assamese": "এই চকাটোৰ কাষত থকা চামুচবোৰ চাওক।"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "objects",
+   "name": "Objects",
+   "columns": [
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "year",
+     "kind": "number"
+    },
+    {
+     "name": "place",
+     "kind": "text"
+    },
+    {
+     "name": "facts",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Pelton wheel",
+     "year": 1880,
+     "place": "Water hall",
+     "facts": "A water turbine for water that falls from a great height. Jets of water strike pairs of spoon-shaped buckets on its rim. Lester Pelton patented it in 1880. It turns about nine tenths of the water's energy into motion."
+    },
+    {
+     "name": "Slide rule",
+     "year": 1622,
+     "place": "Numbers gallery",
+     "facts": "Two scales slide past each other. Adding lengths on logarithmic scales multiplies numbers. William Oughtred used the idea around 1622. Engineers carried one until pocket calculators came in the 1970s."
+    },
+    {
+     "name": "Morse key",
+     "year": 1844,
+     "place": "Signals gallery",
+     "facts": "A switch that closes a circuit for as long as it is pressed. Short and long signals stand for letters. On 24 May 1844, Samuel Morse sent a message from Washington to Baltimore over a wire."
+    },
+    {
+     "name": "Foucault pendulum",
+     "year": 1851,
+     "place": "Entrance hall",
+     "facts": "A heavy bob on a long wire. The direction of its swing seems to turn slowly, because the Earth turns beneath it. Léon Foucault showed it in Paris in 1851. How fast it seems to turn depends on the latitude."
+    },
+    {
+     "name": "Crookes radiometer",
+     "year": 1873,
+     "place": "Light gallery",
+     "facts": "Four vanes, dark on one side and bright on the other, in a bulb with very little gas. They turn when light falls on them, because the dark sides get warmer. William Crookes made it in 1873."
+    }
+   ]
+  },
+  {
+   "id": "labels",
+   "name": "Labels",
+   "columns": [
+    {
+     "name": "object",
+     "kind": "text"
+    },
+    {
+     "name": "title",
+     "kind": "text"
+    },
+    {
+     "name": "english",
+     "kind": "text"
+    },
+    {
+     "name": "hindi",
+     "kind": "text"
+    },
+    {
+     "name": "kannada",
+     "kind": "text"
+    },
+    {
+     "name": "assamese",
+     "kind": "text"
+    },
+    {
+     "name": "made",
+     "kind": "date"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

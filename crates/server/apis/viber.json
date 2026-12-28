@@ -1,0 +1,146 @@
+{
+  "id": "viber",
+  "kind": "channel",
+  "name": "Viber",
+  "about": "Needs a Viber bot account, which Viber offers under commercial terms, and this server on a public HTTPS address. The webhook is set up by itself.",
+  "docs": "https://developers.viber.com/docs/api/rest-bot-api/",
+  "fields": [
+    {
+      "key": "token",
+      "label": "Authentication token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "sender",
+      "label": "Name shown to visitors",
+      "value": "Bot"
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://chatapi.viber.com/pa"
+    }
+  ],
+  "markup": "plain",
+  "limit": 7000,
+  "webhook": {
+    "signature": {
+      "header": "x-viber-content-signature",
+      "secret": "{{token}}"
+    }
+  },
+  "read": {
+    "items": "js: body.event === 'message' ? [body] : body.event === 'conversation_started' ? [{ ...body, sender: body.user }] : []",
+    "id": "item.message_token",
+    "peer": "item.sender.id",
+    "name": "item.sender.name",
+    "lang": "item.sender.language",
+    "text": "js: (item.message || {}).type === 'text' && !/^choice:/.test(item.message.text) ? item.message.text : ''",
+    "choice": "js: ((item.message || {}).text || '').startsWith('choice:') ? item.message.text.slice(7) : ''",
+    "file": "js: ['picture', 'file', 'video'].includes((item.message || {}).type) ? item.message.media : null",
+    "fileName": "item.message.file_name",
+    "lat": "item.message.location.lat",
+    "lon": "item.message.location.lon",
+    "start": "item.event == \"conversation_started\""
+  },
+  "calls": {
+    "test": {
+      "url": "{{url}}/get_account_info",
+      "headers": {
+        "X-Viber-Auth-Token": "{{token}}"
+      },
+      "body": {},
+      "read": {
+        "name": "response.name",
+        "error": "if(response.status == 0, \"\", response.status_message)"
+      }
+    },
+    "setup": {
+      "url": "{{url}}/set_webhook",
+      "headers": {
+        "X-Viber-Auth-Token": "{{token}}"
+      },
+      "body": {
+        "url": "{{hookUrl}}",
+        "event_types": [
+          "conversation_started"
+        ],
+        "send_name": true
+      },
+      "read": {
+        "error": "if(response.status == 0, \"\", response.status_message)"
+      }
+    },
+    "text": {
+      "url": "{{url}}/send_message",
+      "headers": {
+        "X-Viber-Auth-Token": "{{token}}"
+      },
+      "body": {
+        "receiver": "{{peer}}",
+        "sender": {
+          "name": "{{cut(sender, 28)}}"
+        },
+        "type": "text",
+        "text": "=text"
+      },
+      "read": {
+        "error": "if(response.status == 0, \"\", response.status_message)"
+      }
+    },
+    "choices": {
+      "max": 24,
+      "url": "{{url}}/send_message",
+      "headers": {
+        "X-Viber-Auth-Token": "{{token}}"
+      },
+      "body": {
+        "receiver": "{{peer}}",
+        "sender": {
+          "name": "{{cut(sender, 28)}}"
+        },
+        "type": "text",
+        "text": "=text",
+        "keyboard": {
+          "Type": "keyboard",
+          "Buttons": {
+            "$each": "choices",
+            "$do": {
+              "ActionType": "reply",
+              "ActionBody": "choice:{{it.id}}",
+              "Text": "{{it.label}}",
+              "Rows": 1
+            }
+          }
+        }
+      },
+      "read": {
+        "error": "if(response.status == 0, \"\", response.status_message)"
+      }
+    },
+    "image": {
+      "when": "fileUrl",
+      "url": "{{url}}/send_message",
+      "headers": {
+        "X-Viber-Auth-Token": "{{token}}"
+      },
+      "body": {
+        "receiver": "{{peer}}",
+        "sender": {
+          "name": "{{cut(sender, 28)}}"
+        },
+        "type": "picture",
+        "text": "{{cut(caption, 768)}}",
+        "media": "{{fileUrl}}"
+      },
+      "read": {
+        "error": "if(response.status == 0, \"\", response.status_message)"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}"
+    }
+  }
+}

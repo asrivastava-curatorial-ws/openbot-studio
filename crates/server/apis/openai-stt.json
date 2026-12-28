@@ -1,0 +1,16 @@
+{
+  "id": "openai-stt", "kind": "stt", "name": "OpenAI-style speech server",
+  "about": "For faster-whisper, Speaches, LocalAI and other servers with an OpenAI-style transcription address.", "docs": "",
+  "fields": [
+    { "key": "url", "label": "Address", "value": "http://127.0.0.1:8179/v1" },
+    { "key": "model", "label": "Model", "value": "whisper-1" },
+    { "key": "key", "label": "API key", "secret": true }
+  ],
+  "calls": {
+    "listen": {
+      "url": "{{url}}/audio/transcriptions", "timeout": 60, "headers": { "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}" },
+      "form": { "file": "@audio", "model": "{{model}}", "language": "{{lang}}", "response_format": "json" },
+      "read": { "text": "response.text", "error": "default(response.error.message, response.error)" }
+    }
+  }
+}

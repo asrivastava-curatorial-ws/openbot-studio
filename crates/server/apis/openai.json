@@ -1,0 +1,49 @@
+{
+  "id": "openai", "kind": "chat", "name": "llama.cpp, LM Studio, vLLM or any OpenAI-style server",
+  "about": "For llama-server use port 8080, for LM Studio 1234. Also for OpenRouter, Groq, Mistral, DeepSeek and others with this kind of address.", "docs": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+  "fields": [
+    { "key": "url", "label": "Address", "value": "http://127.0.0.1:8080/v1" },
+    { "key": "model", "label": "Model", "pick": "models", "hint": "Empty picks the first one listed" },
+    { "key": "embedModel", "label": "Embedding model", "pick": "models" },
+    { "key": "key", "label": "API key", "secret": true },
+    { "key": "toolStyle", "label": "Tools", "value": "auto", "options": ["auto", "in words"], "hint": "“in words” writes them into the instructions, for models that don't take them otherwise. Test finds out" }
+  ],
+  "calls": {
+    "models": {
+      "method": "GET", "url": "{{url}}/models", "timeout": 5, "headers": { "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}" },
+      "read": { "list": "each(response, \"data.*.id\")" }
+    },
+    "chat": {
+      "url": "{{url}}/chat/completions", "timeout": 300, "stream": "sse", "headers": { "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}" },
+      "body": {
+        "model": "{{model}}", "stream": true, "stream_options": { "include_usage": true }, "temperature": "=temperature", "max_tokens": "=maxTokens",
+        "messages": {
+          "$each": "messages",
+          "$do": {
+            "role": "{{it.role}}",
+            "content": {
+              "$if": "it.pictures",
+              "$then": { "$flat": [{ "type": "text", "text": "=it.text" }, { "$each": "it.pictures", "$do": { "type": "image_url", "image_url": { "url": "=it.url" } } }] },
+              "$else": "=it.text"
+            },
+            "reasoning_content": "=it.keep",
+            "tool_calls": { "$if": "it.calls", "$then": { "$each": "it.calls", "$do": { "id": "=it.id", "type": "function", "function": { "name": "=it.name", "arguments": "=it.args" } } } },
+            "tool_call_id": { "$if": "it.role == \"tool\"", "$then": "=it.call" }
+          }
+        },
+        "tools": { "$if": "tools", "$then": { "$each": "tools", "$do": { "type": "function", "function": { "name": "=it.name", "description": "=it.about", "parameters": "=it.schema" } } } },
+        "tool_choice": { "$if": "tools and answer", "$then": "none" },
+        "response_format": { "$if": "schema", "$then": { "type": "json_schema", "json_schema": { "name": "answer", "schema": "=schema" } } }
+      },
+      "read": {
+        "delta": "if(chunk.choices[0].delta, chunk.choices[0].delta.content, chunk.choices[0].message.content)", "error": "default(chunk.error.message, chunk.error)", "keep": "chunk.choices[0].delta.reasoning_content",
+        "calls": "default(chunk.choices[0].delta.tool_calls, chunk.choices[0].message.tool_calls)", "callAt": "it.index", "callId": "it.id", "callName": "it.function.name", "callInput": "it.function.arguments",
+        "cut": "chunk.choices[0].finish_reason == \"length\"", "tokensIn": "chunk.usage.prompt_tokens", "tokensOut": "chunk.usage.completion_tokens"
+      }
+    },
+    "embed": {
+      "url": "{{url}}/embeddings", "timeout": 120, "headers": { "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}" },
+      "body": { "model": "{{embedModel}}", "input": "=texts" }, "read": { "vectors": "each(response, \"data.*.embedding\")" }
+    }
+  }
+}

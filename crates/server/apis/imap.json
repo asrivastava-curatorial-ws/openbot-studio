@@ -1,0 +1,14 @@
+{
+  "id": "imap", "kind": "mailbox", "name": "Mailbox (IMAP)",
+  "about": "Reads new emails, so that they can start a flow.", "docs": "https://www.rfc-editor.org/rfc/rfc9051",
+  "fields": [
+    { "key": "host", "label": "Server", "required": true, "hint": "Such as imap.example.org" },
+    { "key": "port", "label": "Port", "value": "993" },
+    { "key": "login", "label": "Signs in with", "value": "password", "options": ["password", "token"] },
+    { "key": "user", "label": "User", "required": true },
+    { "key": "password", "label": "Password", "secret": true, "required": true, "hint": "Many services want an app password here. For a sign-in, choose which one" },
+    { "key": "folder", "label": "Folder", "value": "INBOX" },
+    { "key": "tls", "label": "Encryption", "value": "tls", "options": ["tls", "starttls", "off"] },
+    { "key": "after", "label": "Afterwards", "value": "seen", "options": ["seen", "nothing"], "hint": "Mark emails as read, or leave them as they are" }
+  ]
+}

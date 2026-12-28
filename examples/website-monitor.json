@@ -1,0 +1,721 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Website monitor",
+  "about": "Looks every ten minutes whether your websites answer, remembers every outage, and writes an email when something changes.",
+  "needs": [
+   "mail?"
+  ],
+  "open": "runs/often"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Website monitor",
+  "description": "Looks every ten minutes whether your websites and services answer, remembers every outage, and writes an email when something changes.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Are we online?"
+   },
+   "avatar": "📡",
+   "accent": "#3fb950"
+  },
+  "flows": {
+   "round": {
+    "name": "Look at every site",
+    "order": 1,
+    "about": "Looks whether every site answers.",
+    "inputs": [],
+    "output": "result"
+   },
+   "one": {
+    "name": "Look at one site",
+    "order": 2,
+    "about": "Asks one address, and notes what changed.",
+    "inputs": [
+     {
+      "name": "site",
+      "about": "A row of the table Sites",
+      "kind": "any",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {}
+   },
+   "find": {
+    "id": "find",
+    "type": "table",
+    "title": "Every site",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "table": "sites",
+     "op": "find",
+     "sort": "name",
+     "top": 100,
+     "var": "rows"
+    }
+   },
+   "list": {
+    "id": "list",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "{{join(map(rows, if(it.up, \"🟢 \", \"🔴 \") + it.name + if(empty(it.looked), \", not looked at yet\", \", looked at \" + it.looked)), \"\\n\")}}"
+      }
+     ]
+    }
+   },
+   "none": {
+    "id": "none",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "texts": [
+      {
+       "en": "The table Sites is empty."
+      }
+     ]
+    }
+   },
+   "m0": {
+    "id": "m0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {},
+    "flow": "round"
+   },
+   "m_sites": {
+    "id": "m_sites",
+    "type": "table",
+    "title": "Every site",
+    "x": 320,
+    "y": 80,
+    "data": {
+     "table": "sites",
+     "op": "find",
+     "top": 200,
+     "var": "sites"
+    },
+    "flow": "round"
+   },
+   "m_each": {
+    "id": "m_each",
+    "type": "batch",
+    "title": "Side by side",
+    "x": 660,
+    "y": 40,
+    "data": {
+     "what": "each",
+     "list": "sites",
+     "flow": "one",
+     "item": "site",
+     "atOnce": 8,
+     "var": "states"
+    },
+    "flow": "round"
+   },
+   "m_down": {
+    "id": "m_down",
+    "type": "data",
+    "title": "Those that are down",
+    "x": 980,
+    "y": 0,
+    "data": {
+     "list": "states",
+     "ops": [
+      {
+       "what": "filter",
+       "filters": [
+        {
+         "column": "up",
+         "is": "is",
+         "value": "=false"
+        }
+       ]
+      }
+     ],
+     "var": "down"
+    },
+    "flow": "round"
+   },
+   "m_set": {
+    "id": "m_set",
+    "type": "set",
+    "title": "",
+    "x": 980,
+    "y": 180,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={looked: len(states), down: map(down, it.name + \": \" + it.why)}"
+      }
+     ]
+    },
+    "flow": "round"
+   },
+   "m_none": {
+    "id": "m_none",
+    "type": "end",
+    "title": "",
+    "x": 660,
+    "y": 200,
+    "data": {
+     "failed": "The table Sites is empty."
+    },
+    "flow": "round"
+   },
+   "m_end": {
+    "id": "m_end",
+    "type": "end",
+    "title": "",
+    "x": 1300,
+    "y": 120,
+    "data": {},
+    "flow": "round"
+   },
+   "o0": {
+    "id": "o0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 200,
+    "data": {},
+    "flow": "one"
+   },
+   "o_get": {
+    "id": "o_get",
+    "type": "api",
+    "title": "Ask it",
+    "x": 320,
+    "y": 160,
+    "data": {
+     "method": "GET",
+     "url": "{{site.address}}",
+     "timeout": 10,
+     "headers": [],
+     "save": []
+    },
+    "flow": "one",
+    "retry": {
+     "times": 2,
+     "wait": 3
+    }
+   },
+   "o_up": {
+    "id": "o_up",
+    "type": "set",
+    "title": "It answers",
+    "x": 660,
+    "y": 100,
+    "data": {
+     "items": [
+      {
+       "var": "up",
+       "value": "=true"
+      },
+      {
+       "var": "why",
+       "value": ""
+      }
+     ]
+    },
+    "flow": "one"
+   },
+   "o_dn": {
+    "id": "o_dn",
+    "type": "set",
+    "title": "It doesn't",
+    "x": 660,
+    "y": 240,
+    "data": {
+     "items": [
+      {
+       "var": "up",
+       "value": "=false"
+      },
+      {
+       "var": "why",
+       "value": "{{error || \"no answer\"}}"
+      }
+     ]
+    },
+    "flow": "one"
+   },
+   "o_mark": {
+    "id": "o_mark",
+    "type": "table",
+    "title": "Note it",
+    "x": 980,
+    "y": 160,
+    "data": {
+     "table": "sites",
+     "op": "change",
+     "filters": [
+      {
+       "column": "id",
+       "is": "is",
+       "value": "=site.id"
+      }
+     ],
+     "values": [
+      {
+       "var": "up",
+       "value": "=up"
+      },
+      {
+       "var": "looked",
+       "value": "{{cut(now(), 16)}}"
+      }
+     ],
+     "var": ""
+    },
+    "flow": "one"
+   },
+   "o_change": {
+    "id": "o_change",
+    "type": "condition",
+    "title": "Is that new?",
+    "x": 1300,
+    "y": 160,
+    "data": {
+     "branches": [
+      {
+       "id": "down",
+       "label": "Went down",
+       "expr": "site.up and not up"
+      },
+      {
+       "id": "back",
+       "label": "Came back",
+       "expr": "up and not site.up"
+      }
+     ]
+    },
+    "flow": "one"
+   },
+   "o_out": {
+    "id": "o_out",
+    "type": "table",
+    "title": "An outage begins",
+    "x": 1640,
+    "y": 0,
+    "data": {
+     "table": "outages",
+     "op": "add",
+     "values": [
+      {
+       "var": "site",
+       "value": "{{site.name}}"
+      },
+      {
+       "var": "why",
+       "value": "{{why}}"
+      },
+      {
+       "var": "began",
+       "value": "{{cut(now(), 16)}}"
+      }
+     ],
+     "var": ""
+    },
+    "flow": "one"
+   },
+   "o_back": {
+    "id": "o_back",
+    "type": "table",
+    "title": "The outage ends",
+    "x": 1640,
+    "y": 180,
+    "data": {
+     "table": "outages",
+     "op": "change",
+     "filters": [
+      {
+       "column": "site",
+       "is": "is",
+       "value": "{{site.name}}"
+      },
+      {
+       "column": "ended",
+       "is": "empty",
+       "value": ""
+      }
+     ],
+     "values": [
+      {
+       "var": "ended",
+       "value": "{{cut(now(), 16)}}"
+      }
+     ],
+     "var": ""
+    },
+    "flow": "one"
+   },
+   "o_mail": {
+    "id": "o_mail",
+    "type": "email",
+    "title": "Tell someone",
+    "x": 1960,
+    "y": 120,
+    "data": {
+     "to": "you@example.org",
+     "subject": {
+      "en": "{{site.name}} {{if(up, \"is back\", \"is down\")}}"
+     },
+     "text": {
+      "en": "{{site.address}}\n{{why}}\n{{cut(now(), 16)}}"
+     }
+    },
+    "flow": "one",
+    "off": true,
+    "note": "Switched off. Put in your address, and switch it on."
+   },
+   "o_set": {
+    "id": "o_set",
+    "type": "set",
+    "title": "",
+    "x": 1640,
+    "y": 340,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={name: site.name, up: up, why: why}"
+      }
+     ]
+    },
+    "flow": "one"
+   },
+   "o_end": {
+    "id": "o_end",
+    "type": "end",
+    "title": "",
+    "x": 1960,
+    "y": 300,
+    "data": {},
+    "flow": "one"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "find"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "find",
+    "port": "next",
+    "to": "list"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "find",
+    "port": "else",
+    "to": "none"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "m0",
+    "port": "next",
+    "to": "m_sites"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "m_sites",
+    "port": "next",
+    "to": "m_each"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "m_each",
+    "port": "next",
+    "to": "m_down"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "m_down",
+    "port": "next",
+    "to": "m_set"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "m_set",
+    "port": "next",
+    "to": "m_end"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "m_sites",
+    "port": "else",
+    "to": "m_none"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "m_each",
+    "port": "else",
+    "to": "m_set"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "m_down",
+    "port": "else",
+    "to": "m_set"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "o0",
+    "port": "next",
+    "to": "o_get"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "o_get",
+    "port": "next",
+    "to": "o_up"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "o_up",
+    "port": "next",
+    "to": "o_mark"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "o_mark",
+    "port": "next",
+    "to": "o_change"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "o_get",
+    "port": "else",
+    "to": "o_dn"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "o_dn",
+    "port": "next",
+    "to": "o_mark"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "o_mark",
+    "port": "else",
+    "to": "o_change"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "o_change",
+    "port": "down",
+    "to": "o_out"
+   },
+   "e20": {
+    "id": "e20",
+    "from": "o_out",
+    "port": "next",
+    "to": "o_mail"
+   },
+   "e21": {
+    "id": "e21",
+    "from": "o_mail",
+    "port": "next",
+    "to": "o_set"
+   },
+   "e22": {
+    "id": "e22",
+    "from": "o_set",
+    "port": "next",
+    "to": "o_end"
+   },
+   "e23": {
+    "id": "e23",
+    "from": "o_change",
+    "port": "back",
+    "to": "o_back"
+   },
+   "e24": {
+    "id": "e24",
+    "from": "o_back",
+    "port": "next",
+    "to": "o_mail"
+   },
+   "e25": {
+    "id": "e25",
+    "from": "o_back",
+    "port": "else",
+    "to": "o_mail"
+   },
+   "e26": {
+    "id": "e26",
+    "from": "o_mail",
+    "port": "else",
+    "to": "o_set"
+   },
+   "e27": {
+    "id": "e27",
+    "from": "o_change",
+    "port": "else",
+    "to": "o_set"
+   }
+  },
+  "routines": {
+   "often": {
+    "order": 0,
+    "on": true,
+    "name": "Every ten minutes",
+    "when": "every",
+    "every": 10,
+    "flow": "round"
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "round",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### Website monitor\n**Try it:** open Automate, “Every ten minutes”, and press “Run it now”. It looks at OpenBot itself and at Ollama on this computer. Then ask it in the test chat.\n\n**Make it yours:** put your own addresses into the table Sites, and allow their hosts under Settings, Safety. Put your email address into the step “Tell someone”, and switch it on.\n\n**What to look at:** all sites are looked at side by side, and each gets two more tries before it counts as down. An email only goes out when something changes.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "One of two is down",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"looked\":2"
+       },
+       {
+        "kind": "result",
+        "value": "OpenBot Studio: HTTP 503"
+       }
+      ]
+     }
+    ],
+    "flow": "round",
+    "replies": {
+     "o_get": {
+      "status": 503,
+      "body": ""
+     }
+    }
+   },
+   "t2": {
+    "name": "Everything answers",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"down\":[]"
+       }
+      ]
+     }
+    ],
+    "flow": "round",
+    "replies": {
+     "o_get": {
+      "status": 200,
+      "body": {
+       "ok": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "sites",
+   "name": "Sites",
+   "columns": [
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "address",
+     "kind": "text"
+    },
+    {
+     "name": "up",
+     "kind": "yesno"
+    },
+    {
+     "name": "since",
+     "kind": "text"
+    },
+    {
+     "name": "looked",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "name": "OpenBot Studio",
+     "address": "http://127.0.0.1:7788/api/health",
+     "up": true
+    },
+    {
+     "name": "Ollama",
+     "address": "http://127.0.0.1:11434/api/tags",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "outages",
+   "name": "Outages",
+   "columns": [
+    {
+     "name": "site",
+     "kind": "text"
+    },
+    {
+     "name": "why",
+     "kind": "text"
+    },
+    {
+     "name": "began",
+     "kind": "text"
+    },
+    {
+     "name": "ended",
+     "kind": "text"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

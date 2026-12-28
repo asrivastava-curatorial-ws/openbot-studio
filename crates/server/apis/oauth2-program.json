@@ -1,0 +1,27 @@
+{
+  "id": "oauth2-program",
+  "kind": "signin",
+  "name": "Another service, without a person",
+  "about": "For services where a program signs in with an ID and a secret of its own, and gets tokens that last a while. Also called client credentials or server-to-server OAuth.",
+  "docs": "https://www.rfc-editor.org/rfc/rfc6749#section-4.4",
+  "fields": [
+    { "key": "token", "label": "Address for tokens", "required": true, "hint": "Also called access token URL" },
+    { "key": "client", "label": "Client ID", "required": true },
+    { "key": "secret", "label": "Client secret", "secret": true, "required": true },
+    { "key": "scopes", "label": "Permissions", "hint": "Also called scopes, with spaces between them" },
+    { "key": "grant", "label": "Kind of access", "value": "client_credentials", "hint": "Some services have their own, such as account_credentials" },
+    { "key": "send", "label": "Client secret goes", "value": "form", "options": ["form", "header"] }
+  ],
+  "calls": {
+    "token": {
+      "url": "{{token}}",
+      "encode": "form",
+      "headers": { "Accept": "application/json", "Authorization": "{{if(send == \"header\", \"Basic \" + base64(client + \":\" + secret), \"\")}}" },
+      "body": {
+        "grant_type": "{{grant}}", "scope": "=if(scopes, scopes, null)",
+        "client_id": "=if(send == \"header\", null, client)", "client_secret": "=if(send == \"header\", null, secret)"
+      },
+      "read": { "token": "response.access_token", "seconds": "response.expires_in" }
+    }
+  }
+}

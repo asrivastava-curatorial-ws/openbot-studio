@@ -1,0 +1,677 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "Invoice reader",
+  "about": "Reads invoices from PDF files into a table. Large ones wait for someone to agree, and none is entered twice.",
+  "needs": [
+   "model"
+  ],
+  "open": "runs/drop"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "Invoice reader",
+  "description": "Reads invoices from PDF files into a table. Large ones wait for someone to agree, and none is entered twice.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "Invoice reader"
+   },
+   "avatar": "🧾",
+   "accent": "#d29922"
+  },
+  "flows": {
+   "enter": {
+    "name": "Enter an invoice",
+    "order": 1,
+    "about": "Reads one invoice and writes it into the table.",
+    "inputs": [
+     {
+      "name": "file",
+      "about": "The invoice",
+      "kind": "file",
+      "needed": true,
+      "label": {
+       "en": "The invoice, as a PDF"
+      }
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 100,
+    "data": {}
+   },
+   "find": {
+    "id": "find",
+    "type": "table",
+    "title": "What has to be paid?",
+    "x": 320,
+    "y": 60,
+    "data": {
+     "table": "invoices",
+     "op": "find",
+     "filters": [
+      {
+       "column": "state",
+       "is": "is",
+       "value": "to pay"
+      }
+     ],
+     "sort": "due",
+     "top": 20,
+     "var": "rows"
+    }
+   },
+   "list": {
+    "id": "list",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "To pay:\n{{join(map(rows, \"- \" + it.sender + \", \" + it.number + \": \" + format_number(it.total, 2) + \" by \" + it.due), \"\\n\")}}"
+      }
+     ]
+    }
+   },
+   "none": {
+    "id": "none",
+    "type": "message",
+    "title": "",
+    "x": 660,
+    "y": 140,
+    "data": {
+     "texts": [
+      {
+       "en": "Nothing has to be paid."
+      }
+     ]
+    }
+   },
+   "i0": {
+    "id": "i0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 160,
+    "data": {},
+    "flow": "enter"
+   },
+   "i_open": {
+    "id": "i_open",
+    "type": "file",
+    "title": "Read the PDF",
+    "x": 320,
+    "y": 140,
+    "data": {
+     "op": "read",
+     "file": "{{file}}",
+     "form": "text",
+     "var": "text"
+    },
+    "flow": "enter"
+   },
+   "i_ai": {
+    "id": "i_ai",
+    "type": "ai",
+    "title": "Find the fields",
+    "x": 660,
+    "y": 100,
+    "data": {
+     "instructions": "Read this invoice and fill in the fields. Copy names and numbers exactly. Leave a field empty when the invoice doesn't say it. The total is what has to be paid in the end, with taxes.",
+     "input": "{{text}}",
+     "start": "answer",
+     "useKnowledge": false,
+     "history": 0,
+     "say": false,
+     "var": "found",
+     "results": [
+      {
+       "name": "sender",
+       "about": "The company that sent it",
+       "needed": true
+      },
+      {
+       "name": "number",
+       "about": "The invoice number",
+       "needed": true
+      },
+      {
+       "name": "date",
+       "about": "The date of the invoice",
+       "kind": "date"
+      },
+      {
+       "name": "due",
+       "about": "When it has to be paid",
+       "kind": "date"
+      },
+      {
+       "name": "total",
+       "about": "The total to pay",
+       "kind": "number",
+       "needed": true
+      },
+      {
+       "name": "what",
+       "about": "What it is for, in a few words"
+      }
+     ]
+    },
+    "flow": "enter",
+    "retry": {
+     "times": 1,
+     "wait": 2
+    }
+   },
+   "i_stop": {
+    "id": "i_stop",
+    "type": "end",
+    "title": "",
+    "x": 660,
+    "y": 260,
+    "data": {
+     "failed": "The invoice could not be read: {{error}}"
+    },
+    "flow": "enter"
+   },
+   "i_known": {
+    "id": "i_known",
+    "type": "table",
+    "title": "Do we have it already?",
+    "x": 980,
+    "y": 140,
+    "data": {
+     "table": "invoices",
+     "op": "find",
+     "filters": [
+      {
+       "column": "sender",
+       "is": "is",
+       "value": "{{found.sender}}"
+      },
+      {
+       "column": "number",
+       "is": "is",
+       "value": "{{found.number}}"
+      }
+     ],
+     "top": 1,
+     "var": "old"
+    },
+    "flow": "enter"
+   },
+   "i_twice": {
+    "id": "i_twice",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 80,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={state: \"already there\", number: found.number, row: old.id}"
+      }
+     ]
+    },
+    "flow": "enter"
+   },
+   "i_large": {
+    "id": "i_large",
+    "type": "condition",
+    "title": "A large one?",
+    "x": 1300,
+    "y": 220,
+    "data": {
+     "branches": [
+      {
+       "id": "yes",
+       "label": "50,000 or more",
+       "expr": "found.total >= 50000"
+      }
+     ]
+    },
+    "flow": "enter"
+   },
+   "i_ask": {
+    "id": "i_ask",
+    "type": "approve",
+    "title": "May it be paid?",
+    "x": 1640,
+    "y": 80,
+    "data": {
+     "title": "{{found.sender}}: {{format_number(found.total, 2)}}",
+     "text": "{{found.what}}\n\nNumber {{found.number}}, of {{found.date}}, to pay by {{found.due}}.",
+     "ways": [
+      {
+       "id": "yes",
+       "name": "Pay it"
+      },
+      {
+       "id": "no",
+       "name": "Refuse"
+      }
+     ],
+     "wait": 7,
+     "unit": "days",
+     "var": "decision"
+    },
+    "flow": "enter"
+   },
+   "i_pay": {
+    "id": "i_pay",
+    "type": "table",
+    "title": "Enter it",
+    "x": 1640,
+    "y": 280,
+    "data": {
+     "table": "invoices",
+     "op": "add",
+     "values": [
+      {
+       "var": "sender",
+       "value": "{{found.sender}}"
+      },
+      {
+       "var": "number",
+       "value": "{{found.number}}"
+      },
+      {
+       "var": "date",
+       "value": "{{found.date}}"
+      },
+      {
+       "var": "due",
+       "value": "{{found.due}}"
+      },
+      {
+       "var": "total",
+       "value": "=found.total"
+      },
+      {
+       "var": "what",
+       "value": "{{found.what}}"
+      },
+      {
+       "var": "state",
+       "value": "to pay"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "enter"
+   },
+   "i_refuse": {
+    "id": "i_refuse",
+    "type": "table",
+    "title": "Enter it as refused",
+    "x": 1960,
+    "y": 20,
+    "data": {
+     "table": "invoices",
+     "op": "add",
+     "values": [
+      {
+       "var": "sender",
+       "value": "{{found.sender}}"
+      },
+      {
+       "var": "number",
+       "value": "{{found.number}}"
+      },
+      {
+       "var": "date",
+       "value": "{{found.date}}"
+      },
+      {
+       "var": "due",
+       "value": "{{found.due}}"
+      },
+      {
+       "var": "total",
+       "value": "=found.total"
+      },
+      {
+       "var": "what",
+       "value": "{{found.what}}"
+      },
+      {
+       "var": "state",
+       "value": "refused"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "enter"
+   },
+   "i_late": {
+    "id": "i_late",
+    "type": "end",
+    "title": "",
+    "x": 1960,
+    "y": 200,
+    "data": {
+     "failed": "Nobody decided about {{found.sender}}, {{found.number}} within a week."
+    },
+    "flow": "enter"
+   },
+   "i_done": {
+    "id": "i_done",
+    "type": "set",
+    "title": "",
+    "x": 1960,
+    "y": 280,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={state: row.state, row: row.id, sender: row.sender, number: row.number, total: row.total, due: row.due}"
+      }
+     ]
+    },
+    "flow": "enter"
+   },
+   "i_end": {
+    "id": "i_end",
+    "type": "end",
+    "title": "",
+    "x": 1640,
+    "y": 0,
+    "data": {},
+    "flow": "enter"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "find"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "find",
+    "port": "next",
+    "to": "list"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "find",
+    "port": "else",
+    "to": "none"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "i0",
+    "port": "next",
+    "to": "i_open"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "i_open",
+    "port": "next",
+    "to": "i_ai"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "i_ai",
+    "port": "next",
+    "to": "i_known"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "i_known",
+    "port": "next",
+    "to": "i_twice"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "i_twice",
+    "port": "next",
+    "to": "i_end"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "i_open",
+    "port": "else",
+    "to": "i_stop"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "i_ai",
+    "port": "else",
+    "to": "i_stop"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "i_known",
+    "port": "else",
+    "to": "i_large"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "i_large",
+    "port": "yes",
+    "to": "i_ask"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "i_large",
+    "port": "else",
+    "to": "i_pay"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "i_ask",
+    "port": "yes",
+    "to": "i_pay"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "i_pay",
+    "port": "next",
+    "to": "i_done"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "i_done",
+    "port": "next",
+    "to": "i_end"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "i_ask",
+    "port": "no",
+    "to": "i_refuse"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "i_refuse",
+    "port": "next",
+    "to": "i_done"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "i_ask",
+    "port": "else",
+    "to": "i_late"
+   }
+  },
+  "routines": {
+   "drop": {
+    "order": 0,
+    "on": true,
+    "name": "Drop an invoice",
+    "when": "form",
+    "flow": "enter",
+    "open": false,
+    "reply": false,
+    "atOnce": 5,
+    "title": {
+     "en": "Drop an invoice"
+    },
+    "button": {
+     "en": "Read it"
+    },
+    "done": {
+     "en": "Thank you. It is being read, and will be in the table in a minute."
+    },
+    "sample": {
+     "body": {
+      "file": "asset:sampleinvoice"
+     }
+    }
+   },
+   "folder": {
+    "order": 1,
+    "on": false,
+    "name": "New files in a folder",
+    "when": "folder",
+    "flow": "enter",
+    "source": "/home/museum/invoices",
+    "only": "*.pdf",
+    "every": 15,
+    "values": [
+     {
+      "var": "file",
+      "value": "{{event.file.path}}"
+     }
+    ],
+    "sample": {
+     "file": {
+      "path": "asset:sampleinvoice",
+      "name": "invoice.pdf"
+     }
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "enter",
+    "x": 0,
+    "y": -280,
+    "w": 600,
+    "h": 250,
+    "text": "### Invoice reader\n**Try it:** open Automate, “Drop an invoice”, and press “Run it now”. It reads a sample PDF of an invented company. The amount is above 50,000, so it waits: agree or refuse in the run or in the Inbox. Then look at the table Invoices.\n\n**For real:** publish it and use the form, or switch on “New files in a folder” and allow that folder under Settings, Safety.\n\n**What to look at:** the model fills in fields with set kinds, so a date is a date and a total is a number. Check every entry that matters: models misread things.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "A large invoice waits for someone to agree",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "step",
+        "value": "i_ask"
+       }
+      ]
+     },
+     {
+      "choose": "Pay it",
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"state\":\"to pay\""
+       },
+       {
+        "kind": "result",
+        "value": "64900"
+       }
+      ]
+     }
+    ],
+    "routine": "drop",
+    "empty": [
+     "invoices"
+    ],
+    "replies": {
+     "model": [
+      "{\"sender\": \"Kaveri Display Works\", \"number\": \"KDW-2026-0417\", \"date\": \"2026-12-14\", \"due\": \"2027-01-13\", \"total\": 64900, \"what\": \"Backlit panels and showcases\"}"
+     ]
+    }
+   },
+   "t2": {
+    "name": "A small one is entered at once",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "\"total\":900"
+       }
+      ]
+     }
+    ],
+    "routine": "folder",
+    "empty": [
+     "invoices"
+    ],
+    "replies": {
+     "model": [
+      "{\"sender\": \"Kaveri Display Works\", \"number\": \"KDW-2026-0417\", \"date\": \"2026-12-14\", \"due\": \"2027-01-13\", \"total\": 900, \"what\": \"Backlit panels and showcases\"}"
+     ]
+    }
+   }
+  }
+ },
+ "assets": {
+  "sampleinvoice": {
+   "mime": "application/pdf",
+   "data": "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKFNhbXBsZSBpbnZvaWNlKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA5MDUKPj4Kc3RyZWFtCkdhdFVyOk5QI0YmQjQqY01UOjh0VEVfTiVRPVRrMFFwOmd1cSVxWWcjOzFtKDBcWTFNUFYhRjNEbmtCP2AlaFhnTjspPSFRaTY3JVlMUk0mMyZwLWsvOE8waEpfc2NIOD4sX1pQIl9WRipOLWwvNlg1L0kwZVM6SC44SmI0Uk5rT2BBUWJVdVc6QllCZyJZKGRtQ0hTNyMoMTE+Yk8sW29eSlIsLC01LGw6LDBtTEtKTFsoPCxrMDRLRDsyVVxgTDVXVT8iZmUuRTd0SS9sakE0Tj8vUEFOcjdINlJeVUhEWiVFYlIpKSpgTHRub0pPSDhlL0ReRDhmJGxSLENUXzkuRV45X1YqWy5oanFHP11pYlldVkBHbF0uc0VDLlNiW11vOGRqUC4oVWgiR2dqZGEjcjxgNDFyVFRhLjY5akxuZEtTP0gvZ288KiJNNyhMJHBrU0I+TT8+Q042N0hCOSUvWGtoQC9QQFpGQ19lOFctSDFpM2kqZ0Jub1I9JUQyJmZOUVBjaWlMW1pdWjVcSS84VnI6azVoInNdMDpoZDRgPSkhIUNLRUpFYkdQJG1gcitVWldsaChGQ1lQLFZnQkg0KEBvM1EvOVRrZTc1NGxpIihRTkJpVW1yYHFjPS0wRzx1dWVYQT9NO3NQaWVwLkhGLDIzcTFCRU1eM1pXMThlX3I8ZFNtNmFxN1hEO0ZQTT1EPzwvXTpDTVMpdD0oNWdUWF0/ISxVO2ZEPy07WWUyMShrbE5CZWBDL08vNUIiKSdzO3VhXUZAQGBxZSNkLzdVLlU0ZjlVWk1EKWkrL2gub2JYREVbN1EwPlskXCdmQDZoZCJnLkM8RmA9aFNqYEVmWG1ORihEXSlYKFhrcVEmK0FOWGBfLiwibzNZby1fVWJJTDQ1MkRRRVxXc3RnRDNgOztWUTY2LGdaLlNbJmBHZ20saUVpTHUhRWgtLmJoZjhuIjZRbF5bLzo3Oy46UFE4XyIpV01QPXBcUm5HXSQ4Uk1KSCQqR1AoVUhWaW1ARFlxPElWIVc0ODIrYj1bSmxBKlNnZFNkNTxuRVtiazU3b191R3FEWytiXyhFKlZVRzhlRlpmNF0lSWwiSyRURzVUaFViXmUlWzdgU2QkPWJObWAobilMTVphWFUxXjo7PWdAL0w1OnAjR20yXV5CQnUzLzFtWHI4bV8wX2FrWGRyIVN1SVJLM34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4NTkgMDAwMDAgbiAKMDAwMDAwMDkxOCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw4Mzc5NzEzYzI4MjBiY2UzZjJlMWZlNDFkMDc0ZjFiOT48ODM3OTcxM2MyODIwYmNlM2YyZTFmZTQxZDA3NGYxYjk+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE5MTMKJSVFT0YK"
+  }
+ },
+ "tables": [
+  {
+   "id": "invoices",
+   "name": "Invoices",
+   "columns": [
+    {
+     "name": "sender",
+     "kind": "text"
+    },
+    {
+     "name": "number",
+     "kind": "text"
+    },
+    {
+     "name": "date",
+     "kind": "date"
+    },
+    {
+     "name": "due",
+     "kind": "date"
+    },
+    {
+     "name": "total",
+     "kind": "number"
+    },
+    {
+     "name": "what",
+     "kind": "text"
+    },
+    {
+     "name": "state",
+     "kind": "text"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

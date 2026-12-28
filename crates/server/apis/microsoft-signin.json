@@ -1,0 +1,49 @@
+{
+  "id": "microsoft-signin",
+  "kind": "signin",
+  "name": "Microsoft 365",
+  "about": "Works in the name of the person who signs in: Outlook, calendar, OneDrive and Excel, Teams and SharePoint. Register an application in the Microsoft Entra admin center, with the address below as a redirect address of the kind \"Web\", and add a client secret.",
+  "docs": "https://learn.microsoft.com/entra/identity-platform/v2-oauth2-auth-code-flow",
+  "fields": [
+    { "key": "client", "label": "Application (client) ID", "required": true },
+    { "key": "secret", "label": "Client secret", "secret": true, "required": true, "hint": "Its value, not its ID" },
+    { "key": "tenant", "label": "Directory (tenant) ID", "value": "common", "hint": "\"common\" lets any Microsoft account sign in" },
+    {
+      "key": "scopes", "label": "What bots may do", "required": true, "value": "offline_access User.Read Files.ReadWrite",
+      "parts": [
+        ["offline_access", "Stay signed in"],
+        ["User.Read", "Know who signed in"],
+        ["Files.ReadWrite", "Read and change files, Excel among them"],
+        ["Sites.ReadWrite.All", "Read and change SharePoint sites and lists"],
+        ["Mail.Send", "Send emails"],
+        ["Mail.Read", "Read emails"],
+        ["Calendars.ReadWrite", "Read and change calendars"],
+        ["ChannelMessage.Send", "Write in Teams channels"],
+        ["Tasks.ReadWrite", "Read and change tasks"]
+      ],
+      "hint": "For a mail server connection (IMAP and SMTP), write only these instead: offline_access https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send"
+    }
+  ],
+  "calls": {
+    "open": {
+      "method": "GET",
+      "url": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/authorize",
+      "body": {
+        "client_id": "{{client}}", "redirect_uri": "{{back}}", "response_type": "code", "response_mode": "query", "scope": "{{scopes}}", "state": "{{state}}",
+        "code_challenge": "{{challenge}}", "code_challenge_method": "S256"
+      }
+    },
+    "token": {
+      "url": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/token",
+      "encode": "form",
+      "body": { "grant_type": "authorization_code", "code": "{{code}}", "redirect_uri": "{{back}}", "client_id": "{{client}}", "client_secret": "{{secret}}", "code_verifier": "{{verifier}}", "scope": "{{scopes}}" },
+      "read": { "token": "response.access_token", "refresh": "response.refresh_token", "seconds": "response.expires_in", "scopes": "response.scope" }
+    },
+    "refresh": {
+      "url": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/token",
+      "encode": "form",
+      "body": { "grant_type": "refresh_token", "refresh_token": "{{refresh}}", "client_id": "{{client}}", "client_secret": "{{secret}}", "scope": "{{scopes}}" },
+      "read": { "token": "response.access_token", "refresh": "response.refresh_token", "seconds": "response.expires_in", "scopes": "response.scope" }
+    }
+  }
+}

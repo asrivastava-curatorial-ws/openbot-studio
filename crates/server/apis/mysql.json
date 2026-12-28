@@ -1,0 +1,13 @@
+{
+  "id": "mysql", "kind": "database", "speaks": "mysql", "name": "MySQL or MariaDB",
+  "about": "The databases behind WordPress, Moodle and many others.", "docs": "https://mariadb.com/kb/en/connecting-to-mariadb/",
+  "fields": [
+    { "key": "host", "label": "Server", "value": "localhost", "required": true },
+    { "key": "port", "label": "Port", "value": "3306" },
+    { "key": "database", "label": "Database", "required": true },
+    { "key": "user", "label": "User", "required": true },
+    { "key": "password", "label": "Password", "secret": true },
+    { "key": "tls", "label": "Encryption", "value": "off", "options": ["require", "off"] },
+    { "key": "readOnly", "label": "Only read", "value": "yes", "options": ["yes", "no"], "hint": "Yes refuses everything that changes data" }
+  ]
+}

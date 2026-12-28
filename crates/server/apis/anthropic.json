@@ -1,0 +1,50 @@
+{
+  "id": "anthropic", "kind": "chat", "name": "Anthropic Claude",
+  "about": "Claude models from Anthropic. What visitors write leaves this computer.", "docs": "https://docs.claude.com/en/api/messages",
+  "fields": [
+    { "key": "key", "label": "API key", "secret": true, "required": true },
+    { "key": "model", "label": "Model", "pick": "models", "required": true },
+    { "key": "sampling", "label": "Send the temperature", "value": "no", "options": ["no", "yes"], "hint": "The newest models refuse it" },
+    { "key": "version", "label": "API version", "value": "2023-06-01" },
+    { "key": "url", "label": "Address", "value": "https://api.anthropic.com" }
+  ],
+  "calls": {
+    "models": { "method": "GET", "url": "{{url}}/v1/models?limit=100", "timeout": 10, "headers": { "x-api-key": "{{key}}", "anthropic-version": "{{version}}" }, "read": { "list": "each(response, \"data.*.id\")" } },
+    "chat": {
+      "url": "{{url}}/v1/messages", "timeout": 300, "stream": "sse", "headers": { "x-api-key": "{{key}}", "anthropic-version": "{{version}}" },
+      "body": {
+        "model": "{{model}}", "stream": true, "max_tokens": "=maxTokens", "system": "=if(system, system, null)",
+        "temperature": { "$if": "sampling == \"yes\"", "$then": "=temperature" },
+        "messages": {
+          "$each": "turns",
+          "$do": {
+            "role": "=if(it.role == \"assistant\", \"assistant\", \"user\")",
+            "content": {
+              "$if": "it.role == \"tools\"",
+              "$then": { "$each": "it.results", "$do": { "type": "tool_result", "tool_use_id": "=it.call", "content": "=it.text", "is_error": "=if(it.failed, true, null)" } },
+              "$else": {
+                "$flat": [
+                  "=it.keep",
+                  { "$each": "it.pictures", "$do": { "type": "image", "source": { "type": "base64", "media_type": "=it.mime", "data": "=it.data" } } },
+                  { "$if": "it.text", "$then": { "type": "text", "text": "=it.text" } },
+                  { "$each": "it.calls", "$do": { "type": "tool_use", "id": "=it.id", "name": "=it.name", "input": "=it.input" } }
+                ]
+              }
+            }
+          }
+        },
+        "tools": { "$if": "tools", "$then": { "$each": "tools", "$do": { "name": "=it.name", "description": "=it.about", "input_schema": "=it.schema" } } },
+        "tool_choice": { "$if": "tools", "$then": { "type": "=if(answer, \"none\", \"auto\")" } }
+      },
+      "read": {
+        "delta": "if(chunk.delta.type == \"text_delta\", chunk.delta.text, null)",
+        "error": "if(chunk.type == \"error\", chunk.error.message, null)",
+        "keep": "if(chunk.content_block.type in [\"thinking\", \"redacted_thinking\"], chunk.content_block, if(chunk.delta.type in [\"thinking_delta\", \"signature_delta\"], omit(chunk.delta, \"type\"), null))",
+        "keepAt": "chunk.index",
+        "calls": "if(chunk.content_block.type == \"tool_use\", [chunk.content_block], if(chunk.delta.type == \"input_json_delta\", [chunk.delta], null))",
+        "callAt": "chunk.index", "callId": "it.id", "callName": "it.name", "callInput": "it.partial_json",
+        "cut": "chunk.delta.stop_reason == \"max_tokens\"", "tokensIn": "chunk.message.usage.input_tokens", "tokensOut": "chunk.usage.output_tokens"
+      }
+    }
+  }
+}

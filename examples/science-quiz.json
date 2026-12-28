@@ -1,0 +1,681 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "chat",
+  "name": "Science quiz",
+  "about": "Five questions, mixed anew for everyone, with a score. In four languages.",
+  "needs": [],
+  "open": "flow"
+ },
+ "bot": {
+  "format": "openbot/1",
+  "id": "",
+  "name": "Science quiz",
+  "description": "Five questions from a table, mixed anew for every visitor, with a score at the end.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "autoLanguage": true,
+  "look": {
+   "title": {
+    "en": "Science quiz",
+    "hi": "विज्ञान प्रश्नोत्तरी",
+    "kn": "ವಿಜ್ಞಾನ ರಸಪ್ರಶ್ನೆ",
+    "as": "বিজ্ঞান কুইজ"
+   },
+   "subtitle": {
+    "en": "Five questions, a new mix every time",
+    "hi": "पाँच सवाल, हर बार नए",
+    "kn": "ಐದು ಪ್ರಶ್ನೆಗಳು, ಪ್ರತಿ ಬಾರಿ ಹೊಸವು",
+    "as": "পাঁচটা প্ৰশ্ন, প্ৰতিবাৰে নতুন"
+   },
+   "avatar": "🧪",
+   "accent": "#238636",
+   "theme": "dark"
+  },
+  "kiosk": {
+   "idleSeconds": 60,
+   "hideTyping": true,
+   "handsFree": false,
+   "textScale": 1.2
+  },
+  "flows": {},
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": -60,
+    "y": 260,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "Greeting",
+    "x": 260,
+    "y": 240,
+    "data": {
+     "texts": [
+      {
+       "en": "Ready for five questions about science?",
+       "hi": "विज्ञान के पाँच सवालों के लिए तैयार हैं?",
+       "kn": "ವಿಜ್ಞಾನದ ಐದು ಪ್ರಶ್ನೆಗಳಿಗೆ ಸಿದ್ಧರಿದ್ದೀರಾ?",
+       "as": "বিজ্ঞানৰ পাঁচটা প্ৰশ্নৰ বাবে সাজুনে?"
+      }
+     ]
+    }
+   },
+   "zero": {
+    "id": "zero",
+    "type": "set",
+    "title": "Start at nothing",
+    "x": 540,
+    "y": 240,
+    "data": {
+     "items": [
+      {
+       "var": "score",
+       "value": "=0"
+      }
+     ]
+    }
+   },
+   "find": {
+    "id": "find",
+    "type": "table",
+    "title": "Get the questions",
+    "x": 820,
+    "y": 240,
+    "data": {
+     "table": "questions",
+     "op": "find",
+     "filters": [
+      {
+       "column": "language",
+       "is": "is",
+       "value": "{{lang}}"
+      }
+     ],
+     "values": [],
+     "sort": "",
+     "descending": false,
+     "top": 50,
+     "var": "questions"
+    }
+   },
+   "mix": {
+    "id": "mix",
+    "type": "code",
+    "title": "Mix them, and take five",
+    "x": 1100,
+    "y": 240,
+    "data": {
+     "code": "// Every visitor gets other questions, in another order.\nfor (let i = vars.questions.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [vars.questions[i], vars.questions[j]] = [vars.questions[j], vars.questions[i]];\n}\nvars.questions = vars.questions.slice(0, 5).map((q) => ({\n  ...q,\n  answers: [q.right, q.wrong1, q.wrong2].sort(() => Math.random() - 0.5),\n}));",
+     "save": [],
+     "timeout": 5
+    }
+   },
+   "each": {
+    "id": "each",
+    "type": "loop",
+    "title": "One after another",
+    "x": 1380,
+    "y": 240,
+    "data": {
+     "list": "questions",
+     "item": "q",
+     "index": "number"
+    }
+   },
+   "ask": {
+    "id": "ask",
+    "type": "question",
+    "title": "Ask",
+    "x": 1660,
+    "y": 120,
+    "data": {
+     "text": {
+      "en": "**{{number}}.** {{q.question}}",
+      "hi": "**{{number}}.** {{q.question}}",
+      "kn": "**{{number}}.** {{q.question}}",
+      "as": "**{{number}}.** {{q.question}}"
+     },
+     "expect": "choice",
+     "var": "answer",
+     "choices": [],
+     "list": "q.answers",
+     "listLabel": "",
+     "listValue": "",
+     "listNote": "",
+     "listImage": "",
+     "show": "list",
+     "retry": {},
+     "maxRetries": 1
+    }
+   },
+   "right": {
+    "id": "right",
+    "type": "condition",
+    "title": "Right?",
+    "x": 1940,
+    "y": 120,
+    "data": {
+     "branches": [
+      {
+       "id": "yes",
+       "label": "Right",
+       "expr": "answer == q.right"
+      }
+     ]
+    }
+   },
+   "plus": {
+    "id": "plus",
+    "type": "set",
+    "title": "One point",
+    "x": 2220,
+    "y": 40,
+    "data": {
+     "items": [
+      {
+       "var": "score",
+       "value": "=score + 1"
+      }
+     ]
+    }
+   },
+   "well": {
+    "id": "well",
+    "type": "message",
+    "title": "Right",
+    "x": 2500,
+    "y": 40,
+    "data": {
+     "texts": [
+      {
+       "en": "Right! {{q.why}}",
+       "hi": "सही! {{q.why}}",
+       "kn": "ಸರಿ! {{q.why}}",
+       "as": "শুদ্ধ! {{q.why}}"
+      },
+      {
+       "en": "Exactly. {{q.why}}",
+       "hi": "बिल्कुल सही। {{q.why}}",
+       "kn": "ನಿಖರವಾಗಿದೆ. {{q.why}}",
+       "as": "একদম শুদ্ধ। {{q.why}}"
+      }
+     ]
+    }
+   },
+   "wrong": {
+    "id": "wrong",
+    "type": "message",
+    "title": "Wrong",
+    "x": 2220,
+    "y": 220,
+    "data": {
+     "texts": [
+      {
+       "en": "Not quite. The right answer: {{q.right}}. {{q.why}}",
+       "hi": "नहीं, सही उत्तर है: {{q.right}}। {{q.why}}",
+       "kn": "ಇಲ್ಲ, ಸರಿಯಾದ ಉತ್ತರ: {{q.right}}. {{q.why}}",
+       "as": "নহয়, শুদ্ধ উত্তৰ: {{q.right}}। {{q.why}}"
+      }
+     ]
+    }
+   },
+   "result": {
+    "id": "result",
+    "type": "message",
+    "title": "The score",
+    "x": 1660,
+    "y": 420,
+    "data": {
+     "texts": [
+      {
+       "en": "You got {{score}} out of {{len(questions)}}!",
+       "hi": "आपने {{len(questions)}} में से {{score}} सही बताए!",
+       "kn": "ನೀವು {{len(questions)}} ರಲ್ಲಿ {{score}} ಸರಿಯಾಗಿ ಹೇಳಿದಿರಿ!",
+       "as": "আপুনি {{len(questions)}}টাৰ ভিতৰত {{score}}টা শুদ্ধকৈ ক’লে!"
+      }
+     ]
+    }
+   },
+   "done": {
+    "id": "done",
+    "type": "track",
+    "title": "Count it",
+    "x": 1940,
+    "y": 420,
+    "data": {
+     "name": "Quiz finished",
+     "values": [
+      {
+       "var": "score",
+       "value": "=score"
+      }
+     ]
+    }
+   },
+   "more": {
+    "id": "more",
+    "type": "question",
+    "title": "Another round?",
+    "x": 2220,
+    "y": 420,
+    "data": {
+     "text": {
+      "en": "Another round?",
+      "hi": "एक और बार खेलें?",
+      "kn": "ಇನ್ನೊಂದು ಸುತ್ತು ಆಡೋಣವೇ?",
+      "as": "আৰু এবাৰ খেলিবনে?"
+     },
+     "expect": "yesno",
+     "var": "",
+     "choices": [],
+     "retry": {},
+     "maxRetries": 1
+    }
+   },
+   "bye": {
+    "id": "bye",
+    "type": "end",
+    "title": "",
+    "x": 2500,
+    "y": 420,
+    "data": {
+     "text": {
+      "en": "Thank you for playing. Have fun in the galleries!",
+      "hi": "खेलने के लिए धन्यवाद। दीर्घाओं का आनंद लीजिए!",
+      "kn": "ಆಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಗ್ಯಾಲರಿಗಳನ್ನು ಆನಂದಿಸಿ!",
+      "as": "খেলাৰ বাবে ধন্যবাদ। গেলেৰীবোৰ উপভোগ কৰক!"
+     }
+    }
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "hello",
+    "port": "next",
+    "to": "zero"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "zero",
+    "port": "next",
+    "to": "find"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "find",
+    "port": "next",
+    "to": "mix"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "find",
+    "port": "else",
+    "to": "bye"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "mix",
+    "port": "next",
+    "to": "each"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "mix",
+    "port": "else",
+    "to": "each"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "each",
+    "port": "each",
+    "to": "ask"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "each",
+    "port": "next",
+    "to": "result"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "ask",
+    "port": "next",
+    "to": "right"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "ask",
+    "port": "else",
+    "to": "wrong"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "right",
+    "port": "yes",
+    "to": "plus"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "right",
+    "port": "else",
+    "to": "wrong"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "plus",
+    "port": "next",
+    "to": "well"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "result",
+    "port": "next",
+    "to": "done"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "done",
+    "port": "next",
+    "to": "more"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "more",
+    "port": "yes",
+    "to": "zero"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "more",
+    "port": "no",
+    "to": "bye"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "more",
+    "port": "else",
+    "to": "bye"
+   }
+  },
+  "tests": {
+   "t_run": {
+    "name": "The first question comes",
+    "lang": "",
+    "vars": {},
+    "replies": {},
+    "steps": [
+     {
+      "say": "",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "five questions",
+        "var": ""
+       },
+       {
+        "kind": "step",
+        "value": "ask",
+        "var": ""
+       }
+      ]
+     },
+     {
+      "say": "2",
+      "choose": "",
+      "expect": [
+       {
+        "kind": "step",
+        "value": "right",
+        "var": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "questions",
+   "name": "Questions",
+   "columns": [
+    {
+     "name": "language",
+     "kind": "text"
+    },
+    {
+     "name": "question",
+     "kind": "text"
+    },
+    {
+     "name": "right",
+     "kind": "text"
+    },
+    {
+     "name": "wrong1",
+     "kind": "text"
+    },
+    {
+     "name": "wrong2",
+     "kind": "text"
+    },
+    {
+     "name": "why",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "language": "en",
+     "question": "Which planet is the largest in our solar system?",
+     "right": "Jupiter",
+     "wrong1": "Saturn",
+     "wrong2": "Neptune",
+     "why": "More than 1,300 Earths would fit inside it."
+    },
+    {
+     "language": "hi",
+     "question": "हमारे सौर मंडल का सबसे बड़ा ग्रह कौन सा है?",
+     "right": "बृहस्पति",
+     "wrong1": "शनि",
+     "wrong2": "वरुण",
+     "why": "इसमें 1,300 से ज़्यादा पृथ्वियाँ समा सकती हैं।"
+    },
+    {
+     "language": "kn",
+     "question": "ನಮ್ಮ ಸೌರವ್ಯೂಹದ ಅತಿ ದೊಡ್ಡ ಗ್ರಹ ಯಾವುದು?",
+     "right": "ಗುರು",
+     "wrong1": "ಶನಿ",
+     "wrong2": "ನೆಪ್ಚೂನ್",
+     "why": "ಅದರೊಳಗೆ 1,300 ಕ್ಕೂ ಹೆಚ್ಚು ಭೂಮಿಗಳು ಹಿಡಿಸುತ್ತವೆ."
+    },
+    {
+     "language": "as",
+     "question": "আমাৰ সৌৰজগতৰ আটাইতকৈ ডাঙৰ গ্ৰহ কোনটো?",
+     "right": "বৃহস্পতি",
+     "wrong1": "শনি",
+     "wrong2": "নেপচুন",
+     "why": "ইয়াৰ ভিতৰত 1,300 তকৈ অধিক পৃথিৱী সোমাব পাৰে।"
+    },
+    {
+     "language": "en",
+     "question": "What do plants take from the air to make their food?",
+     "right": "Carbon dioxide",
+     "wrong1": "Oxygen",
+     "wrong2": "Nitrogen",
+     "why": "With water and sunlight they turn it into sugar."
+    },
+    {
+     "language": "hi",
+     "question": "पौधे अपना भोजन बनाने के लिए हवा से क्या लेते हैं?",
+     "right": "कार्बन डाइऑक्साइड",
+     "wrong1": "ऑक्सीजन",
+     "wrong2": "नाइट्रोजन",
+     "why": "पानी और धूप की मदद से वे उससे शर्करा बनाते हैं।"
+    },
+    {
+     "language": "kn",
+     "question": "ಸಸ್ಯಗಳು ಆಹಾರ ತಯಾರಿಸಲು ಗಾಳಿಯಿಂದ ಏನನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ?",
+     "right": "ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್",
+     "wrong1": "ಆಮ್ಲಜನಕ",
+     "wrong2": "ಸಾರಜನಕ",
+     "why": "ನೀರು ಮತ್ತು ಬಿಸಿಲಿನ ಸಹಾಯದಿಂದ ಅದನ್ನು ಸಕ್ಕರೆಯಾಗಿ ಮಾಡುತ್ತವೆ."
+    },
+    {
+     "language": "as",
+     "question": "উদ্ভিদে খাদ্য প্ৰস্তুত কৰিবলৈ বায়ুৰ পৰা কি লয়?",
+     "right": "কাৰ্বন ডাইঅক্সাইড",
+     "wrong1": "অক্সিজেন",
+     "wrong2": "নাইট্ৰজেন",
+     "why": "পানী আৰু ৰ’দৰ সহায়ত ইয়াৰ পৰা শৰ্কৰা তৈয়াৰ কৰে।"
+    },
+    {
+     "language": "en",
+     "question": "What is faster?",
+     "right": "Light",
+     "wrong1": "Sound",
+     "wrong2": "A rocket",
+     "why": "Light needs a little over a second to the Moon; a rocket needs days."
+    },
+    {
+     "language": "hi",
+     "question": "सबसे तेज़ क्या है?",
+     "right": "प्रकाश",
+     "wrong1": "ध्वनि",
+     "wrong2": "रॉकेट",
+     "why": "प्रकाश एक सेकंड से थोड़े अधिक समय में चाँद तक पहुँचता है, रॉकेट को कई दिन लगते हैं।"
+    },
+    {
+     "language": "kn",
+     "question": "ಯಾವುದು ವೇಗವಾಗಿ ಚಲಿಸುತ್ತದೆ?",
+     "right": "ಬೆಳಕು",
+     "wrong1": "ಶಬ್ದ",
+     "wrong2": "ರಾಕೆಟ್",
+     "why": "ಬೆಳಕು ಚಂದ್ರನನ್ನು ತಲುಪಲು ಒಂದು ಸೆಕೆಂಡಿಗಿಂತ ಸ್ವಲ್ಪ ಹೆಚ್ಚು ಸಾಕು, ರಾಕೆಟ್‌ಗೆ ದಿನಗಳೇ ಬೇಕು."
+    },
+    {
+     "language": "as",
+     "question": "কোনটো আটাইতকৈ দ্ৰুত?",
+     "right": "পোহৰ",
+     "wrong1": "শব্দ",
+     "wrong2": "ৰকেট",
+     "why": "পোহৰে এক ছেকেণ্ডতকৈ অলপ বেছি সময়ত চন্দ্ৰ পায়, ৰকেটক কেইবাদিনো লাগে।"
+    },
+    {
+     "language": "en",
+     "question": "Which part of the body uses the most energy when you rest?",
+     "right": "The brain and the liver",
+     "wrong1": "The bones",
+     "wrong2": "The hair",
+     "why": "Together they use almost half of it."
+    },
+    {
+     "language": "hi",
+     "question": "आराम करते समय शरीर का कौन सा भाग सबसे अधिक ऊर्जा लेता है?",
+     "right": "मस्तिष्क और यकृत",
+     "wrong1": "हड्डियाँ",
+     "wrong2": "बाल",
+     "why": "दोनों मिलकर लगभग आधी ऊर्जा लेते हैं।"
+    },
+    {
+     "language": "kn",
+     "question": "ವಿಶ್ರಾಂತಿಯಲ್ಲಿದ್ದಾಗ ದೇಹದ ಯಾವ ಭಾಗ ಹೆಚ್ಚು ಶಕ್ತಿ ಬಳಸುತ್ತದೆ?",
+     "right": "ಮೆದುಳು ಮತ್ತು ಯಕೃತ್ತು",
+     "wrong1": "ಮೂಳೆಗಳು",
+     "wrong2": "ಕೂದಲು",
+     "why": "ಅವೆರಡೂ ಸೇರಿ ಸುಮಾರು ಅರ್ಧದಷ್ಟು ಬಳಸುತ್ತವೆ."
+    },
+    {
+     "language": "as",
+     "question": "জিৰণি লোৱাৰ সময়ত শৰীৰৰ কোনটো অংশই আটাইতকৈ বেছি শক্তি ব্যৱহাৰ কৰে?",
+     "right": "মগজু আৰু যকৃৎ",
+     "wrong1": "হাড়",
+     "wrong2": "চুলি",
+     "why": "দুয়োটাই মিলি প্ৰায় আধা শক্তি ব্যৱহাৰ কৰে।"
+    },
+    {
+     "language": "en",
+     "question": "What happens to water when it freezes?",
+     "right": "It takes up more room",
+     "wrong1": "It gets heavier",
+     "wrong2": "It takes up less room",
+     "why": "That is why ice floats, and why full bottles burst in the freezer."
+    },
+    {
+     "language": "hi",
+     "question": "जमने पर पानी को क्या होता है?",
+     "right": "वह ज़्यादा जगह लेता है",
+     "wrong1": "वह भारी हो जाता है",
+     "wrong2": "वह कम जगह लेता है",
+     "why": "इसीलिए बर्फ़ तैरती है, और भरी बोतलें फ़्रीज़र में फट जाती हैं।"
+    },
+    {
+     "language": "kn",
+     "question": "ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿದಾಗ ಏನಾಗುತ್ತದೆ?",
+     "right": "ಹೆಚ್ಚು ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ",
+     "wrong1": "ಹೆಚ್ಚು ಭಾರವಾಗುತ್ತದೆ",
+     "wrong2": "ಕಡಿಮೆ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ",
+     "why": "ಅದಕ್ಕೇ ಮಂಜುಗಡ್ಡೆ ತೇಲುತ್ತದೆ, ತುಂಬಿದ ಬಾಟಲಿಗಳು ಫ್ರೀಜರ್‌ನಲ್ಲಿ ಒಡೆಯುತ್ತವೆ."
+    },
+    {
+     "language": "as",
+     "question": "পানী গোট মাৰিলে কি হয়?",
+     "right": "ই বেছি ঠাই লয়",
+     "wrong1": "ই গধুৰ হয়",
+     "wrong2": "ই কম ঠাই লয়",
+     "why": "সেইবাবেই বৰফ ওপঙে, আৰু ভৰি থকা বটল ফ্ৰীজাৰত ফাটে।"
+    },
+    {
+     "language": "en",
+     "question": "Which metal is liquid at room temperature?",
+     "right": "Mercury",
+     "wrong1": "Iron",
+     "wrong2": "Copper",
+     "why": "It was used in thermometers for almost three hundred years."
+    },
+    {
+     "language": "hi",
+     "question": "कौन सी धातु कमरे के तापमान पर द्रव होती है?",
+     "right": "पारा",
+     "wrong1": "लोहा",
+     "wrong2": "ताँबा",
+     "why": "लगभग तीन सौ साल तक इसका उपयोग थर्मामीटर में हुआ।"
+    },
+    {
+     "language": "kn",
+     "question": "ಕೋಣೆಯ ಉಷ್ಣತೆಯಲ್ಲಿ ದ್ರವವಾಗಿರುವ ಲೋಹ ಯಾವುದು?",
+     "right": "ಪಾದರಸ",
+     "wrong1": "ಕಬ್ಬಿಣ",
+     "wrong2": "ತಾಮ್ರ",
+     "why": "ಸುಮಾರು ಮುನ್ನೂರು ವರ್ಷ ಅದನ್ನು ಉಷ್ಣಮಾಪಕಗಳಲ್ಲಿ ಬಳಸಲಾಯಿತು."
+    },
+    {
+     "language": "as",
+     "question": "কোঠাৰ উষ্ণতাত কোনটো ধাতু তৰল হৈ থাকে?",
+     "right": "পাৰা",
+     "wrong1": "লো",
+     "wrong2": "তাম",
+     "why": "প্ৰায় তিনিশ বছৰ ধৰি ইয়াক থাৰ্মমিটাৰত ব্যৱহাৰ কৰা হৈছিল।"
+    }
+   ]
+  }
+ ]
+}

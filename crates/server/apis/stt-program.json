@@ -1,0 +1,6 @@
+{
+  "id": "stt-program", "kind": "stt", "name": "Any speech-to-text program",
+  "about": "Runs a program on this computer. {{input}} is a 16 kHz WAV file; the program prints the text.", "docs": "",
+  "fields": [{ "key": "model", "label": "Model or setting", "hint": "Available as {{model}}" }],
+  "run": ["whisper-cli", "-m", "{{model}}", "-l", "{{lang}}", "-nt", "-np", "-f", "{{input}}"]
+}

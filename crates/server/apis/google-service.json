@@ -1,0 +1,36 @@
+{
+  "id": "google-service",
+  "kind": "signin",
+  "name": "Google, without a person",
+  "about": "For work that goes on by itself. A service account has an email address of its own: share a spreadsheet, a calendar or a folder with it, and nobody has to sign in. Make one in the Google Cloud console under IAM and admin, Service accounts, and add a JSON key to it.",
+  "docs": "https://developers.google.com/identity/protocols/oauth2/service-account",
+  "fields": [
+    { "key": "file", "label": "Key file", "secret": true, "required": true, "hint": "Everything in the JSON file that Google gave you" },
+    {
+      "key": "scopes", "label": "What bots may do", "required": true, "value": "https://www.googleapis.com/auth/spreadsheets",
+      "parts": [
+        ["https://www.googleapis.com/auth/spreadsheets", "Read and change spreadsheets"],
+        ["https://www.googleapis.com/auth/calendar.events", "Read and change events in calendars"],
+        ["https://www.googleapis.com/auth/drive.readonly", "Find and read files in Drive"],
+        ["https://www.googleapis.com/auth/drive", "Read and change files in Drive"]
+      ]
+    },
+    { "key": "person", "label": "In the name of", "hint": "Only for Google Workspace, when an administrator allows the account to act for colleagues: an email address" }
+  ],
+  "calls": {
+    "token": {
+      "url": "https://oauth2.googleapis.com/token",
+      "encode": "form",
+      "assert": {
+        "key": "{{read_json(file).private_key}}",
+        "id": "{{read_json(file).private_key_id}}",
+        "claims": {
+          "iss": "=read_json(file).client_email", "sub": "=if(person, person, null)", "scope": "{{scopes}}", "aud": "https://oauth2.googleapis.com/token",
+          "iat": "=unix()", "exp": "=unix() + 3600"
+        }
+      },
+      "body": { "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": "{{assertion}}" },
+      "read": { "token": "response.access_token", "seconds": "response.expires_in" }
+    }
+  }
+}

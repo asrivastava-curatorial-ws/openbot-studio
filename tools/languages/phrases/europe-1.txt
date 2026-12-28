@@ -1,0 +1,484 @@
+== es Spanish
+Lo siento, no lo he entendido. Inténtelo de nuevo.
+Dígame un número, por favor.
+Indique una dirección de correo válida.
+Indique un número de teléfono válido.
+Elija una de estas opciones.
+Responda sí o no.
+Sí
+No
+Ahora mismo no puedo responder a eso.
+No he encontrado nada sobre eso.
+Le paso con una persona de nuestro equipo…
+Escriba un mensaje
+Enviar
+Toque para hablar
+Adelante…
+Un momento…
+Hablando
+No lo he oído bien. Repítalo, por favor.
+El micrófono no está disponible.
+Desactivar la voz
+Activar la voz
+Empezar de nuevo
+Idioma
+Cerrar
+Fuentes
+Toque para empezar
+Esta conversación ha terminado.
+Conexión perdida. Reconectando…
+Indique una fecha, por ejemplo 25 de diciembre.
+Indique una hora, por ejemplo 15:30.
+Envíe una imagen o un archivo.
+Omitir
+Adjuntar un archivo
+¿Le ha sido útil?
+¡Gracias!
+¿Es correcto?
+¿Qué debo cambiar?
+Guardar esta conversación
+Listo
+sí, si, claro, vale, de acuerdo, por supuesto, ok, correcto
+no, nada, ahora no, no gracias
+adiós, salir, parar, eso es todo, nada más
+el, la, los, las, un, una, de, del, en, y, o, que, qué, cuál, cuándo, dónde, cómo, cuánto, cuánta, por, para, me, mi, es, está, hay, puedo, quiero, favor
+== pt Portuguese
+Desculpe, não entendi. Tente de novo.
+Diga um número, por favor.
+Indique um endereço de e-mail válido.
+Indique um número de telefone válido.
+Escolha uma destas opções.
+Responda sim ou não.
+Sim
+Não
+Não consigo responder a isso agora.
+Não encontrei nada sobre isso.
+Vou ligá-lo a alguém da nossa equipe…
+Escreva uma mensagem
+Enviar
+Toque para falar
+Pode falar…
+Um momento…
+Falando
+Não ouvi bem. Repita, por favor.
+O microfone não está disponível.
+Desligar a voz
+Ligar a voz
+Recomeçar
+Idioma
+Fechar
+Fontes
+Toque para começar
+Esta conversa terminou.
+Conexão perdida. Reconectando…
+Diga uma data, por exemplo 25 de dezembro.
+Diga uma hora, por exemplo 15:30.
+Envie uma imagem ou um arquivo.
+Pular
+Anexar um arquivo
+Isto foi útil?
+Obrigado!
+Está correto?
+O que devo mudar?
+Guardar esta conversa
+Pronto
+sim, claro, ok, está bem, certo, com certeza
+não, agora não, não obrigado
+adeus, tchau, sair, parar, é tudo, mais nada
+o, a, os, as, um, uma, de, do, da, em, no, na, e, ou, que, qual, quando, onde, como, quanto, quanta, por, para, me, meu, minha, é, está, há, posso, quero, favor
+== fr French
+Désolé, je n'ai pas compris. Veuillez réessayer.
+Indiquez un nombre, s'il vous plaît.
+Indiquez une adresse e-mail valide.
+Indiquez un numéro de téléphone valide.
+Choisissez l'une de ces options.
+Répondez par oui ou par non.
+Oui
+Non
+Je ne peux pas répondre à cela pour le moment.
+Je n'ai rien trouvé à ce sujet.
+Je vous mets en relation avec un membre de l'équipe…
+Écrivez un message
+Envoyer
+Touchez pour parler
+Je vous écoute…
+Un instant…
+En train de parler
+Je n'ai pas bien entendu. Répétez, s'il vous plaît.
+Le microphone n'est pas disponible.
+Couper la voix
+Activer la voix
+Recommencer
+Langue
+Fermer
+Sources
+Touchez pour commencer
+Cette conversation est terminée.
+Connexion perdue. Reconnexion…
+Indiquez une date, par exemple 25 décembre.
+Indiquez une heure, par exemple 15 h 30.
+Envoyez une image ou un fichier.
+Passer
+Joindre un fichier
+Cela vous a-t-il aidé ?
+Merci !
+Est-ce correct ?
+Que dois-je changer ?
+Enregistrer cette conversation
+Terminé
+oui, ouais, d'accord, bien sûr, ok, exact
+non, pas maintenant, non merci
+au revoir, quitter, arrêter, c'est tout, rien d'autre
+le, la, les, un, une, des, de, du, au, aux, en, et, ou, où, que, qui, quoi, quel, quelle, quand, comment, combien, pourquoi, pour, je, me, mon, ma, vous, votre, est, sont, il, y, a, puis, veux, voudrais, est-ce
+== de German
+Das habe ich leider nicht verstanden. Bitte versuchen Sie es noch einmal.
+Bitte nennen Sie eine Zahl.
+Bitte geben Sie eine gültige E-Mail-Adresse an.
+Bitte geben Sie eine gültige Telefonnummer an.
+Bitte wählen Sie eine dieser Möglichkeiten.
+Bitte antworten Sie mit Ja oder Nein.
+Ja
+Nein
+Das kann ich gerade nicht beantworten.
+Dazu habe ich nichts gefunden.
+Ich verbinde Sie mit unserem Team…
+Nachricht schreiben
+Senden
+Zum Sprechen tippen
+Bitte sprechen…
+Einen Moment…
+Spricht
+Das war nicht deutlich zu hören. Bitte wiederholen Sie es.
+Das Mikrofon ist nicht verfügbar.
+Stimme ausschalten
+Stimme einschalten
+Neu beginnen
+Sprache
+Schließen
+Quellen
+Zum Starten berühren
+Dieses Gespräch ist beendet.
+Verbindung verloren. Wird wiederhergestellt…
+Bitte nennen Sie ein Datum, zum Beispiel 25. Dezember.
+Bitte nennen Sie eine Uhrzeit, zum Beispiel 15:30.
+Bitte senden Sie ein Bild oder eine Datei.
+Überspringen
+Datei anhängen
+War das hilfreich?
+Vielen Dank!
+Ist das richtig?
+Was soll ich ändern?
+Gespräch speichern
+Fertig
+ja, jawohl, klar, gerne, okay, ok, genau, richtig, stimmt
+nein, nee, nicht jetzt, nein danke
+tschüss, auf wiedersehen, ende, stopp, das ist alles, sonst nichts
+der, die, das, den, dem, ein, eine, einen, und, oder, zu, in, im, am, an, für, von, mit, ich, mir, mich, mein, sie, ihr, es, ist, sind, gibt, was, welche, wann, wo, wie, viel, warum, wer, kann, möchte, bitte
+== it Italian
+Mi dispiace, non ho capito. Riprovi, per favore.
+Mi dica un numero, per favore.
+Indichi un indirizzo e-mail valido.
+Indichi un numero di telefono valido.
+Scelga una di queste opzioni.
+Risponda sì o no.
+Sì
+No
+Al momento non posso rispondere.
+Non ho trovato nulla su questo.
+La metto in contatto con il nostro personale…
+Scrivi un messaggio
+Invia
+Tocca per parlare
+Dica pure…
+Un momento…
+Sto parlando
+Non ho sentito bene. Ripeta, per favore.
+Il microfono non è disponibile.
+Disattiva la voce
+Attiva la voce
+Ricomincia
+Lingua
+Chiudi
+Fonti
+Tocca per iniziare
+Questa conversazione è terminata.
+Connessione persa. Riconnessione…
+Indichi una data, per esempio 25 dicembre.
+Indichi un'ora, per esempio 15:30.
+Invii un'immagine o un file.
+Salta
+Allega un file
+Le è stato utile?
+Grazie!
+È corretto?
+Che cosa devo cambiare?
+Salva questa conversazione
+Fatto
+sì, si, certo, va bene, ok, d'accordo, esatto
+no, non ora, no grazie
+arrivederci, ciao, esci, basta, è tutto, nient'altro
+il, lo, la, i, gli, le, un, una, di, del, della, a, al, in, nel, e, o, che, cosa, quale, quando, dove, come, quanto, quanta, perché, chi, per, mi, mio, mia, è, sono, c'è, posso, vorrei, favore
+== nl Dutch
+Sorry, dat begreep ik niet. Probeer het nog eens.
+Noem een getal, alstublieft.
+Geef een geldig e-mailadres.
+Geef een geldig telefoonnummer.
+Kies een van deze mogelijkheden.
+Antwoord met ja of nee.
+Ja
+Nee
+Daar kan ik nu geen antwoord op geven.
+Daar heb ik niets over gevonden.
+Ik verbind u door met een medewerker…
+Typ een bericht
+Versturen
+Tik om te spreken
+Zeg het maar…
+Een moment…
+Aan het spreken
+Dat kon ik niet goed verstaan. Zeg het nog eens.
+De microfoon is niet beschikbaar.
+Stem uitzetten
+Stem aanzetten
+Opnieuw beginnen
+Taal
+Sluiten
+Bronnen
+Raak aan om te beginnen
+Dit gesprek is afgelopen.
+Verbinding verbroken. Opnieuw verbinden…
+Geef een datum, bijvoorbeeld 25 december.
+Geef een tijd, bijvoorbeeld 15:30.
+Stuur een afbeelding of een bestand.
+Overslaan
+Bestand toevoegen
+Was dit nuttig?
+Bedankt!
+Klopt dit?
+Wat moet ik veranderen?
+Gesprek bewaren
+Klaar
+ja, jazeker, prima, oké, ok, klopt, graag
+nee, niet nu, nee bedankt
+dag, tot ziens, stop, dat is alles, verder niets
+de, het, een, en, of, van, in, op, aan, voor, met, ik, mij, mijn, u, uw, je, is, zijn, er, wat, welke, wanneer, waar, hoe, veel, waarom, wie, kan, wil, graag, alstublieft
+== sv Swedish
+Förlåt, jag förstod inte. Försök igen.
+Säg ett tal, tack.
+Ange en giltig e-postadress.
+Ange ett giltigt telefonnummer.
+Välj ett av alternativen.
+Svara ja eller nej.
+Ja
+Nej
+Det kan jag inte svara på just nu.
+Jag hittade inget om det.
+Kopplar dig till vår personal…
+Skriv ett meddelande
+Skicka
+Tryck för att tala
+Varsågod…
+Ett ögonblick…
+Talar
+Jag hörde inte riktigt. Säg det igen.
+Mikrofonen är inte tillgänglig.
+Stäng av rösten
+Slå på rösten
+Börja om
+Språk
+Stäng
+Källor
+Tryck för att börja
+Samtalet är avslutat.
+Anslutningen bröts. Ansluter igen…
+Ange ett datum, till exempel 25 december.
+Ange en tid, till exempel 15:30.
+Skicka en bild eller en fil.
+Hoppa över
+Bifoga en fil
+Var det till hjälp?
+Tack!
+Stämmer det?
+Vad ska jag ändra?
+Spara samtalet
+Klart
+ja, japp, visst, okej, ok, absolut, stämmer
+nej, nä, inte nu, nej tack
+hej då, sluta, stopp, det var allt, inget mer
+en, ett, den, det, de, och, eller, att, i, på, för, av, med, jag, mig, min, du, din, är, finns, vad, vilken, när, var, hur, mycket, varför, vem, kan, vill, tack
+== nb Norwegian
+Beklager, det forstod jeg ikke. Prøv igjen.
+Si et tall, takk.
+Oppgi en gyldig e-postadresse.
+Oppgi et gyldig telefonnummer.
+Velg ett av alternativene.
+Svar ja eller nei.
+Ja
+Nei
+Det kan jeg ikke svare på akkurat nå.
+Jeg fant ingenting om det.
+Kobler deg til en av våre ansatte…
+Skriv en melding
+Send
+Trykk for å snakke
+Vær så god…
+Et øyeblikk…
+Snakker
+Jeg hørte ikke det helt. Si det igjen.
+Mikrofonen er ikke tilgjengelig.
+Slå av stemmen
+Slå på stemmen
+Start på nytt
+Språk
+Lukk
+Kilder
+Trykk for å starte
+Denne samtalen er avsluttet.
+Forbindelsen ble brutt. Kobler til igjen…
+Oppgi en dato, for eksempel 25. desember.
+Oppgi et klokkeslett, for eksempel 15:30.
+Send et bilde eller en fil.
+Hopp over
+Legg ved en fil
+Var dette nyttig?
+Takk!
+Stemmer dette?
+Hva skal jeg endre?
+Lagre samtalen
+Ferdig
+ja, jepp, jo, greit, ok, stemmer, selvfølgelig
+nei, ikke nå, nei takk
+ha det, stopp, det var alt, ikke noe mer
+en, et, ei, den, det, de, og, eller, å, i, på, for, av, med, jeg, meg, min, du, din, er, finnes, hva, hvilken, når, hvor, hvordan, mye, hvorfor, hvem, kan, vil, takk
+== da Danish
+Beklager, det forstod jeg ikke. Prøv igen.
+Sig et tal, tak.
+Angiv en gyldig e-mailadresse.
+Angiv et gyldigt telefonnummer.
+Vælg en af mulighederne.
+Svar ja eller nej.
+Ja
+Nej
+Det kan jeg ikke svare på lige nu.
+Jeg fandt ikke noget om det.
+Stiller dig om til en medarbejder…
+Skriv en besked
+Send
+Tryk for at tale
+Værsgo…
+Et øjeblik…
+Taler
+Det hørte jeg ikke tydeligt. Sig det igen.
+Mikrofonen er ikke tilgængelig.
+Slå stemmen fra
+Slå stemmen til
+Start forfra
+Sprog
+Luk
+Kilder
+Tryk for at begynde
+Samtalen er slut.
+Forbindelsen blev afbrudt. Forbinder igen…
+Angiv en dato, for eksempel 25. december.
+Angiv et tidspunkt, for eksempel 15.30.
+Send et billede eller en fil.
+Spring over
+Vedhæft en fil
+Var det nyttigt?
+Tak!
+Er det rigtigt?
+Hvad skal jeg ændre?
+Gem samtalen
+Færdig
+ja, jep, jo, okay, ok, rigtigt, selvfølgelig
+nej, ikke nu, nej tak
+farvel, stop, det var alt, ikke mere
+en, et, den, det, de, og, eller, at, i, på, for, af, med, jeg, mig, min, du, din, er, findes, hvad, hvilken, hvornår, hvor, hvordan, meget, hvorfor, hvem, kan, vil, tak
+== fi Finnish
+Anteeksi, en ymmärtänyt. Yritä uudelleen.
+Sano jokin luku.
+Anna kelvollinen sähköpostiosoite.
+Anna kelvollinen puhelinnumero.
+Valitse yksi näistä.
+Vastaa kyllä tai ei.
+Kyllä
+Ei
+En voi vastata siihen juuri nyt.
+En löytänyt siitä mitään.
+Yhdistän henkilökuntaamme…
+Kirjoita viesti
+Lähetä
+Puhu napauttamalla
+Ole hyvä…
+Hetkinen…
+Puhuu
+En kuullut kunnolla. Sano uudelleen.
+Mikrofoni ei ole käytettävissä.
+Ääni pois
+Ääni päälle
+Aloita alusta
+Kieli
+Sulje
+Lähteet
+Aloita koskettamalla
+Tämä keskustelu on päättynyt.
+Yhteys katkesi. Yhdistetään uudelleen…
+Anna päivämäärä, esimerkiksi 25. joulukuuta.
+Anna kellonaika, esimerkiksi 15.30.
+Lähetä kuva tai tiedosto.
+Ohita
+Liitä tiedosto
+Oliko tästä apua?
+Kiitos!
+Onko tämä oikein?
+Mitä muutan?
+Tallenna keskustelu
+Valmis
+kyllä, joo, juu, ok, okei, selvä, totta kai, oikein
+ei, en, ei nyt, ei kiitos
+hei hei, näkemiin, lopeta, siinä kaikki, ei muuta
+ja, tai, on, ovat, mikä, mitä, milloin, missä, miten, paljonko, kuinka, miksi, kuka, minä, minun, minulle, sinä, se, tämä, voi, voinko, haluan, kiitos
+== is Icelandic
+Því miður skildi ég þetta ekki. Reyndu aftur.
+Nefndu tölu, takk.
+Gefðu upp gilt netfang.
+Gefðu upp gilt símanúmer.
+Veldu eitt af þessu.
+Svaraðu já eða nei.
+Já
+Nei
+Ég get ekki svarað þessu núna.
+Ég fann ekkert um þetta.
+Tengi þig við starfsmann…
+Skrifaðu skilaboð
+Senda
+Ýttu til að tala
+Gjörðu svo vel…
+Augnablik…
+Tala
+Ég heyrði þetta ekki vel. Segðu það aftur.
+Hljóðneminn er ekki tiltækur.
+Slökkva á rödd
+Kveikja á rödd
+Byrja aftur
+Tungumál
+Loka
+Heimildir
+Snertu til að byrja
+Þessu samtali er lokið.
+Samband rofnaði. Tengist aftur…
+Gefðu upp dagsetningu, til dæmis 25. desember.
+Gefðu upp tíma, til dæmis 15:30.
+Sendu mynd eða skrá.
+Sleppa
+Hengja við skrá
+Var þetta gagnlegt?
+Takk!
+Er þetta rétt?
+Hverju á ég að breyta?
+Vista samtalið
+Búið
+já, jú, allt í lagi, ok, rétt, endilega
+nei, ekki núna, nei takk
+bless, hætta, þetta er allt, ekkert annað
+og, eða, að, í, á, um, við, með, ég, mig, mér, mitt, þú, er, eru, hvað, hvaða, hvenær, hvar, hvernig, mikið, hvers, hver, get, vil, takk

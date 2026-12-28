@@ -1,0 +1,6 @@
+{
+  "id": "espeak", "kind": "tts", "name": "eSpeak NG",
+  "about": "Small and instant, with a robotic voice. Speaks English, Hindi, Kannada, Assamese and over 100 more.", "docs": "https://github.com/espeak-ng/espeak-ng",
+  "fields": [{ "key": "pitch", "label": "Pitch", "value": "50" }],
+  "run": ["espeak-ng", "-v", "{{default(voice, lang)}}", "-s", "{{round(165 * speed)}}", "-p", "{{pitch}}", "-w", "{{output}}", "--stdin"]
+}

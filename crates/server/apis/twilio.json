@@ -1,0 +1,100 @@
+{
+  "id": "twilio",
+  "kind": "channel",
+  "name": "SMS or WhatsApp (Twilio)",
+  "about": "Text messages through a Twilio number. Set \"A message comes in\" of the number to the webhook address shown here. Needs this server on a public HTTPS address.",
+  "docs": "https://www.twilio.com/docs/messaging/api/message-resource",
+  "fields": [
+    {
+      "key": "sid",
+      "label": "Account SID",
+      "required": true
+    },
+    {
+      "key": "token",
+      "label": "Auth token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "from",
+      "label": "Your number",
+      "hint": "+1… or whatsapp:+1…",
+      "required": true
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://api.twilio.com"
+    }
+  ],
+  "markup": "plain",
+  "limit": 1600,
+  "webhook": {
+    "signature": {
+      "header": "x-twilio-signature",
+      "secret": "{{token}}",
+      "hash": "sha1",
+      "encoding": "base64",
+      "over": "js: url + Object.keys(body).sort().map(k => k + body[k]).join('')"
+    },
+    "done": "<Response/>"
+  },
+  "read": {
+    "items": "if(body.From, [body], [])",
+    "id": "item.MessageSid",
+    "peer": "item.From",
+    "name": "item.ProfileName",
+    "text": "item.Body",
+    "choice": "item.ButtonPayload",
+    "voice": "if(starts(item.MediaContentType0, \"audio/\"), item.MediaUrl0, null)",
+    "file": "if(item.MediaUrl0 and not starts(item.MediaContentType0, \"audio/\"), item.MediaUrl0, null)",
+    "lat": "if(item.Latitude, number(item.Latitude), null)",
+    "lon": "if(item.Longitude, number(item.Longitude), null)"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/2010-04-01/Accounts/{{sid}}.json",
+      "headers": {
+        "Authorization": "Basic {{base64(sid + \":\" + token)}}"
+      },
+      "read": {
+        "name": "response.friendly_name"
+      }
+    },
+    "text": {
+      "url": "{{url}}/2010-04-01/Accounts/{{sid}}/Messages.json",
+      "headers": {
+        "Authorization": "Basic {{base64(sid + \":\" + token)}}"
+      },
+      "encode": "form",
+      "body": {
+        "To": "{{peer}}",
+        "From": "{{from}}",
+        "Body": "=text"
+      }
+    },
+    "image": {
+      "when": "fileUrl",
+      "url": "{{url}}/2010-04-01/Accounts/{{sid}}/Messages.json",
+      "headers": {
+        "Authorization": "Basic {{base64(sid + \":\" + token)}}"
+      },
+      "encode": "form",
+      "body": {
+        "To": "{{peer}}",
+        "From": "{{from}}",
+        "Body": "{{caption}}",
+        "MediaUrl": "{{fileUrl}}"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}",
+      "headers": {
+        "Authorization": "Basic {{base64(sid + \":\" + token)}}"
+      }
+    }
+  }
+}

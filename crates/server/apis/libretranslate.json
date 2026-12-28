@@ -1,0 +1,37 @@
+{
+  "id": "libretranslate",
+  "kind": "translate",
+  "name": "LibreTranslate",
+  "about": "Free translation software that can run on this computer or your network.",
+  "docs": "https://docs.libretranslate.com/",
+  "fields": [
+    {
+      "key": "url",
+      "label": "Address",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "key",
+      "label": "API key",
+      "secret": true,
+      "hint": "Only if your server asks for one"
+    }
+  ],
+  "calls": {
+    "translate": {
+      "url": "{{url}}/translate",
+      "timeout": 60,
+      "body": {
+        "q": "=texts",
+        "source": "{{split(from, \"-\")[0]}}",
+        "target": "{{if(to == \"zh-Hant\", \"zt\", split(to, \"-\")[0])}}",
+        "format": "text",
+        "api_key": "=if(key, key, null)"
+      },
+      "read": {
+        "texts": "response.translatedText",
+        "error": "response.error"
+      }
+    }
+  }
+}

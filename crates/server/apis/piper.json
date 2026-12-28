@@ -1,0 +1,11 @@
+{
+  "id": "piper", "kind": "tts", "name": "Piper",
+  "about": "A Piper server on this or another computer. Piper voices can also be imported in Settings, Voice, without a server.", "docs": "https://github.com/OHF-Voice/piper1-gpl",
+  "fields": [{ "key": "url", "label": "Address", "value": "http://127.0.0.1:5000" }],
+  "calls": {
+    "speak": {
+      "url": "{{url}}/synthesize", "timeout": 60,
+      "body": { "text": "=text", "voice": "=if(voice, voice, null)", "length_scale": "=round(1 / speed, 2)" }
+    }
+  }
+}

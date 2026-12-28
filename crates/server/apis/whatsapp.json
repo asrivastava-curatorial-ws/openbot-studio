@@ -1,0 +1,331 @@
+{
+  "id": "whatsapp",
+  "kind": "channel",
+  "name": "WhatsApp (Meta Cloud API)",
+  "about": "Needs a Meta business account and this server on a public HTTPS address. In Meta's app dashboard, paste the webhook address and verify token shown here and subscribe to \"messages\".",
+  "docs": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages",
+  "fields": [
+    {
+      "key": "phoneId",
+      "label": "Phone number ID",
+      "required": true
+    },
+    {
+      "key": "token",
+      "label": "Access token",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "appSecret",
+      "label": "App secret",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "verifyToken",
+      "label": "Verify token",
+      "generate": true
+    },
+    {
+      "key": "version",
+      "label": "Graph API version",
+      "value": "v27.0"
+    },
+    {
+      "key": "url",
+      "label": "API address",
+      "value": "https://graph.facebook.com"
+    }
+  ],
+  "markup": "whatsapp",
+  "limit": 4096,
+  "webhook": {
+    "challenge": "if(query[\"hub.mode\"] == \"subscribe\" and query[\"hub.verify_token\"] == verifyToken, query[\"hub.challenge\"], null)",
+    "signature": {
+      "header": "x-hub-signature-256",
+      "secret": "{{appSecret}}",
+      "prefix": "sha256="
+    }
+  },
+  "read": {
+    "items": "each(body, \"entry.*.changes.*.value.messages.*\")",
+    "id": "item.id",
+    "peer": "default(item.from, item.from_user_id)",
+    "name": "each(body, \"entry.*.changes.*.value.contacts.*.profile.name\")[0]",
+    "text": "default(default(item.text.body, item.button.text), default(item.image.caption, item.document.caption))",
+    "choice": "default(item.interactive.button_reply.id, item.interactive.list_reply.id)",
+    "voice": "item.audio.id",
+    "file": "default(item.image.id, default(item.document.id, item.video.id))",
+    "fileName": "default(item.document.filename, if(item.image, \"photo.jpg\", \"\"))",
+    "lat": "item.location.latitude",
+    "lon": "item.location.longitude",
+    "reply": "item.id"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/{{version}}/{{phoneId}}?fields=display_phone_number,verified_name",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "name": "response.verified_name + \" \" + response.display_phone_number"
+      }
+    },
+    "typing": {
+      "when": "reply",
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "status": "read",
+        "message_id": "=reply",
+        "typing_indicator": {
+          "type": "text"
+        }
+      }
+    },
+    "text": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "text",
+        "text": {
+          "body": "=text",
+          "preview_url": true
+        }
+      }
+    },
+    "choices": {
+      "max": 10,
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "interactive",
+        "interactive": {
+          "$if": "len(choices) <= 3",
+          "$then": {
+            "type": "button",
+            "body": {
+              "text": "{{cut(text, 1024)}}"
+            },
+            "action": {
+              "buttons": {
+                "$each": "choices",
+                "$do": {
+                  "type": "reply",
+                  "reply": {
+                    "id": "{{it.id}}",
+                    "title": "{{cut(it.label, 20)}}"
+                  }
+                }
+              }
+            }
+          },
+          "$else": {
+            "type": "list",
+            "body": {
+              "text": "{{cut(text, 4096)}}"
+            },
+            "action": {
+              "button": "{{cut(menu, 20)}}",
+              "sections": [
+                {
+                  "rows": {
+                    "$each": "choices",
+                    "$do": {
+                      "id": "{{it.id}}",
+                      "title": "{{cut(it.label, 24)}}",
+                      "description": "=if(it.note, cut(it.note, 72), if(len(it.label) > 24, cut(it.label, 72), null))"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "max": 1,
+      "when": "len(text) <= 1024",
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "interactive",
+        "interactive": {
+          "type": "cta_url",
+          "body": {
+            "text": "=text"
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "{{cut(links[0].label, 20)}}",
+              "url": "{{links[0].url}}"
+            }
+          }
+        }
+      }
+    },
+    "place": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "interactive",
+        "interactive": {
+          "type": "location_request_message",
+          "body": {
+            "text": "=text"
+          },
+          "action": {
+            "name": "send_location"
+          }
+        }
+      }
+    },
+    "upload": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/media",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "form": {
+        "messaging_product": "whatsapp",
+        "type": "{{mime}}",
+        "file": "@file"
+      },
+      "read": {
+        "id": "response.id"
+      }
+    },
+    "image": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "image",
+        "image": {
+          "id": "{{media}}",
+          "caption": "=if(caption, cut(caption, 1024), null)"
+        }
+      }
+    },
+    "audio": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "audio",
+        "audio": {
+          "id": "{{media}}"
+        }
+      }
+    },
+    "video": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "video",
+        "video": {
+          "id": "{{media}}",
+          "caption": "=if(caption, cut(caption, 1024), null)"
+        }
+      }
+    },
+    "file": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "document",
+        "document": {
+          "id": "{{media}}",
+          "filename": "{{name}}",
+          "caption": "=if(caption, cut(caption, 1024), null)"
+        }
+      }
+    },
+    "voice": {
+      "url": "{{url}}/{{version}}/{{phoneId}}/messages",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "=if(matches(peer, \"^\\+?[0-9]+$\"), text(peer), null)",
+        "recipient": "=if(matches(peer, \"^\\+?[0-9]+$\"), null, peer)",
+        "type": "audio",
+        "audio": {
+          "id": "{{media}}",
+          "voice": true
+        }
+      }
+    },
+    "media": {
+      "method": "GET",
+      "url": "{{url}}/{{version}}/{{media}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "url": "response.url"
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{media}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name={{name}}
+GenericName=Bot, agent and automation builder
+Comment={{comment}}
+Exec={{exec}}
+Icon={{icon}}
+StartupWMClass={{exec}}
+Categories={{categories}}
+Keywords=chatbot;voicebot;bot;agent;automation;workflow;kiosk;assistant;speech;
+Terminal=false

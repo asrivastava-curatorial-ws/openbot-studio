@@ -1,0 +1,963 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "agent",
+  "name": "School visits agent",
+  "about": "Talks a visit through, checks which days are free, and reserves it. Large groups wait for a colleague to agree. In four languages.",
+  "needs": [
+   "model"
+  ],
+  "open": "agents/clerk"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "School visits agent",
+  "description": "Talks a school visit through, checks which days are free, and reserves it. Large groups wait for a colleague to agree. In four languages.",
+  "languages": [
+   "en",
+   "hi",
+   "kn",
+   "as"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "School visits",
+    "hi": "विद्यालय भ्रमण",
+    "kn": "ಶಾಲಾ ಭೇಟಿಗಳು",
+    "as": "বিদ্যালয়ৰ ভ্ৰমণ"
+   },
+   "subtitle": {
+    "en": "Riverside Science Centre",
+    "hi": "रिवरसाइड विज्ञान केंद्र",
+    "kn": "ರಿವರ್‌ಸೈಡ್ ವಿಜ್ಞಾನ ಕೇಂದ್ರ",
+    "as": "ৰিভাৰচাইড বিজ্ঞান কেন্দ্ৰ"
+   },
+   "avatar": "🚌",
+   "accent": "#3fb950"
+  },
+  "flows": {
+   "check": {
+    "name": "Check a day",
+    "order": 1,
+    "about": "Says how many pupils can still come on a day, or that the centre is closed then.",
+    "inputs": [
+     {
+      "name": "day",
+      "about": "The day of the visit",
+      "kind": "date",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   },
+   "reserve": {
+    "name": "Reserve a visit",
+    "order": 2,
+    "about": "Reserves a day for a school group and gives the number of the reservation. Large groups need a colleague to agree, which can take a while.",
+    "inputs": [
+     {
+      "name": "day",
+      "about": "The day of the visit",
+      "kind": "date",
+      "needed": true
+     },
+     {
+      "name": "school",
+      "about": "The name of the school",
+      "needed": true
+     },
+     {
+      "name": "pupils",
+      "about": "How many pupils come",
+      "kind": "number",
+      "needed": true
+     },
+     {
+      "name": "class",
+      "about": "Their class or age",
+      "needed": true
+     },
+     {
+      "name": "teacher",
+      "about": "The name of the teacher",
+      "needed": true
+     },
+     {
+      "name": "phone",
+      "about": "The phone number of the teacher",
+      "needed": true
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 40,
+    "data": {}
+   },
+   "talk": {
+    "id": "talk",
+    "type": "agent",
+    "title": "Visit planner",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "agent": "clerk",
+     "keepGoing": true
+    }
+   },
+   "staff": {
+    "id": "staff",
+    "type": "handoff",
+    "title": "Call a colleague",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "timeout": 180
+    }
+   },
+   "busy": {
+    "id": "busy",
+    "type": "message",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "texts": [
+      {
+       "en": "Nobody can answer right now. Please call us on a weekday between 10:00 and 17:00.",
+       "hi": "अभी कोई उत्तर नहीं दे सकता। कृपया कार्यदिवस में 10:00 से 17:00 के बीच फ़ोन करें।",
+       "kn": "ಈಗ ಯಾರೂ ಉತ್ತರಿಸಲಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಲಸದ ದಿನ 10:00 ರಿಂದ 17:00 ರ ನಡುವೆ ಕರೆ ಮಾಡಿ.",
+       "as": "এতিয়া কোনেও উত্তৰ দিব পৰা নাই। অনুগ্ৰহ কৰি কৰ্মদিনত ১০:০০ৰ পৰা ১৭:০০ৰ ভিতৰত ফোন কৰক।"
+      }
+     ]
+    }
+   },
+   "c0": {
+    "id": "c0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 160,
+    "data": {},
+    "flow": "check"
+   },
+   "c_past": {
+    "id": "c_past",
+    "type": "condition",
+    "title": "Is it still to come?",
+    "x": 320,
+    "y": 160,
+    "data": {
+     "branches": [
+      {
+       "id": "past",
+       "label": "Over already",
+       "expr": "days_until(day) < 1"
+      }
+     ]
+    },
+    "flow": "check"
+   },
+   "c_over": {
+    "id": "c_over",
+    "type": "set",
+    "title": "",
+    "x": 660,
+    "y": 60,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={day: day, free: 0, note: \"That day is over, or it is today. Visits need at least one day.\"}"
+      }
+     ]
+    },
+    "flow": "check"
+   },
+   "c_place": {
+    "id": "c_place",
+    "type": "table",
+    "title": "Open that weekday?",
+    "x": 660,
+    "y": 200,
+    "data": {
+     "table": "places",
+     "op": "find",
+     "filters": [
+      {
+       "column": "weekday",
+       "is": "is",
+       "value": "=weekday_of(day)"
+      }
+     ],
+     "top": 1,
+     "var": "place"
+    },
+    "flow": "check"
+   },
+   "c_closed": {
+    "id": "c_closed",
+    "type": "set",
+    "title": "Closed",
+    "x": 980,
+    "y": 280,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={day: day, free: 0, note: \"Closed on that weekday.\"}"
+      }
+     ]
+    },
+    "flow": "check"
+   },
+   "c_taken": {
+    "id": "c_taken",
+    "type": "table",
+    "title": "Who comes already",
+    "x": 980,
+    "y": 120,
+    "data": {
+     "table": "visits",
+     "op": "find",
+     "filters": [
+      {
+       "column": "day",
+       "is": "is",
+       "value": "{{day}}"
+      },
+      {
+       "column": "state",
+       "is": "not",
+       "value": "declined"
+      }
+     ],
+     "top": 1000,
+     "var": "taken"
+    },
+    "flow": "check"
+   },
+   "c_free": {
+    "id": "c_free",
+    "type": "set",
+    "title": "What is left",
+    "x": 1300,
+    "y": 140,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={day: day, weekday: place.name, free: max(0, place.pupils - sum(taken, \"pupils\"))}"
+      }
+     ]
+    },
+    "flow": "check"
+   },
+   "c_end": {
+    "id": "c_end",
+    "type": "end",
+    "title": "",
+    "x": 980,
+    "y": 0,
+    "data": {
+     "back": true
+    },
+    "flow": "check"
+   },
+   "v0": {
+    "id": "v0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 220,
+    "data": {},
+    "flow": "reserve"
+   },
+   "v_check": {
+    "id": "v_check",
+    "type": "flow",
+    "title": "Check once more",
+    "x": 320,
+    "y": 200,
+    "data": {
+     "flow": "check",
+     "values": [
+      {
+       "var": "day",
+       "value": "{{day}}"
+      }
+     ],
+     "back": true
+    },
+    "flow": "reserve"
+   },
+   "v_fits": {
+    "id": "v_fits",
+    "type": "condition",
+    "title": "Do they fit in?",
+    "x": 660,
+    "y": 200,
+    "data": {
+     "branches": [
+      {
+       "id": "no",
+       "label": "Too many",
+       "expr": "pupils > result.free"
+      },
+      {
+       "id": "large",
+       "label": "A large group",
+       "expr": "pupils > 60"
+      }
+     ]
+    },
+    "flow": "reserve"
+   },
+   "v_full": {
+    "id": "v_full",
+    "type": "set",
+    "title": "",
+    "x": 980,
+    "y": 20,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={reserved: false, note: \"Only \" + result.free + \" pupils fit in on that day.\"}"
+      }
+     ]
+    },
+    "flow": "reserve"
+   },
+   "v_ask": {
+    "id": "v_ask",
+    "type": "approve",
+    "title": "May they come?",
+    "x": 980,
+    "y": 160,
+    "data": {
+     "title": "{{school}}: {{pupils}} pupils",
+     "text": "Class {{class}}, on {{format(day, \"EEEE d MMMM yyyy\")}}.\n{{teacher}}, {{phone}}\n\n{{result.free}} places are left on that day.",
+     "ways": [
+      {
+       "id": "yes",
+       "name": "Agree"
+      },
+      {
+       "id": "no",
+       "name": "Decline"
+      }
+     ],
+     "wait": 1,
+     "unit": "days",
+     "var": "decision",
+     "say": {
+      "en": "For a group of this size I have to ask a colleague. One moment, please.",
+      "hi": "इतने बड़े समूह के लिए मुझे एक सहकर्मी से पूछना होगा। कृपया एक क्षण रुकें।",
+      "kn": "ಇಷ್ಟು ದೊಡ್ಡ ಗುಂಪಿಗೆ ನಾನು ಸಹೋದ್ಯೋಗಿಯನ್ನು ಕೇಳಬೇಕು. ದಯವಿಟ್ಟು ಒಂದು ಕ್ಷಣ ಕಾಯಿರಿ.",
+      "as": "ইমান ডাঙৰ দলৰ বাবে মই এজন সহকৰ্মীক সুধিব লাগিব। অনুগ্ৰহ কৰি এক মুহূৰ্ত ৰওক।"
+     }
+    },
+    "flow": "reserve"
+   },
+   "v_add": {
+    "id": "v_add",
+    "type": "table",
+    "title": "Write it down",
+    "x": 980,
+    "y": 360,
+    "data": {
+     "table": "visits",
+     "op": "add",
+     "values": [
+      {
+       "var": "day",
+       "value": "{{day}}"
+      },
+      {
+       "var": "school",
+       "value": "{{school}}"
+      },
+      {
+       "var": "pupils",
+       "value": "=pupils"
+      },
+      {
+       "var": "class",
+       "value": "{{class}}"
+      },
+      {
+       "var": "name",
+       "value": "{{teacher}}"
+      },
+      {
+       "var": "phone",
+       "value": "{{phone}}"
+      },
+      {
+       "var": "state",
+       "value": "reserved"
+      }
+     ],
+     "var": "row"
+    },
+    "flow": "reserve"
+   },
+   "v_done": {
+    "id": "v_done",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 400,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={reserved: true, number: row.id, day: day, teachers: ceil(pupils / 15)}"
+      }
+     ]
+    },
+    "flow": "reserve"
+   },
+   "v_no": {
+    "id": "v_no",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 120,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={reserved: false, note: \"A colleague declined. \" + decision.note}"
+      }
+     ]
+    },
+    "flow": "reserve"
+   },
+   "v_later": {
+    "id": "v_later",
+    "type": "set",
+    "title": "",
+    "x": 1300,
+    "y": 260,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "={reserved: false, note: \"Nobody could decide yet. They should call the office.\"}"
+      }
+     ]
+    },
+    "flow": "reserve"
+   },
+   "v_end": {
+    "id": "v_end",
+    "type": "end",
+    "title": "",
+    "x": 1300,
+    "y": 0,
+    "data": {
+     "back": true
+    },
+    "flow": "reserve"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "talk"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "talk",
+    "port": "else",
+    "to": "staff"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "staff",
+    "port": "next",
+    "to": "talk"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "staff",
+    "port": "else",
+    "to": "busy"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "busy",
+    "port": "next",
+    "to": "talk"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "c0",
+    "port": "next",
+    "to": "c_past"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "c_past",
+    "port": "past",
+    "to": "c_over"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "c_over",
+    "port": "next",
+    "to": "c_end"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "c_past",
+    "port": "else",
+    "to": "c_place"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "c_place",
+    "port": "next",
+    "to": "c_taken"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "c_taken",
+    "port": "next",
+    "to": "c_free"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "c_free",
+    "port": "next",
+    "to": "c_end"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "c_place",
+    "port": "else",
+    "to": "c_closed"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "c_closed",
+    "port": "next",
+    "to": "c_end"
+   },
+   "e15": {
+    "id": "e15",
+    "from": "c_taken",
+    "port": "else",
+    "to": "c_free"
+   },
+   "e16": {
+    "id": "e16",
+    "from": "v0",
+    "port": "next",
+    "to": "v_check"
+   },
+   "e17": {
+    "id": "e17",
+    "from": "v_check",
+    "port": "next",
+    "to": "v_fits"
+   },
+   "e18": {
+    "id": "e18",
+    "from": "v_fits",
+    "port": "no",
+    "to": "v_full"
+   },
+   "e19": {
+    "id": "e19",
+    "from": "v_full",
+    "port": "next",
+    "to": "v_end"
+   },
+   "e20": {
+    "id": "e20",
+    "from": "v_fits",
+    "port": "large",
+    "to": "v_ask"
+   },
+   "e21": {
+    "id": "e21",
+    "from": "v_fits",
+    "port": "else",
+    "to": "v_add"
+   },
+   "e22": {
+    "id": "e22",
+    "from": "v_add",
+    "port": "next",
+    "to": "v_done"
+   },
+   "e23": {
+    "id": "e23",
+    "from": "v_done",
+    "port": "next",
+    "to": "v_end"
+   },
+   "e24": {
+    "id": "e24",
+    "from": "v_ask",
+    "port": "yes",
+    "to": "v_add"
+   },
+   "e25": {
+    "id": "e25",
+    "from": "v_ask",
+    "port": "no",
+    "to": "v_no"
+   },
+   "e26": {
+    "id": "e26",
+    "from": "v_no",
+    "port": "next",
+    "to": "v_end"
+   },
+   "e27": {
+    "id": "e27",
+    "from": "v_ask",
+    "port": "else",
+    "to": "v_later"
+   },
+   "e28": {
+    "id": "e28",
+    "from": "v_later",
+    "port": "next",
+    "to": "v_end"
+   }
+  },
+  "agents": {
+   "clerk": {
+    "order": 0,
+    "name": "Visit planner",
+    "icon": "🚌",
+    "about": "Plans visits of school groups: finds a free day and reserves it.",
+    "documents": "",
+    "temperature": 0.2,
+    "style": "talk",
+    "instructions": "You plan visits of school groups to the Riverside Science Centre, in the language they write in.\n\nFind out which school it is, the day, how many pupils come and from which class, and the name and phone number of the teacher. Ask for one or two things at a time.\n\nCheck the day as soon as you know it. When it is full or closed, say so and suggest the days around it that are free. Reserve only when you know everything. Afterwards, tell them the number of the reservation.",
+    "rules": [
+     "Never say that a day is free before you have checked it.",
+     "One teacher has to come along for every 15 pupils. Mention it when you reserve."
+    ],
+    "uses": [
+     {
+      "id": "flow:check"
+     },
+     {
+      "id": "flow:reserve",
+      "ask": "visitor"
+     },
+     {
+      "id": "person"
+     }
+    ],
+    "greeting": {
+     "en": "Hello! I plan school visits. Which school are you from, and when would you like to come?",
+     "hi": "नमस्ते! मैं विद्यालय भ्रमण की योजना बनाता हूँ। आप किस विद्यालय से हैं और कब आना चाहेंगे?",
+     "kn": "ನಮಸ್ಕಾರ! ನಾನು ಶಾಲಾ ಭೇಟಿಗಳನ್ನು ಯೋಜಿಸುತ್ತೇನೆ. ನೀವು ಯಾವ ಶಾಲೆಯವರು, ಮತ್ತು ಯಾವಾಗ ಬರಲು ಬಯಸುತ್ತೀರಿ?",
+     "as": "নমস্কাৰ! মই বিদ্যালয়ৰ ভ্ৰমণৰ পৰিকল্পনা কৰোঁ। আপুনি কোন বিদ্যালয়ৰ, আৰু কেতিয়া আহিব বিচাৰে?"
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "x": 0,
+    "y": -260,
+    "w": 560,
+    "h": 230,
+    "text": "### School visits agent\n**Try it:** press Test and write “We are 40 pupils from Sunrise School and want to come next Friday”.\n\n**What to look at:** the agent may only reserve after the teacher has said yes (Agents, What it may use, Asks the visitor first). A group of more than 60 pupils goes to a colleague, who decides in the Inbox, while the teacher waits.\n\n**Make it yours:** the table Places says how many pupils fit in on each weekday, with 1 for Monday. A day that isn't there is closed.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Reserves for a small group",
+    "steps": [
+     {
+      "say": "",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "Which school"
+       }
+      ]
+     },
+     {
+      "say": "We are 40 pupils of class 7 from Sunrise School and want to come on 13 June 2031",
+      "expect": [
+       {
+        "kind": "tool",
+        "value": "Check a day"
+       },
+       {
+        "kind": "says",
+        "value": "160"
+       }
+      ]
+     },
+     {
+      "say": "Meera Das, 98450 12345",
+      "expect": [
+       {
+        "kind": "offers",
+        "value": "Yes"
+       }
+      ]
+     },
+     {
+      "say": "yes",
+      "expect": [
+       {
+        "kind": "tool",
+        "value": "Reserve a visit"
+       },
+       {
+        "kind": "says",
+        "value": "number 2"
+       }
+      ]
+     }
+    ],
+    "replies": {
+     "model": [
+      {
+       "calls": [
+        {
+         "name": "check_a_day",
+         "input": {
+          "day": "2031-06-13"
+         }
+        }
+       ]
+      },
+      "That Friday has room for 160 pupils. What is your name and phone number?",
+      {
+       "calls": [
+        {
+         "name": "reserve_a_visit",
+         "input": {
+          "pupils": 40,
+          "class": "7",
+          "day": "2031-06-13",
+          "school": "Sunrise School",
+          "teacher": "Meera Das",
+          "phone": "9845012345"
+         }
+        }
+       ]
+      },
+      "It is reserved for you, as number 2. Please bring at least three teachers."
+     ]
+    }
+   },
+   "t2": {
+    "name": "A colleague agrees to a large group",
+    "steps": [
+     {
+      "say": "90 pupils of class 8 from Sunrise School on 13 June 2031. Meera Das, 98450 12345",
+      "expect": [
+       {
+        "kind": "offers",
+        "value": "Yes"
+       }
+      ]
+     },
+     {
+      "say": "yes",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "ask a colleague"
+       }
+      ]
+     },
+     {
+      "choose": "Agree",
+      "expect": [
+       {
+        "kind": "says",
+        "value": "number 2"
+       }
+      ]
+     }
+    ],
+    "replies": {
+     "model": [
+      {
+       "calls": [
+        {
+         "name": "check_a_day",
+         "input": {
+          "day": "2031-06-13"
+         }
+        }
+       ]
+      },
+      {
+       "calls": [
+        {
+         "name": "reserve_a_visit",
+         "input": {
+          "pupils": 90,
+          "class": "8",
+          "day": "2031-06-13",
+          "school": "Sunrise School",
+          "teacher": "Meera Das",
+          "phone": "9845012345"
+         }
+        }
+       ]
+      },
+      "A colleague has agreed. It is number 2."
+     ]
+    }
+   },
+   "t3": {
+    "name": "A full day is refused",
+    "steps": [
+     {
+      "say": "60 pupils from Sunrise School, class 5, on 12 June 2031",
+      "expect": [
+       {
+        "kind": "tool",
+        "value": "Check a day"
+       },
+       {
+        "kind": "says",
+        "value": "30"
+       }
+      ]
+     }
+    ],
+    "replies": {
+     "model": [
+      {
+       "calls": [
+        {
+         "name": "check_a_day",
+         "input": {
+          "day": "2031-06-12"
+         }
+        }
+       ]
+      },
+      "Only 30 more pupils fit in on that Thursday. Would Friday suit you?"
+     ]
+    }
+   }
+  }
+ },
+ "tables": [
+  {
+   "id": "places",
+   "name": "Places",
+   "columns": [
+    {
+     "name": "weekday",
+     "kind": "number"
+    },
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "pupils",
+     "kind": "number"
+    }
+   ],
+   "rows": [
+    {
+     "weekday": 2,
+     "name": "Tuesday",
+     "pupils": 120
+    },
+    {
+     "weekday": 3,
+     "name": "Wednesday",
+     "pupils": 120
+    },
+    {
+     "weekday": 4,
+     "name": "Thursday",
+     "pupils": 120
+    },
+    {
+     "weekday": 5,
+     "name": "Friday",
+     "pupils": 160
+    },
+    {
+     "weekday": 6,
+     "name": "Saturday",
+     "pupils": 60
+    },
+    {
+     "weekday": 7,
+     "name": "Sunday",
+     "pupils": 0
+    }
+   ]
+  },
+  {
+   "id": "visits",
+   "name": "Visits",
+   "columns": [
+    {
+     "name": "day",
+     "kind": "date"
+    },
+    {
+     "name": "school",
+     "kind": "text"
+    },
+    {
+     "name": "pupils",
+     "kind": "number"
+    },
+    {
+     "name": "class",
+     "kind": "text"
+    },
+    {
+     "name": "name",
+     "kind": "text"
+    },
+    {
+     "name": "phone",
+     "kind": "text"
+    },
+    {
+     "name": "state",
+     "kind": "text"
+    }
+   ],
+   "rows": [
+    {
+     "day": "2031-06-12",
+     "school": "Lakeside High School",
+     "pupils": 90,
+     "class": "8",
+     "name": "R. Nair",
+     "phone": "9800000001",
+     "state": "reserved"
+    }
+   ]
+  }
+ ]
+}

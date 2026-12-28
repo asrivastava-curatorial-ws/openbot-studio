@@ -1,0 +1,473 @@
+{
+ "format": "openbot-bundle/2",
+ "example": {
+  "kind": "automation",
+  "name": "List cleaner",
+  "about": "Tidies names, phone numbers and dates in a messy list, takes out doubles, and gives back a clean spreadsheet.",
+  "needs": [],
+  "open": "runs/list"
+ },
+ "bot": {
+  "format": "openbot/3",
+  "id": "",
+  "name": "List cleaner",
+  "description": "Takes a messy list of visitors, tidies names, phone numbers and dates, takes out doubles, and gives back a clean spreadsheet. No model needed.",
+  "languages": [
+   "en"
+  ],
+  "defaultLanguage": "en",
+  "look": {
+   "title": {
+    "en": "List cleaner"
+   },
+   "avatar": "🧹",
+   "accent": "#3fb950"
+  },
+  "flows": {
+   "clean": {
+    "name": "Clean a list",
+    "order": 1,
+    "about": "Tidies a list of people and takes out doubles.",
+    "inputs": [
+     {
+      "name": "file",
+      "about": "A CSV or Excel file with the columns name, email, phone and visit",
+      "kind": "file",
+      "label": {
+       "en": "A CSV or Excel file"
+      }
+     },
+     {
+      "name": "rows",
+      "about": "Or paste the rows here, with the names of the columns in the first line",
+      "kind": "long",
+      "label": {
+       "en": "Or paste the rows here, with the names of the columns in the first line"
+      }
+     }
+    ],
+    "output": "result"
+   }
+  },
+  "nodes": {
+   "start": {
+    "id": "start",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 20,
+    "data": {}
+   },
+   "hello": {
+    "id": "hello",
+    "type": "message",
+    "title": "",
+    "x": 320,
+    "y": 0,
+    "data": {
+     "texts": [
+      {
+       "en": "This bot cleans lists. Its form is under Automate."
+      }
+     ]
+    }
+   },
+   "c0": {
+    "id": "c0",
+    "type": "start",
+    "title": "",
+    "x": 0,
+    "y": 140,
+    "data": {},
+    "flow": "clean"
+   },
+   "c_how": {
+    "id": "c_how",
+    "type": "condition",
+    "title": "File or text?",
+    "x": 320,
+    "y": 120,
+    "data": {
+     "branches": [
+      {
+       "id": "file",
+       "label": "A file",
+       "expr": "not empty(file)"
+      },
+      {
+       "id": "rows",
+       "label": "Pasted rows",
+       "expr": "not empty(rows)"
+      }
+     ]
+    },
+    "flow": "clean"
+   },
+   "c_read": {
+    "id": "c_read",
+    "type": "file",
+    "title": "Read the file",
+    "x": 660,
+    "y": 0,
+    "data": {
+     "op": "read",
+     "file": "{{file}}",
+     "form": "rows",
+     "var": "list"
+    },
+    "flow": "clean"
+   },
+   "c_paste": {
+    "id": "c_paste",
+    "type": "set",
+    "title": "Read the rows",
+    "x": 660,
+    "y": 180,
+    "data": {
+     "items": [
+      {
+       "var": "list",
+       "value": "=read_csv(rows)"
+      }
+     ]
+    },
+    "flow": "clean"
+   },
+   "c_nothing": {
+    "id": "c_nothing",
+    "type": "end",
+    "title": "",
+    "x": 660,
+    "y": 320,
+    "data": {
+     "failed": "There was neither a file nor any rows."
+    },
+    "flow": "clean"
+   },
+   "c_tidy": {
+    "id": "c_tidy",
+    "type": "data",
+    "title": "Tidy up",
+    "x": 980,
+    "y": 120,
+    "data": {
+     "list": "list",
+     "ops": [
+      {
+       "what": "pick",
+       "keep": false,
+       "values": [
+        {
+         "var": "name",
+         "value": "=title(lower(replace_pattern(trim(it.name), \"\\s+\", \" \")))"
+        },
+        {
+         "var": "email",
+         "value": "=lower(trim(it.email))"
+        },
+        {
+         "var": "phone",
+         "value": "=replace_pattern(it.phone, \"[^0-9]\", \"\")"
+        },
+        {
+         "var": "visit",
+         "value": "=if(empty(read_date(it.visit)), \"\", cut(read_date(it.visit), 10))"
+        }
+       ]
+      },
+      {
+       "what": "pick",
+       "keep": true,
+       "values": [
+        {
+         "var": "phone",
+         "value": "=if(len(it.phone) == 10, \"+91\" + it.phone, if(len(it.phone) == 12, \"+\" + it.phone, it.phone))"
+        }
+       ]
+      },
+      {
+       "what": "pick",
+       "keep": true,
+       "values": [
+        {
+         "var": "problem",
+         "value": "=if(not matches(it.email, \"^[^@ ]+@[^@ ]+\\\\.[a-z]+$\"), \"The email address is wrong\", if(len(it.phone) < 10, \"The phone number is too short\", if(empty(it.visit), \"The date can't be read\", \"\")))"
+        }
+       ]
+      }
+     ],
+     "var": "tidy"
+    },
+    "flow": "clean"
+   },
+   "c_good": {
+    "id": "c_good",
+    "type": "data",
+    "title": "Good ones, once each",
+    "x": 1300,
+    "y": 120,
+    "data": {
+     "list": "tidy",
+     "ops": [
+      {
+       "what": "filter",
+       "filters": [
+        {
+         "column": "problem",
+         "is": "empty",
+         "value": ""
+        }
+       ]
+      },
+      {
+       "what": "unique",
+       "columns": [
+        "email"
+       ]
+      },
+      {
+       "what": "sort",
+       "columns": [
+        "name"
+       ]
+      },
+      {
+       "what": "pick",
+       "keep": true,
+       "columns": [
+        "problem"
+       ]
+      }
+     ],
+     "var": "good"
+    },
+    "flow": "clean"
+   },
+   "c_bad": {
+    "id": "c_bad",
+    "type": "data",
+    "title": "Those with a problem",
+    "x": 1640,
+    "y": 120,
+    "data": {
+     "list": "tidy",
+     "ops": [
+      {
+       "what": "filter",
+       "filters": [
+        {
+         "column": "problem",
+         "is": "filled",
+         "value": ""
+        }
+       ]
+      }
+     ],
+     "var": "bad"
+    },
+    "flow": "clean"
+   },
+   "c_make": {
+    "id": "c_make",
+    "type": "file",
+    "title": "Make the spreadsheet",
+    "x": 1960,
+    "y": 120,
+    "data": {
+     "op": "make",
+     "name": "visitors-clean",
+     "kind": "xlsx",
+     "data": "{{good}}",
+     "var": "made"
+    },
+    "flow": "clean"
+   },
+   "c_say": {
+    "id": "c_say",
+    "type": "set",
+    "title": "What to say",
+    "x": 2280,
+    "y": 120,
+    "data": {
+     "items": [
+      {
+       "var": "result",
+       "value": "{{len(list)}} lines came in. Clean: {{len(good)}}. Doubles taken out: {{len(tidy) - len(good) - len(bad)}}. To look at: {{len(bad)}}.\n\n[{{made.name}}]({{made.url}})\n\n{{join(map(bad, \"- \" + it.name + \": \" + it.problem), \"\\n\")}}"
+      }
+     ]
+    },
+    "flow": "clean"
+   },
+   "c_end": {
+    "id": "c_end",
+    "type": "end",
+    "title": "",
+    "x": 2600,
+    "y": 160,
+    "data": {},
+    "flow": "clean"
+   }
+  },
+  "edges": {
+   "e1": {
+    "id": "e1",
+    "from": "start",
+    "port": "next",
+    "to": "hello"
+   },
+   "e2": {
+    "id": "e2",
+    "from": "c0",
+    "port": "next",
+    "to": "c_how"
+   },
+   "e3": {
+    "id": "e3",
+    "from": "c_how",
+    "port": "file",
+    "to": "c_read"
+   },
+   "e4": {
+    "id": "e4",
+    "from": "c_read",
+    "port": "next",
+    "to": "c_tidy"
+   },
+   "e5": {
+    "id": "e5",
+    "from": "c_how",
+    "port": "rows",
+    "to": "c_paste"
+   },
+   "e6": {
+    "id": "e6",
+    "from": "c_paste",
+    "port": "next",
+    "to": "c_tidy"
+   },
+   "e7": {
+    "id": "e7",
+    "from": "c_how",
+    "port": "else",
+    "to": "c_nothing"
+   },
+   "e8": {
+    "id": "e8",
+    "from": "c_tidy",
+    "port": "next",
+    "to": "c_good"
+   },
+   "e9": {
+    "id": "e9",
+    "from": "c_good",
+    "port": "next",
+    "to": "c_bad"
+   },
+   "e10": {
+    "id": "e10",
+    "from": "c_bad",
+    "port": "next",
+    "to": "c_make"
+   },
+   "e11": {
+    "id": "e11",
+    "from": "c_make",
+    "port": "next",
+    "to": "c_say"
+   },
+   "e12": {
+    "id": "e12",
+    "from": "c_say",
+    "port": "next",
+    "to": "c_end"
+   },
+   "e13": {
+    "id": "e13",
+    "from": "c_good",
+    "port": "else",
+    "to": "c_bad"
+   },
+   "e14": {
+    "id": "e14",
+    "from": "c_bad",
+    "port": "else",
+    "to": "c_make"
+   }
+  },
+  "routines": {
+   "list": {
+    "order": 0,
+    "on": true,
+    "name": "Clean a list",
+    "when": "form",
+    "flow": "clean",
+    "open": false,
+    "reply": true,
+    "title": {
+     "en": "Clean a list of visitors"
+    },
+    "button": {
+     "en": "Clean it"
+    },
+    "sample": {
+     "body": {
+      "rows": "name,email,phone,visit\n  asha RAO,ASHA@Example.org,98450 12345,12 Dec 2026\nRavi Kumar,ravi@example.org,+91 98765-43210,2026-12-14\nAsha Rao,asha@example.org,9845012345,2026-12-12\nmeera das,meera(at)example.org,98450 55555,15 December 2026\nJOHN D'SOUZA,john@example.org,(080) 2286-6200,2026-12-16\nFatima Khan,fatima@example.org,12345,2026-12-17\nkiran  b,kiran@example.org,+91 99000 11122,18 Dec 2026\n"
+     }
+    }
+   }
+  },
+  "notes": {
+   "n1": {
+    "flow": "clean",
+    "x": 0,
+    "y": -260,
+    "w": 600,
+    "h": 230,
+    "text": "### List cleaner\n**Try it:** open Automate, “Clean a list”, and press “Run it now”. It uses seven messy lines. The result has a link to the clean spreadsheet, and says which lines need a look.\n\n**For real:** publish the bot, and open the form at the address shown there. Only colleagues who are signed in can use it. Drop a CSV or Excel file, or paste rows.\n\n**What to look at:** the steps under “Work on a list”. Each one has a table of what went in and came out, in the run and on the canvas.",
+    "color": "amber"
+   }
+  },
+  "tests": {
+   "t1": {
+    "name": "Seven messy lines",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "result",
+        "value": "7 lines came in"
+       },
+       {
+        "kind": "result",
+        "value": "Clean: 4. Doubles taken out: 1. To look at: 2"
+       },
+       {
+        "kind": "result",
+        "value": "Meera Das: The email address is wrong"
+       },
+       {
+        "kind": "result",
+        "value": "Fatima Khan: The phone number is too short"
+       }
+      ]
+     }
+    ],
+    "routine": "list"
+   },
+   "t2": {
+    "name": "Nothing at all is an error",
+    "steps": [
+     {
+      "expect": [
+       {
+        "kind": "failed",
+        "value": "neither a file nor"
+       }
+      ]
+     }
+    ],
+    "flow": "clean"
+   }
+  }
+ }
+}

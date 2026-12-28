@@ -1,0 +1,139 @@
+{
+  "id": "teams",
+  "kind": "channel",
+  "name": "Microsoft Teams",
+  "about": "Register an Azure Bot, connect it to Teams, and set its messaging endpoint to the webhook address shown here. Needs this server on a public HTTPS address.",
+  "docs": "https://learn.microsoft.com/azure/bot-service/rest-api/bot-framework-rest-connector-api-reference",
+  "fields": [
+    {
+      "key": "appId",
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "key": "appSecret",
+      "label": "Client secret",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "tenant",
+      "label": "Tenant ID",
+      "hint": "For a single-tenant bot. Older multi-tenant bots use botframework.com",
+      "required": true
+    },
+    {
+      "key": "login",
+      "label": "Sign-in address",
+      "value": "https://login.microsoftonline.com"
+    },
+    {
+      "key": "keys",
+      "label": "Address of the keys",
+      "value": "https://login.botframework.com/v1/.well-known/keys"
+    }
+  ],
+  "markup": "markdown",
+  "limit": 8000,
+  "webhook": {
+    "jwt": {
+      "issuer": "https://api.botframework.com",
+      "audience": "{{appId}}",
+      "keys": "{{keys}}"
+    }
+  },
+  "read": {
+    "items": "js: body.type === 'message' ? [body] : []",
+    "id": "item.id",
+    "peer": "item.conversation.id",
+    "name": "item.from.name",
+    "lang": "item.locale",
+    "text": "js: (item.text || '').replace(/<at>.*?<\\/at>/g, '').trim()",
+    "choice": "item.value.choice",
+    "keep": "js: ({ service: (item.serviceUrl || '').replace(/\\/+$/, '') })"
+  },
+  "calls": {
+    "token": {
+      "url": "{{login}}/{{tenant}}/oauth2/v2.0/token",
+      "encode": "form",
+      "body": {
+        "grant_type": "client_credentials",
+        "client_id": "{{appId}}",
+        "client_secret": "{{appSecret}}",
+        "scope": "https://api.botframework.com/.default"
+      },
+      "read": {
+        "token": "response.access_token",
+        "expires": "response.expires_in"
+      }
+    },
+    "typing": {
+      "url": "{{keep.service}}/v3/conversations/{{encode(peer)}}/activities",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "body": {
+        "type": "typing"
+      }
+    },
+    "text": {
+      "url": "{{keep.service}}/v3/conversations/{{encode(peer)}}/activities",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "body": {
+        "type": "message",
+        "textFormat": "markdown",
+        "text": "=text"
+      }
+    },
+    "choices": {
+      "max": 6,
+      "url": "{{keep.service}}/v3/conversations/{{encode(peer)}}/activities",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "body": {
+        "type": "message",
+        "attachments": [
+          {
+            "contentType": "application/vnd.microsoft.card.hero",
+            "content": {
+              "text": "=text",
+              "buttons": {
+                "$each": "choices",
+                "$do": {
+                  "type": "messageBack",
+                  "title": "{{it.label}}",
+                  "displayText": "{{it.label}}",
+                  "text": "{{it.label}}",
+                  "value": {
+                    "choice": "{{it.id}}"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "image": {
+      "when": "fileUrl",
+      "url": "{{keep.service}}/v3/conversations/{{encode(peer)}}/activities",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "body": {
+        "type": "message",
+        "text": "{{caption}}",
+        "attachments": [
+          {
+            "contentType": "image/*",
+            "contentUrl": "{{fileUrl}}",
+            "name": "{{name}}"
+          }
+        ]
+      }
+    }
+  }
+}

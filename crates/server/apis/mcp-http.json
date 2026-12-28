@@ -1,0 +1,12 @@
+{
+  "id": "mcp-http", "kind": "mcp", "name": "MCP server on the web",
+  "about": "Tools that another program offers through the Model Context Protocol, at an address.", "docs": "https://modelcontextprotocol.io/specification/latest/basic/transports/streamable-http",
+  "fields": [
+    { "key": "url", "label": "Address", "value": "http://127.0.0.1:3001/mcp", "required": true },
+    { "key": "key", "label": "Access token", "secret": true, "hint": "Sent as \"Authorization: Bearer …\". Empty sends nothing" },
+    { "key": "protocol", "label": "Protocol version", "hint": "Empty finds out by itself. Such as 2026-07-28 or 2025-11-25" }
+  ],
+  "calls": {
+    "rpc": { "url": "{{url}}", "timeout": 60, "headers": { "Authorization": "{{if(key, \"Bearer \" + key, \"\")}}" } }
+  }
+}

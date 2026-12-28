@@ -1,0 +1,47 @@
+{
+  "id": "oauth2",
+  "kind": "signin",
+  "name": "Another service",
+  "about": "For every service that lets people sign in with OAuth 2. Register an application there, with the address below as its redirect address. The addresses are in the service's documentation.",
+  "docs": "https://www.rfc-editor.org/rfc/rfc9700",
+  "fields": [
+    { "key": "authorize", "label": "Address to sign in", "required": true, "hint": "Also called authorization URL" },
+    { "key": "token", "label": "Address for tokens", "required": true, "hint": "Also called access token URL" },
+    { "key": "client", "label": "Client ID", "required": true },
+    { "key": "secret", "label": "Client secret", "secret": true, "hint": "Empty for services that don't give one" },
+    { "key": "scopes", "label": "Permissions", "hint": "Also called scopes, with spaces between them" },
+    { "key": "send", "label": "Client secret goes", "value": "form", "options": ["form", "header"] },
+    { "key": "resource", "label": "Used for", "hint": "Only for services that ask for a resource, such as MCP servers: their address" },
+    { "key": "issuer", "label": "Issuer", "hint": "Checked when the service says who it is" }
+  ],
+  "calls": {
+    "open": {
+      "method": "GET",
+      "url": "{{authorize}}",
+      "body": {
+        "client_id": "{{client}}", "redirect_uri": "{{back}}", "response_type": "code", "scope": "{{scopes}}", "state": "{{state}}",
+        "code_challenge": "{{challenge}}", "code_challenge_method": "S256", "resource": "{{resource}}"
+      }
+    },
+    "token": {
+      "url": "{{token}}",
+      "encode": "form",
+      "headers": { "Accept": "application/json", "Authorization": "{{if(send == \"header\", \"Basic \" + base64(client + \":\" + secret), \"\")}}" },
+      "body": {
+        "grant_type": "authorization_code", "code": "{{code}}", "redirect_uri": "{{back}}", "code_verifier": "{{verifier}}", "resource": "=if(resource, resource, null)",
+        "client_id": "=if(send == \"header\", null, client)", "client_secret": "=if(secret and send != \"header\", secret, null)"
+      },
+      "read": { "token": "response.access_token", "refresh": "response.refresh_token", "seconds": "response.expires_in", "scopes": "response.scope" }
+    },
+    "refresh": {
+      "url": "{{token}}",
+      "encode": "form",
+      "headers": { "Accept": "application/json", "Authorization": "{{if(send == \"header\", \"Basic \" + base64(client + \":\" + secret), \"\")}}" },
+      "body": {
+        "grant_type": "refresh_token", "refresh_token": "{{refresh}}", "resource": "=if(resource, resource, null)",
+        "client_id": "=if(send == \"header\", null, client)", "client_secret": "=if(secret and send != \"header\", secret, null)"
+      },
+      "read": { "token": "response.access_token", "refresh": "response.refresh_token", "seconds": "response.expires_in", "scopes": "response.scope" }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "matrix",
+  "kind": "channel",
+  "name": "Matrix (Element)",
+  "about": "Create an account for the bot on any Matrix server and paste its access token. Works with your own server on a local network, without internet. It accepts invitations by itself. Encrypted rooms aren't supported.",
+  "docs": "https://spec.matrix.org/latest/client-server-api/",
+  "fields": [
+    {
+      "key": "url",
+      "label": "Homeserver",
+      "value": "https://matrix.org",
+      "required": true
+    },
+    {
+      "key": "user",
+      "label": "The bot's user ID",
+      "hint": "@bot:example.org",
+      "required": true
+    },
+    {
+      "key": "token",
+      "label": "Access token",
+      "secret": true,
+      "required": true
+    }
+  ],
+  "markup": "plain",
+  "limit": 16000,
+  "read": {
+    "items": "js: fields.cursor ? Object.entries((body.rooms || {}).join || {}).flatMap(([room, r]) => ((r.timeline || {}).events || []).filter(e => e.type === 'm.room.message' && e.sender !== fields.user && (e.content || {}).msgtype !== 'm.notice' && ((e.content || {})['m.relates_to'] || {}).rel_type !== 'm.replace').map(e => ({ ...e, room }))) : []",
+    "joins": "js: Object.keys((body.rooms || {}).invite || {})",
+    "cursor": "body.next_batch",
+    "id": "item.event_id",
+    "peer": "item.room",
+    "name": "js: (item.sender || '').split(':')[0].slice(1)",
+    "text": "if(item.content.msgtype == \"m.text\", item.content.body, null)",
+    "voice": "if(item.content.msgtype == \"m.audio\", item.content.url, null)",
+    "file": "js: ['m.image', 'm.file', 'm.video'].includes((item.content || {}).msgtype) ? item.content.url : null",
+    "fileName": "item.content.body",
+    "lat": "js: ((item.content || {}).geo_uri || '').startsWith('geo:') ? Number(item.content.geo_uri.slice(4).split(',')[0]) : null",
+    "lon": "js: ((item.content || {}).geo_uri || '').startsWith('geo:') ? Number(item.content.geo_uri.slice(4).split(/[,;]/)[1]) : null"
+  },
+  "calls": {
+    "test": {
+      "method": "GET",
+      "url": "{{url}}/_matrix/client/v3/account/whoami",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "read": {
+        "name": "response.user_id"
+      }
+    },
+    "poll": {
+      "method": "GET",
+      "url": "{{url}}/_matrix/client/v3/sync?timeout=25000{{if(cursor, \"&since=\" + encode(cursor), \"\")}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "timeout": 45
+    },
+    "join": {
+      "url": "{{url}}/_matrix/client/v3/rooms/{{encode(join)}}/join",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {}
+    },
+    "typing": {
+      "method": "PUT",
+      "url": "{{url}}/_matrix/client/v3/rooms/{{encode(peer)}}/typing/{{encode(user)}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "typing": true,
+        "timeout": 10000
+      }
+    },
+    "text": {
+      "method": "PUT",
+      "url": "{{url}}/_matrix/client/v3/rooms/{{encode(peer)}}/send/m.room.message/{{random}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "msgtype": "m.text",
+        "body": "=text"
+      }
+    },
+    "upload": {
+      "url": "{{url}}/_matrix/media/v3/upload?filename={{encode(name)}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "encode": "file",
+      "read": {
+        "id": "response.content_uri"
+      }
+    },
+    "attach": {
+      "method": "PUT",
+      "url": "{{url}}/_matrix/client/v3/rooms/{{encode(peer)}}/send/m.room.message/{{random}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "msgtype": "m.{{kind}}",
+        "body": "{{default(caption, name)}}",
+        "url": "{{media}}",
+        "info": {
+          "mimetype": "{{mime}}",
+          "size": "=size"
+        }
+      }
+    },
+    "voice": {
+      "method": "PUT",
+      "url": "{{url}}/_matrix/client/v3/rooms/{{encode(peer)}}/send/m.room.message/{{random}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "body": {
+        "msgtype": "m.audio",
+        "body": "{{name}}",
+        "url": "{{media}}",
+        "info": {
+          "mimetype": "{{mime}}",
+          "size": "=size"
+        }
+      }
+    },
+    "download": {
+      "method": "GET",
+      "url": "{{url}}/_matrix/client/v1/media/download/{{replace(media, \"mxc://\", \"\")}}",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      }
+    }
+  }
+}

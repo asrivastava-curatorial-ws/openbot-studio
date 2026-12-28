@@ -1,0 +1,12 @@
+{
+  "id": "mcp-program", "kind": "mcp", "name": "MCP server on this computer",
+  "about": "A program that offers tools through the Model Context Protocol. OpenBot starts it when a tool is needed.", "docs": "https://modelcontextprotocol.io/specification/latest/basic/transports/stdio",
+  "fields": [
+    { "key": "command", "label": "Program", "value": "npx", "required": true, "hint": "Such as npx, uvx or docker" },
+    { "key": "args", "label": "What to pass to it", "hint": "Such as -y @modelcontextprotocol/server-filesystem /srv/documents" },
+    { "key": "folder", "label": "Run it in this folder", "hint": "Empty is OpenBot's own" },
+    { "key": "env", "label": "Settings and keys", "secret": true, "hint": "NAME=value, separated by spaces. Put quotes around values with spaces" },
+    { "key": "protocol", "label": "Protocol version", "hint": "Empty finds out by itself" }
+  ],
+  "run": ["{{command}}", "{{args}}"]
+}

@@ -1,0 +1,116 @@
+# Greetings and thanks: code | what visitors say to greet | to thank | the bot's hello | you're welcome |
+# goodbye | what else. An AI model wrote the first version; corrections by speakers are welcome.
+af | hallo, haai, goeie môre, goeiemôre, goeie middag, goeie naand, hoe gaan dit | dankie, baie dankie | Hallo! Hoe kan ek help? | Plesier! | Totsiens! | Wat wil u nog weet?
+am | ሰላም, ጤና ይስጥልኝ, እንደምን አደሩ, እንደምን ዋሉ, እንዴት ነዎት | አመሰግናለሁ, በጣም አመሰግናለሁ, እናመሰግናለን | ሰላም! ምን ልርዳዎት? | ምንም አይደል! | ደህና ይሁኑ! | ሌላ ምን ማወቅ ይፈልጋሉ?
+ar | مرحبا, أهلا, أهلا وسهلا, السلام عليكم, صباح الخير, مساء الخير, كيف حالك | شكرا, شكرا جزيلا, شكرا لك | مرحبًا! كيف يمكنني مساعدتك؟ | على الرحب والسعة! | مع السلامة! | ماذا تريد أن تعرف أيضًا؟
+as | নমস্কাৰ, হেল্ল', হাই, শুভ ৰাতিপুৱা, শুভ সন্ধিয়া, কেনে আছে | ধন্যবাদ, বহুত ধন্যবাদ, অশেষ ধন্যবাদ | নমস্কাৰ! মই আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ? | আপোনাক স্বাগতম! | বিদায়! পুনৰ আহিব। | আৰু কি জানিব বিচাৰে?
+az | salam, salam əleyküm, sabahınız xeyir, günortanız xeyir, axşamınız xeyir, necəsiniz | təşəkkür edirəm, çox sağ olun, sağ olun, təşəkkürlər | Salam! Sizə necə kömək edə bilərəm? | Buyurun! | Sağ olun, hələlik! | Daha nə bilmək istəyirsiniz?
+be | прывітанне, вітаю, добры дзень, добрай раніцы, добры вечар, як справы | дзякуй, вялікі дзякуй, дзякую | Вітаю! Чым магу дапамагчы? | Калі ласка! | Да пабачэння! | Што яшчэ вы хочаце ведаць?
+bg | здравей, здравейте, здрасти, добро утро, добър ден, добър вечер, как сте | благодаря, много благодаря, мерси | Здравейте! С какво мога да помогна? | Моля! | Довиждане! | Какво още искате да знаете?
+bho | प्रणाम, नमस्ते, राम राम, हैलो, का हाल बा | धन्यवाद, बहुत धन्यवाद | प्रणाम! हम रउआ के का मदद कर सकीला? | रउआ के स्वागत बा! | फेर मिलब! | अउर का जानल चाहत बानी?
+bn | নমস্কার, হ্যালো, হাই, আসসালামু আলাইকুম, আদাব, সুপ্রভাত, শুভ সকাল, শুভ সন্ধ্যা, কেমন আছেন | ধন্যবাদ, অনেক ধন্যবাদ, আপনাকে ধন্যবাদ | হ্যালো! কীভাবে সাহায্য করতে পারি? | আপনাকে স্বাগতম! | বিদায়! আবার আসবেন। | আর কী জানতে চান?
+brx | खुलुमबाय, हेल्ल' | साबायखर, गोबां साबायखर | खुलुमबाय! आं नोंथांनो माबोरै हेफाजाब होनो हागोन? | बरायबाय! | गोजौ! | नोंथाङा आरो मा मिथिनो लुबैयो?
+bs | zdravo, ćao, dobar dan, dobro jutro, dobro veče, selam, kako ste | hvala, hvala lijepo, puno hvala | Zdravo! Kako mogu pomoći? | Nema na čemu! | Doviđenja! | Šta još želite znati?
+ca | hola, bon dia, bona tarda, bona nit, com va, com esteu | gràcies, moltes gràcies, merci | Hola! En què puc ajudar-vos? | De res! | Adéu! | Què més voleu saber?
+ceb | kumusta, hello, hi, maayong buntag, maayong hapon, maayong gabii | salamat, daghang salamat | Kumusta! Unsay akong ikatabang? | Walay sapayan! | Babay! | Unsa pay gusto nimong mahibaloan?
+ckb | سڵاو, سڵاو لێتان, بەیانیت باش, ئێوارەت باش, چۆنی, چۆنن | سوپاس, زۆر سوپاس, دەستت خۆش | سڵاو! چۆن دەتوانم یارمەتیتان بدەم؟ | شایەنی نییە! | خواتان لەگەڵ! | چی تر دەتانەوێت بزانن؟
+cs | ahoj, dobrý den, dobré ráno, dobrý večer, čau, zdravím, jak se máte | děkuji, děkuju, díky, moc děkuji | Dobrý den! Jak vám mohu pomoci? | Není zač! | Na shledanou! | Co dalšího byste chtěli vědět?
+cy | helo, shwmae, bore da, prynhawn da, noswaith dda, sut mae, sut ydych chi | diolch, diolch yn fawr | Helo! Sut alla i helpu? | Croeso! | Hwyl fawr! | Beth arall hoffech chi ei wybod?
+da | hej, goddag, godmorgen, god aften, hejsa, hvordan går det | tak, mange tak, tusind tak | Hej! Hvad kan jeg hjælpe med? | Selv tak! | Farvel! | Hvad vil du ellers vide?
+de | hallo, hi, guten morgen, guten tag, guten abend, grüß gott, servus, moin, wie geht es ihnen, wie geht's | danke, vielen dank, danke schön, dankeschön, dankesehr | Hallo! Wie kann ich helfen? | Gern geschehen! | Auf Wiedersehen! | Was möchten Sie noch wissen?
+doi | नमस्कार, नमस्ते, जै माता दी, के हाल ऐ | धन्नवाद, मता धन्नवाद, शुक्रिया | नमस्कार! मैं तुंदी के मदद करी सकनां? | तुंदा सुआगत ऐ! | विदा! फ्ही मिलगे। | होर के जानना चांह्‌दे ओ?
+el | γεια, γεια σας, γεια σου, καλημέρα, καλησπέρα, χαίρετε, τι κάνετε | ευχαριστώ, σας ευχαριστώ, ευχαριστώ πολύ | Γεια σας! Πώς μπορώ να βοηθήσω; | Παρακαλώ! | Αντίο σας! | Τι άλλο θα θέλατε να μάθετε;
+en | hello, hi, hey, hi there, hello there, good morning, good afternoon, good evening, greetings, namaste, how are you, how do you do | thanks, thank you, thank you very much, thanks a lot, many thanks, thx, ty, cheers | Hello! How can I help you? | You're welcome! | Goodbye! | What else would you like to know?
+eo | saluton, bonan matenon, bonan tagon, bonan vesperon, kiel vi fartas | dankon, multan dankon | Saluton! Kiel mi povas helpi? | Nedankinde! | Ĝis revido! | Kion alian vi volas scii?
+es | hola, buenos días, buenas tardes, buenas noches, buenas, qué tal, cómo está, cómo estás | gracias, muchas gracias, mil gracias | ¡Hola! ¿En qué puedo ayudarle? | ¡De nada! | ¡Hasta luego! | ¿Qué más le gustaría saber?
+et | tere, tere hommikust, tere päevast, tere õhtust, tervist, kuidas läheb | aitäh, tänan, suur aitäh, tänan väga | Tere! Kuidas saan aidata? | Palun! | Nägemist! | Mida veel soovite teada?
+eu | kaixo, egun on, arratsalde on, gabon, zer moduz | eskerrik asko, mila esker, esker | Kaixo! Nola lagundu dezaket? | Ez horregatik! | Agur! | Zer gehiago jakin nahi duzu?
+fa | سلام, سلام علیکم, درود, صبح بخیر, عصر بخیر, شب بخیر, حال شما چطور است, خوبی | ممنون, متشکرم, مرسی, خیلی ممنون, سپاس, سپاسگزارم | سلام! چطور می‌توانم کمکتان کنم؟ | خواهش می‌کنم! | خداحافظ! | دیگر چه می‌خواهید بدانید؟
+fi | hei, moi, terve, hyvää huomenta, hyvää päivää, hyvää iltaa, moikka, mitä kuuluu | kiitos, paljon kiitoksia, kiitti, kiitos paljon | Hei! Miten voin auttaa? | Ole hyvä! | Näkemiin! | Mitä muuta haluaisit tietää?
+fil | kumusta, kamusta, hello, hi, magandang umaga, magandang hapon, magandang gabi, kumusta ka | salamat, maraming salamat, salamat po, maraming salamat po | Kumusta! Paano ako makakatulong? | Walang anuman! | Paalam! | Ano pa ang gusto ninyong malaman?
+fr | bonjour, salut, bonsoir, coucou, comment allez-vous, ça va | merci, merci beaucoup, je vous remercie | Bonjour ! Comment puis-je vous aider ? | Je vous en prie ! | Au revoir ! | Que souhaitez-vous savoir d'autre ?
+ga | dia duit, haigh, maidin mhaith, tráthnóna maith, conas atá tú | go raibh maith agat, go raibh míle maith agat | Dia duit! Conas is féidir liom cabhrú leat? | Fáilte romhat! | Slán! | Cad eile ba mhaith leat a fhios a bheith agat?
+gl | ola, bos días, bo día, boas tardes, boas noites, que tal | grazas, moitas grazas | Ola! En que podo axudar? | De nada! | Adeus! | Que máis quere saber?
+gu | નમસ્તે, નમસ્કાર, હેલો, હાય, કેમ છો, શુભ સવાર, જય શ્રી કૃષ્ણ | આભાર, ખૂબ આભાર, ધન્યવાદ, થેન્ક યુ | નમસ્તે! હું તમારી શું મદદ કરી શકું? | તમારું સ્વાગત છે! | આવજો! | બીજું શું જાણવું છે?
+ha | sannu, sannunku, barka, ina kwana, ina wuni, salamu alaikum, yaya kake | na gode, nagode, na gode sosai | Sannu! Ta yaya zan taimaka muku? | Babu damuwa! | Sai an jima! | Me kuma kuke so ku sani?
+he | שלום, היי, הי, בוקר טוב, צהריים טובים, ערב טוב, מה שלומך, מה נשמע | תודה, תודה רבה, תודה לך | שלום! איך אפשר לעזור? | בבקשה! | להתראות! | מה עוד תרצו לדעת?
+hi | नमस्ते, नमस्कार, हेलो, हैलो, हाय, प्रणाम, राम राम, सुप्रभात, शुभ संध्या, आप कैसे हैं, कैसे हो | धन्यवाद, शुक्रिया, बहुत धन्यवाद, बहुत बहुत धन्यवाद, थैंक यू, थैंक्स | नमस्ते! आपकी क्या मदद करूँ? | आपका स्वागत है! | अलविदा! फिर मिलेंगे। | आप और क्या जानना चाहेंगे?
+hne | जय जोहार, जोहार, राम राम, नमस्ते, का हाल हे | धन्यवाद, अब्बड़ धन्यवाद | जय जोहार! मैं आपके का मदद कर सकत हंव? | आपके स्वागत हे! | राम राम! फेर मिलबो। | अउ का जानना चाहत हव?
+hr | bok, pozdrav, dobar dan, dobro jutro, dobra večer, kako ste | hvala, hvala lijepa, puno hvala | Pozdrav! Kako mogu pomoći? | Nema na čemu! | Doviđenja! | Što još želite znati?
+ht | bonjou, bonswa, alo, salye, kijan ou ye, sak pase | mèsi, mèsi anpil | Bonjou! Kijan mwen ka ede w? | Padekwa! | Orevwa! | Ki lòt bagay ou ta renmen konnen?
+hu | szia, sziasztok, helló, jó reggelt, jó napot, jó estét, üdvözlöm, hogy van | köszönöm, köszi, köszönöm szépen, nagyon köszönöm | Üdvözlöm! Miben segíthetek? | Szívesen! | Viszontlátásra! | Mit szeretne még tudni?
+hy | բարև, բարև ձեզ, ողջույն, բարի լույս, բարի երեկո, ինչպես եք | շնորհակալություն, շատ շնորհակալ եմ, մերսի, շնորհակալ եմ | Բարև ձեզ։ Ինչո՞վ կարող եմ օգնել։ | Խնդրեմ։ | Ցտեսություն։ | Էլ ի՞նչ կցանկանայիք իմանալ։
+id | halo, hai, hi, selamat pagi, selamat siang, selamat sore, selamat malam, apa kabar, assalamualaikum | terima kasih, makasih, terima kasih banyak, trims | Halo! Ada yang bisa saya bantu? | Sama-sama! | Sampai jumpa! | Apa lagi yang ingin Anda ketahui?
+ig | ndewo, nnọọ, ụtụtụ ọma, ehihie ọma, mgbede ọma, kedu ka ị mere, kedu | daalụ, imela, daalụ nke ukwuu | Ndewo! Kedu ka m ga-esi nyere gị aka? | Nnọọ! | Ka ọ dị! | Gịnị ọzọ ị chọrọ ịma?
+is | halló, hæ, góðan daginn, góðan dag, gott kvöld, sæl, sæll, hvað segirðu | takk, takk fyrir, takk kærlega, kærar þakkir | Halló! Hvernig get ég aðstoðað? | Verði þér að góðu! | Bless! | Hvað fleira viltu vita?
+it | ciao, salve, buongiorno, buon pomeriggio, buonasera, come sta, come va | grazie, grazie mille, molte grazie | Salve! Come posso aiutarla? | Prego! | Arrivederci! | Che altro vorrebbe sapere?
+ja | こんにちは, おはよう, おはようございます, こんばんは, はじめまして, もしもし, やあ, お元気ですか | ありがとう, ありがとうございます, ありがとうございました, どうも, 感謝します | こんにちは！何をお手伝いしましょうか？ | どういたしまして！ | さようなら！ | ほかに知りたいことはありますか？
+jv | halo, sugeng enjing, sugeng siang, sugeng sonten, sugeng dalu, pripun kabaripun, piye kabare | matur nuwun, maturnuwun, suwun, matur sembah nuwun | Sugeng rawuh! Wonten ingkang saged kula bantu? | Sami-sami! | Sugeng tindak! | Punapa malih ingkang badhe panjenengan mangertosi?
+ka | გამარჯობა, დილა მშვიდობისა, საღამო მშვიდობისა, სალამი, როგორ ხართ | მადლობა, გმადლობთ, დიდი მადლობა | გამარჯობა! რით შემიძლია დაგეხმაროთ? | არაფრის! | ნახვამდის! | კიდევ რისი ცოდნა გსურთ?
+kk | сәлем, сәлеметсіз бе, ассалаумағалейкум, қайырлы таң, қайырлы күн, қайырлы кеш, қалыңыз қалай | рақмет, рахмет, көп рақмет, үлкен рақмет | Сәлеметсіз бе! Қалай көмектесе аламын? | Оқасы жоқ! | Сау болыңыз! | Тағы не білгіңіз келеді?
+km | សួស្តី, ជំរាបសួរ, អរុណសួស្តី, សុខសប្បាយទេ | អរគុណ, អរគុណច្រើន, សូមអរគុណ | សួស្តី! តើខ្ញុំអាចជួយអ្វីបាន? | មិនអីទេ! | លាហើយ! | តើអ្នកចង់ដឹងអ្វីទៀត?
+kn | ನಮಸ್ಕಾರ, ನಮಸ್ತೆ, ಹಲೋ, ಹಾಯ್, ಶುಭೋದಯ, ಶುಭ ಸಂಜೆ, ಹೇಗಿದ್ದೀರಿ, ಹೇಗಿದ್ದೀರಾ | ಧನ್ಯವಾದ, ಧನ್ಯವಾದಗಳು, ತುಂಬಾ ಧನ್ಯವಾದಗಳು, ಥ್ಯಾಂಕ್ಸ್, ಥ್ಯಾಂಕ್ ಯೂ | ನಮಸ್ಕಾರ! ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? | ಪರವಾಗಿಲ್ಲ! | ಹೋಗಿ ಬನ್ನಿ! | ಇನ್ನೇನು ತಿಳಿಯಬೇಕು?
+ko | 안녕, 안녕하세요, 안녕하십니까, 반갑습니다, 좋은 아침, 여보세요 | 고마워요, 고맙습니다, 감사합니다, 감사해요, 고마워 | 안녕하세요! 무엇을 도와드릴까요? | 천만에요! | 안녕히 가세요! | 더 궁금한 점이 있으신가요?
+kok | नमस्कार, देव बरो दीस दिवं, हॅलो, कसो आसा, कशें आसात | देव बरें करूं, धन्यवाद, उपकार | नमस्कार! हांव तुमकां कशी मजत करूं? | येवकार! | मेळया! | आनीक कितें जाणून घेवपाचें आसा?
+ks | سلام, آداب, نمسکار, اسلام علیکم | شُکریہ, مہربانی | آداب! بہٕ کیا مَدَد ہیٚکہٕ کٔرِتھ؟ | کانٛہہ کَتھ چھےٚ نہٕ! | خۄداے حافِظ! | بیٛاکھ کیا چھُو زانُن؟
+ku | silav, merheba, rojbaş, roj baş, beyanî baş, êvar baş, çawa yî, tu çawa yî | spas, gelek spas, zor spas | Silav! Ez çawa dikarim alîkariya we bikim? | Ser çavan! | Bi xatirê we! | Hûn dixwazin çi din bizanin?
+ky | салам, саламатсызбы, кутман таң, кутман күн, кутман кеч, кандайсыз | рахмат, чоң рахмат, ыракмат | Саламатсызбы! Кантип жардам бере алам? | Эч нерсе эмес! | Жакшы барыңыз! | Дагы эмнени билгиңиз келет?
+la | salve, salvete, ave, bonum diem, ut vales, quid agis | gratias, gratias ago, gratias tibi ago, multas gratias | Salve! Quomodo te iuvare possum? | Libenter! | Vale! | Quid aliud scire vis?
+lb | moien, hallo, bonjour, gudde moien, gudden owend, wéi geet et | merci, villmools merci, ech soen iech merci | Moien! Wéi kann ech hëllefen? | Gär geschitt! | Äddi! | Wat wëllt Dir nach wëssen?
+lo | ສະບາຍດີ, ສະບາຍດີບໍ່, ສະບາຍດີຕອນເຊົ້າ | ຂອບໃຈ, ຂອບໃຈຫຼາຍໆ, ຂອບໃຈຫຼາຍ | ສະບາຍດີ! ໃຫ້ຊ່ວຍຫຍັງໄດ້ແດ່? | ບໍ່ເປັນຫຍັງ! | ລາກ່ອນ! | ຢາກຮູ້ຫຍັງອີກບໍ່?
+lt | labas, sveiki, laba diena, labas rytas, labas vakaras, kaip sekasi | ačiū, dėkoju, labai ačiū, dėkui | Sveiki! Kuo galiu padėti? | Prašom! | Viso gero! | Ką dar norėtumėte sužinoti?
+lv | sveiki, čau, labdien, labrīt, labvakar, kā iet, kā jums klājas | paldies, liels paldies | Sveiki! Kā varu palīdzēt? | Lūdzu! | Uz redzēšanos! | Ko vēl vēlaties uzzināt?
+mai | प्रणाम, नमस्कार, नमस्ते, की हाल अछि, केना छी | धन्यवाद, बहुत धन्यवाद | प्रणाम! हम अहाँक की मदद क' सकैत छी? | अहाँक स्वागत अछि! | विदा! फेर भेंट होयत। | आर की जानय चाहैत छी?
+mg | salama, manao ahoana, miarahaba, salama tompoko, inona ny vaovao | misaotra, misaotra betsaka, misaotra tompoko | Salama! Inona no azoko anampiana anao? | Tsy misy fisaorana! | Veloma! | Inona koa no tianao ho fantatra?
+mk | здраво, добар ден, добро утро, добровечер, добра вечер, како сте | благодарам, фала, многу благодарам | Здраво! Како можам да помогнам? | Нема на што! | Довидување! | Што друго сакате да знаете?
+ml | നമസ്കാരം, നമസ്തേ, ഹലോ, ഹായ്, സുപ്രഭാതം, ശുഭസായാഹ്നം, സുഖമാണോ | നന്ദി, വളരെ നന്ദി, താങ്ക്സ്, താങ്ക്യൂ | നമസ്കാരം! ഞാൻ എങ്ങനെ സഹായിക്കണം? | സന്തോഷം! | പോയി വരൂ! | വേറെ എന്താണ് അറിയേണ്ടത്?
+mn | сайн уу, сайн байна уу, өглөөний мэнд, оройн мэнд, юу байна | баярлалаа, маш их баярлалаа, гялайлаа | Сайн байна уу! Юугаар туслах вэ? | Зүгээр! | Баяртай! | Өөр юу мэдэхийг хүсэж байна вэ?
+mni | খুরুমজরি, হ্যালো, হায়, কমদৌরি | থাগৎচরি, য়াম্না থাগৎচরি | খুরুমজরি! ঐনা করি মতেং পাংবা য়াগনি? | তরাম্না ওকচরি! | চৎলগে! | অতোপ্পা করি খঙনিংবগে?
+mr | नमस्कार, नमस्ते, हॅलो, हाय, राम राम, शुभ सकाळ, शुभ संध्याकाळ, कसे आहात | धन्यवाद, आभारी आहे, खूप धन्यवाद, थँक्यू, मनःपूर्वक आभार | नमस्कार! मी आपली काय मदत करू? | आपले स्वागत आहे! | पुन्हा भेटू! | आणखी काय जाणून घ्यायचे आहे?
+ms | helo, hai, hi, selamat pagi, selamat tengah hari, selamat petang, selamat malam, apa khabar, assalamualaikum | terima kasih, terima kasih banyak, tq | Helo! Apa yang boleh saya bantu? | Sama-sama! | Selamat tinggal! | Apa lagi yang anda ingin tahu?
+mt | bonġu, hello, merħba, bonswa, l-għodwa t-tajba, kif inti | grazzi, grazzi ħafna | Merħba! Kif nista' ngħinek? | M'hemmx għalfejn! | Saħħa! | X'iktar tixtieq tkun taf?
+my | မင်္ဂလာပါ, ဟဲလို, မင်္ဂလာနံနက်ခင်းပါ, နေကောင်းလား | ကျေးဇူးတင်ပါတယ်, ကျေးဇူးပါ, ကျေးဇူးအများကြီးတင်ပါတယ် | မင်္ဂလာပါ! ဘာကူညီပေးရမလဲ? | ရပါတယ်! | နောက်မှတွေ့မယ်! | တခြား ဘာသိချင်ပါသလဲ?
+nb | hei, hallo, god dag, god morgen, god kveld, heisann, hvordan går det | takk, tusen takk, mange takk, takk skal du ha | Hei! Hva kan jeg hjelpe med? | Bare hyggelig! | Ha det bra! | Hva mer vil du vite?
+ne | नमस्ते, नमस्कार, हेलो, हाई, शुभ प्रभात, कस्तो छ, सन्चै हुनुहुन्छ | धन्यवाद, धेरै धन्यवाद, थ्याङ्क यु | नमस्ते! म तपाईंलाई के सहयोग गर्न सक्छु? | तपाईंलाई स्वागत छ! | फेरि भेटौंला! | अरू के जान्न चाहनुहुन्छ?
+nl | hallo, hoi, hey, goedemorgen, goedemiddag, goedenavond, goedendag, dag, hoe gaat het | dank je, dank u, bedankt, dank je wel, dank u wel, hartelijk dank | Hallo! Waarmee kan ik helpen? | Graag gedaan! | Tot ziens! | Wat wilt u nog meer weten?
+ny | moni, moni nonse, muli bwanji, mwadzuka bwanji, mwaswera bwanji | zikomo, zikomo kwambiri | Moni! Ndingakuthandizeni bwanji? | Palibe vuto! | Tsalani bwino! | Mukufunanso kudziwa chiyani?
+om | akkam, nagaa, harka fuune, akkam bulte, akkam oolte, ashamaa | galatoomi, galatoomaa, baay'ee galatoomaa | Ashamaa! Maal isin gargaaru? | Rakkoo hin qabu! | Nagaatti! | Maal dabalataan beekuu barbaaddu?
+or | ନମସ୍କାର, ହେଲୋ, ହାଏ, ସୁପ୍ରଭାତ, ଶୁଭ ସନ୍ଧ୍ୟା, କେମିତି ଅଛନ୍ତି | ଧନ୍ୟବାଦ, ବହୁତ ଧନ୍ୟବାଦ, ଅନେକ ଧନ୍ୟବାଦ | ନମସ୍କାର! ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି? | ଆପଣଙ୍କୁ ସ୍ୱାଗତ! | ବିଦାୟ! ପୁଣି ଦେଖାହେବ। | ଆଉ କଣ ଜାଣିବାକୁ ଚାହାଁନ୍ତି?
+pa | ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਨਮਸਤੇ, ਹੈਲੋ, ਹਾਇ, ਸ਼ੁਭ ਸਵੇਰ, ਕੀ ਹਾਲ ਹੈ, ਕਿਵੇਂ ਹੋ | ਧੰਨਵਾਦ, ਸ਼ੁਕਰੀਆ, ਬਹੁਤ ਧੰਨਵਾਦ, ਮਿਹਰਬਾਨੀ | ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰਾਂ? | ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ! | ਅਲਵਿਦਾ! ਫਿਰ ਮਿਲਾਂਗੇ। | ਹੋਰ ਕੀ ਜਾਣਨਾ ਚਾਹੋਗੇ?
+pl | cześć, dzień dobry, dobry wieczór, hej, witam, siema, jak się masz | dziękuję, dzięki, dziękuję bardzo, wielkie dzięki | Dzień dobry! W czym mogę pomóc? | Proszę bardzo! | Do widzenia! | Co jeszcze chcieliby Państwo wiedzieć?
+ps | سلام, السلام علیکم, سهار مو په خیر, ماښام مو په خیر, څنګه یاست, ستړی مه شې | مننه, ډېره مننه, تشکر | سلام! څنګه مرسته درسره وکړم؟ | هر کله راشئ! | د خدای په امان! | نور څه غواړئ پوه شئ؟
+pt | olá, oi, bom dia, boa tarde, boa noite, tudo bem, como vai, como está | obrigado, obrigada, muito obrigado, muito obrigada, valeu | Olá! Como posso ajudar? | De nada! | Até logo! | O que mais gostaria de saber?
+raj | राम राम, राम राम सा, खम्मा घणी, नमस्ते, जय श्री कृष्ण, कांई हाल है | धन्यवाद, घणो धन्यवाद, आभार | राम राम सा! म्हैं आपरी कांई मदद करूं? | आपरो स्वागत है! | राम राम! फेरूं मिलस्यां। | और कांई जाणणो चावो हो?
+ro | bună, bună ziua, salut, bună dimineața, bună seara, ce mai faceți, ce faci | mulțumesc, mersi, mulțumesc mult, vă mulțumesc, multumesc | Bună ziua! Cu ce vă pot ajuta? | Cu plăcere! | La revedere! | Ce altceva ați dori să știți?
+ru | привет, здравствуйте, здравствуй, добрый день, доброе утро, добрый вечер, приветствую, как дела | спасибо, большое спасибо, благодарю, спасибо большое | Здравствуйте! Чем могу помочь? | Пожалуйста! | До свидания! | Что ещё вы хотели бы узнать?
+rw | muraho, mwaramutse, mwiriwe, bite, amakuru, mwaramutseho | murakoze, urakoze, murakoze cyane | Muraho! Nabafasha nte? | Nta kibazo! | Murabeho! | Ni iki kindi mwifuza kumenya?
+sa | नमस्ते, नमस्कारः, नमो नमः, सुप्रभातम्, शुभसन्ध्या, कथमस्ति, कुशलं वा | धन्यवादः, धन्यवादाः, बहु धन्यवादः | नमस्ते! अहं कथं साहाय्यं करवाणि? | स्वागतम्! | पुनर्मिलामः! | अन्यत् किं ज्ञातुम् इच्छति?
+sat | ᱡᱚᱦᱟᱨ, ᱦᱮᱞᱚ, ᱪᱮᱫ ᱞᱮᱠᱟ ᱢᱮᱱᱟᱢᱟ | ᱥᱟᱨᱦᱟᱣ, ᱟᱹᱰᱤ ᱥᱟᱨᱦᱟᱣ | ᱡᱚᱦᱟᱨ! ᱪᱮᱫ ᱜᱚᱲᱚ ᱮᱢᱟᱢᱟ? | ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ! | ᱡᱚᱦᱟᱨ! | ᱟᱨ ᱪᱮᱫ ᱵᱟᱰᱟᱭ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ?
+sd | سلام, السلام عليڪم, صبح بخير, شام بخير, ڪيئن آهيو | مهرباني, وڏي مهرباني, شڪريو, توهان جي مهرباني | سلام! آئون توهان جي ڪهڙي مدد ڪريان؟ | ڀليڪار! | خدا حافظ! | توهان ٻيو ڇا ڄاڻڻ چاهيو ٿا؟
+si | ආයුබෝවන්, හෙලෝ, හායි, සුභ උදෑසනක්, සුභ සන්ධ්‍යාවක්, කොහොමද | ස්තුතියි, බොහොම ස්තුතියි, තෑන්ක්ස් | ආයුබෝවන්! මම උදව් කරන්නේ කෙසේද? | සතුටුයි! | ගිහින් එන්න! | තව මොනවද දැනගන්න ඕනේ?
+sk | ahoj, dobrý deň, dobré ráno, dobrý večer, čau, ako sa máte | ďakujem, vďaka, ďakujem pekne, veľmi pekne ďakujem | Dobrý deň! Ako vám môžem pomôcť? | Nemáte za čo! | Dovidenia! | Čo ďalšie by ste chceli vedieť?
+sl | živjo, zdravo, pozdravljeni, dober dan, dobro jutro, dober večer, kako ste | hvala, najlepša hvala, hvala lepa | Pozdravljeni! Kako lahko pomagam? | Prosim! | Nasvidenje! | Kaj še želite vedeti?
+sn | mhoro, mhoroi, makadii, mangwanani, masikati, manheru, makadini | ndatenda, maita basa, tatenda, mazvita | Mhoroi! Ndingakubatsirai sei? | Hazvina mhosva! | Chisarai zvakanaka! | Chii chimwe chamungada kuziva?
+so | salaan, salaam, asalaamu calaykum, iska warran, subax wanaagsan, galab wanaagsan, habeen wanaagsan | mahadsanid, aad baad u mahadsan tahay, waad mahadsan tahay | Salaan! Sideen kuu caawin karaa? | Adaa mudan! | Nabad gelyo! | Maxaa kale oo aad rabtaa inaad ogaato?
+sq | përshëndetje, tungjatjeta, mirëdita, mirëmëngjes, mirëmbrëma, ç'kemi, si jeni | faleminderit, shumë faleminderit, ju faleminderit | Përshëndetje! Si mund t'ju ndihmoj? | S'ka përse! | Mirupafshim! | Çfarë tjetër dëshironi të dini?
+sr | здраво, добар дан, добро јутро, добро вече, ћао, како сте, zdravo, dobar dan, dobro jutro, dobro veče, ćao | хвала, хвала лепо, много хвала, hvala, hvala lepo | Здраво! Како могу да помогнем? | Нема на чему! | Довиђења! | Шта још желите да знате?
+su | halo, sampurasun, wilujeng enjing, wilujeng siang, wilujeng sonten, kumaha damang | hatur nuhun, nuhun, hatur nuhun pisan | Sampurasun! Aya nu tiasa dibantos? | Sami-sami! | Wilujeng angkat! | Naon deui nu hoyong dipikanyaho?
+sv | hej, hallå, god morgon, god dag, god kväll, tjena, hejsan, hur mår du | tack, tack så mycket, tusen tack | Hej! Hur kan jag hjälpa dig? | Varsågod! | Hej då! | Vad mer vill du veta?
+sw | jambo, habari, hujambo, habari za asubuhi, habari za jioni, shikamoo, mambo, salamu | asante, asante sana, shukrani, nashukuru | Habari! Nikusaidie vipi? | Karibu! | Kwaheri! | Ungependa kujua nini kingine?
+ta | வணக்கம், ஹலோ, ஹாய், காலை வணக்கம், மாலை வணக்கம், எப்படி இருக்கிறீர்கள் | நன்றி, மிக்க நன்றி, ரொம்ப நன்றி, தேங்க்ஸ் | வணக்கம்! நான் எப்படி உதவலாம்? | பரவாயில்லை! | போய் வாருங்கள்! | வேறு என்ன தெரிந்துகொள்ள வேண்டும்?
+tcy | ನಮಸ್ಕಾರ, ಹಲೋ, ಎಂಚ ಉಲ್ಲರ್ | ಸೊಲ್ಮೆಲು, ಧನ್ಯವಾದ, ಮಸ್ತ್ ಸೊಲ್ಮೆಲು | ನಮಸ್ಕಾರ! ಯಾನ್ ಎಂಚ ಸಹಾಯ ಮಲ್ಪೊಡು? | ಪರ್ವಾಗಿಜ್ಜಿ! | ಪೋದು ಬಲೆ! | ಬೊಕ್ಕ ದಾದ ತೆರಿಯೊಡು?
+te | నమస్కారం, నమస్తే, హలో, హాయ్, శుభోదయం, శుభ సాయంత్రం, ఎలా ఉన్నారు | ధన్యవాదాలు, థాంక్స్, థాంక్యూ, చాలా ధన్యవాదాలు, కృతజ్ఞతలు | నమస్కారం! నేను ఎలా సహాయం చేయగలను? | పర్వాలేదు! | వెళ్ళి రండి! | ఇంకా ఏమి తెలుసుకోవాలి?
+tg | салом, ассалому алайкум, субҳ ба хайр, рӯз ба хайр, шом ба хайр, чӣ хел шумо | ташаккур, раҳмат, ташаккури зиёд | Салом! Чӣ тавр кӯмак карда метавонам? | Саломат бошед! | Хайр, то дидан! | Боз чиро донистан мехоҳед?
+th | สวัสดี, สวัสดีครับ, สวัสดีค่ะ, หวัดดี, ฮัลโหล, อรุณสวัสดิ์, สบายดีไหม | ขอบคุณ, ขอบคุณครับ, ขอบคุณค่ะ, ขอบคุณมาก, ขอบใจ | สวัสดี! มีอะไรให้ช่วยไหม | ด้วยความยินดี! | ลาก่อน! | อยากทราบอะไรอีกไหม
+ti | ሰላም, ሰላማት, ከመይ ኣለኹም, ከመይ ሓዲርኩም, ከመይ ውዒልኩም | የቐንየለይ, የቐንየልና, ብጣዕሚ የቐንየለይ | ሰላም! ብምንታይ ክሕግዘኩም? | ገንዘብኩም! | ደሓን ኩኑ! | ካልእ እንታይ ክትፈልጡ ትደልዩ?
+tr | merhaba, selam, günaydın, iyi günler, iyi akşamlar, nasılsınız, naber, selamün aleyküm | teşekkürler, teşekkür ederim, sağ olun, sağ ol, çok teşekkürler | Merhaba! Nasıl yardımcı olabilirim? | Rica ederim! | Hoşça kalın! | Başka ne öğrenmek istersiniz?
+uk | привіт, вітаю, добрий день, доброго ранку, добрий вечір, доброго дня, як справи | дякую, щиро дякую, дуже дякую, спасибі | Вітаю! Чим можу допомогти? | Будь ласка! | До побачення! | Що ще ви хотіли б дізнатися?
+ur | السلام علیکم, سلام, آداب, ہیلو, ہائے, صبح بخیر, شام بخیر, آپ کیسے ہیں | شکریہ, بہت شکریہ, مہربانی, تھینک یو | خوش آمدید! میں آپ کی کیا مدد کروں؟ | کوئی بات نہیں! | خدا حافظ! | آپ اور کیا جاننا چاہیں گے؟
+uz | salom, assalomu alaykum, xayrli tong, xayrli kun, xayrli kech, qalaysiz | rahmat, katta rahmat, tashakkur, raxmat | Assalomu alaykum! Qanday yordam bera olaman? | Arzimaydi! | Xayr, salomat boʻling! | Yana nimani bilmoqchisiz?
+vi | xin chào, chào, chào bạn, chào buổi sáng, chào anh, chào chị, bạn khỏe không, alo | cảm ơn, cám ơn, cảm ơn bạn, cảm ơn nhiều, xin cảm ơn | Xin chào! Tôi có thể giúp gì? | Không có gì! | Tạm biệt! | Bạn muốn biết thêm điều gì?
+xh | molo, molweni, mholo, unjani, ninjani, kunjani | enkosi, enkosi kakhulu, ndiyabulela, ndiyabulela kakhulu | Molweni! Ndinganinceda njani? | Wamkelekile! | Hamba kakuhle! | Yintoni enye ofuna ukuyazi?
+yo | bawo, ẹ n lẹ, ẹ káàrọ̀, ẹ káàsán, ẹ káalẹ́, báwo ni, pẹlẹ o, e kaaro, e kaasan | ẹ ṣé, o ṣé, ẹ ṣeun, ẹ ṣé púpọ̀, e se, e seun | Ẹ n lẹ́! Báwo ni mo ṣe lè ràn yín lọ́wọ́? | Kò tọ́pẹ́! | Ó dàbọ̀! | Kí ni ẹ tún fẹ́ mọ̀?
+yue | 你好, 哈囉, 早晨, 早安, 午安, 晚安, 喂 | 多謝, 唔該, 多謝晒, 唔該晒 | 你好！有咩可以幫到你？ | 唔使客氣！ | 再見！ | 仲有咩想知？
+zh | 你好, 您好, 哈喽, 嗨, 早上好, 早安, 下午好, 晚上好 | 谢谢, 谢谢你, 多谢, 感谢, 非常感谢, 谢谢您 | 您好！请问有什么可以帮您？ | 不客气！ | 再见！ | 您还想了解什么？
+zh-Hant | 你好, 您好, 哈囉, 嗨, 早安, 早上好, 午安, 晚上好, 晚安 | 謝謝, 謝謝你, 多謝, 感謝, 非常感謝 | 您好！請問有什麼可以幫您？ | 不客氣！ | 再見！ | 您還想了解什麼？
+zu | sawubona, sanibonani, unjani, ninjani | ngiyabonga, siyabonga, ngiyabonga kakhulu | Sawubona! Ngingakusiza kanjani? | Wamukelekile! | Hamba kahle! | Yini enye ongathanda ukuyazi?
