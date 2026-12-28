@@ -64,8 +64,8 @@ impl Audio {
                     // Streaming writers leave the length unset.
                     let data = &bytes[start..start.saturating_add(len).min(bytes.len())];
                     let flat: Vec<f32> = match (kind, bits) {
-                        (1 | 0xFFFE, 16) => data.chunks_exact(2).map(|b| f32::from(i16::from_le_bytes([b[0], b[1]])) / 32768.0).collect(),
-                        (3 | 0xFFFE, 32) => data.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect(),
+                        (1 | 0xFFFE, 16) => data.as_chunks::<2>().0.iter().map(|b| f32::from(i16::from_le_bytes(*b)) / 32768.0).collect(),
+                        (3 | 0xFFFE, 32) => data.as_chunks::<4>().0.iter().map(|b| f32::from_le_bytes(*b)).collect(),
                         _ => return Err(Error::bad("Use 16-bit WAV audio.")),
                     };
                     let samples = flat.chunks_exact(channels).map(|f| f.iter().sum::<f32>() / channels as f32).collect();

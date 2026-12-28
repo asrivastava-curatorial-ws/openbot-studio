@@ -26,7 +26,7 @@ pub type Pages = Vec<(Option<u32>, String)>;
 /// Text in the usual encodings: UTF-8, UTF-16 with a mark, or that of older Windows files.
 pub fn decode(bytes: &[u8]) -> Result<String> {
     let wide = |big: bool| {
-        let units: Vec<u16> = bytes[2..].chunks_exact(2).map(|b| if big { u16::from_be_bytes([b[0], b[1]]) } else { u16::from_le_bytes([b[0], b[1]]) }).collect();
+        let units: Vec<u16> = bytes[2..].as_chunks::<2>().0.iter().map(|b| if big { u16::from_be_bytes(*b) } else { u16::from_le_bytes(*b) }).collect();
         String::from_utf16_lossy(&units)
     };
     match bytes {
@@ -293,7 +293,7 @@ pub fn vec_to_blob(v: &[f32]) -> Option<Vec<u8>> {
 }
 
 pub fn blob_to_vec(b: Option<Vec<u8>>) -> Vec<f32> {
-    b.unwrap_or_default().chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect()
+    b.unwrap_or_default().as_chunks::<4>().0.iter().map(|c| f32::from_le_bytes(*c)).collect()
 }
 
 /// Every passage of a bot's documents.

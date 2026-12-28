@@ -191,7 +191,7 @@ fn object(root: &Value, rules: &Map<String, Value>, given: Map<String, Value>, a
             None => return Err(format!("There is no input \"{name}\". The inputs are: {}.", known.keys().take(40).cloned().collect::<Vec<_>>().join(", "))),
         }
     }
-    if let Some(name) = needed.iter().find(|n| out.get(**n).is_none_or(&blank)) {
+    if let Some(name) = needed.iter().find(|n| out.get(**n).is_none_or(blank)) {
         let about = known.get(*name).and_then(|r| r.get("description")).and_then(Value::as_str).map(|d| format!(" ({})", d.trim_end_matches('.'))).unwrap_or_default();
         return Err(format!("{} is missing{about}.", path(name)));
     }

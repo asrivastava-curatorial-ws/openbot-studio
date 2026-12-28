@@ -17,8 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      # A fixed version, because each new one brings new rules. Raise it now and then, and mend what it finds.
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: "1.97.0"
           targets: wasm32-unknown-unknown
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2

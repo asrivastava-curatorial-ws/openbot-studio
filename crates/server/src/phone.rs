@@ -383,7 +383,7 @@ async fn answer(app: &App, socket: TcpStream) -> Result<()> {
                     },
                     AUDIO => {
                         last_sound = Instant::now();
-                        sound = Some(f.data.chunks_exact(2).map(|b| f32::from(i16::from_le_bytes([b[0], b[1]])) / 32768.0).collect());
+                        sound = Some(f.data.as_chunks::<2>().0.iter().map(|b| f32::from(i16::from_le_bytes(*b)) / 32768.0).collect());
                     }
                     _ => {}
                 }

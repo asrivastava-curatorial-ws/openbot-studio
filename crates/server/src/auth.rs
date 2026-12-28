@@ -350,7 +350,7 @@ fn base32(bytes: &[u8]) -> String {
 
 fn unbase32(text: &str) -> Vec<u8> {
     let bits: String = text.bytes().filter_map(|c| ABC32.iter().position(|a| *a == c)).map(|i| format!("{i:05b}")).collect();
-    bits.as_bytes().chunks_exact(8).filter_map(|c| u8::from_str_radix(std::str::from_utf8(c).ok()?, 2).ok()).collect()
+    bits.as_bytes().as_chunks::<8>().0.iter().filter_map(|c| u8::from_str_radix(std::str::from_utf8(c).ok()?, 2).ok()).collect()
 }
 
 /// The six digits an authenticator app shows during a half-minute (RFC 6238).
