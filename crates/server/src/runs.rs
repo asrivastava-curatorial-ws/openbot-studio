@@ -498,9 +498,11 @@ pub fn settle(app: &App, live: &Live, loaded: &Loaded, state: &Session) {
         }
         (steps, log.tokens, log.steps.iter().map(|s| s.ms).sum::<u64>())
     };
+    // A run is only over once its result is there, for whoever keeps asking. `finish` saves both at once.
+    let so_far = if ended { "running" } else { now_is };
     let saved = app.db().get().execute(
         "UPDATE runs SET state = ?1, steps = ?2, tokens_in = ?3, tokens_out = ?4, ms = ?5 WHERE id = ?6",
-        params![now_is, steps, tokens[0] as i64, tokens[1] as i64, ms as i64, live.id],
+        params![so_far, steps, tokens[0] as i64, tokens[1] as i64, ms as i64, live.id],
     );
     if let Err(e) = saved {
         tracing::warn!("saving a run: {e}");
