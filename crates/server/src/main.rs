@@ -244,7 +244,7 @@ fn storage_command(args: &mut Args, folders: &mut Folders) -> Result<(), String>
         folders.open(kind).map_err(|e| e.text)?;
         folders.save().map_err(|e| e.text)?;
         if copy {
-            storage::remove_moved(&from, &to, kind).map_err(|e| e.text)?;
+            storage::arrived(&from, &to).and_then(|arrived| storage::remove_moved(&from, &arrived, kind)).map_err(|e| e.text)?;
         }
     }
     for kind in [Kind::Projects, Kind::Models] {

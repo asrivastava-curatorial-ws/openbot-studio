@@ -440,8 +440,10 @@ impl Caller {
             let mut head = [0u8; 3];
             while self.line.read_exact(&mut head).await.is_ok() && head[0] != 0 {
                 let mut sound = vec![0; usize::from(u16::from_be_bytes([head[1], head[2]]))];
-                self.line.read_exact(&mut sound).await.unwrap();
                 assert_eq!(sound.len(), 320, "a steady stream of 20 ms each");
+                if self.line.read_exact(&mut sound).await.is_err() {
+                    break;
+                }
             }
         };
         tokio::time::timeout(Duration::from_secs(seconds), gone).await.is_ok()

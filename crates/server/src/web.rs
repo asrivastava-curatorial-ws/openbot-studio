@@ -815,6 +815,7 @@ async fn storage_move(State(app): State<App>, Owner(me): Owner, Json(body): Json
                     job.progress(done, total);
                 })?;
             }
+            let arrived = if copy { storage::arrived(&from, &to).unwrap_or_default() } else { vec![] };
             let mut new = old.clone();
             match kind {
                 Kind::Projects => new.projects.clone_from(&to),
@@ -828,7 +829,7 @@ async fn storage_move(State(app): State<App>, Owner(me): Owner, Json(body): Json
             });
             if result.is_ok() && copy {
                 // Only now, with everything checked and in use in the new place.
-                if let Err(e) = storage::remove_moved(&from, &to, kind) {
+                if let Err(e) = storage::remove_moved(&from, &arrived, kind) {
                     tracing::warn!("the old folder {} couldn't be emptied: {e}", from.display());
                 }
             }

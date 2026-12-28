@@ -836,6 +836,10 @@ def moving(studio, owner, _, shot, work):
     owner.get_by_role("button", name=re.compile("Move everything there|Use this folder")).click()
     expect(owner.locator("code.path").first).to_have_text(str(new), timeout=20_000)
     shot(owner, "storage")
+    for _ in range(100):  # The old files go once the new ones are in use.
+        if not (old / "openbot.db").exists():
+            break
+        time.sleep(0.1)
     assert (new / "openbot.db").exists() and not (old / "openbot.db").exists()
     owner.goto(f"{BASE}/#/")
     expect(owner.get_by_role("link", name="VITM Guide")).to_be_visible()

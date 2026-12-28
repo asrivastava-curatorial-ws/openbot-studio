@@ -18,8 +18,8 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu }
-          - { os: windows-latest, target: x86_64-pc-windows-msvc }
-          - { os: macos-14, target: aarch64-apple-darwin }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, bundles: --bundles nsis }
+          - { os: macos-15, target: aarch64-apple-darwin }
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -39,7 +39,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf rpm gstreamer1.0-plugins-base gstreamer1.0-plugins-good
-      - run: ./scripts/build.sh desktop
+      - run: ./scripts/build.sh desktop ${{ matrix.bundles }}
+      # Some Windows images lack a part that this kind of package needs. The installer above is enough then.
+      - if: runner.os == 'Windows'
+        continue-on-error: true
+        run: npx --yes @tauri-apps/cli@2 bundle --bundles msi
       - name: Collect the packages
         run: |
           mkdir out
@@ -84,4 +88,8 @@ jobs:
         working-directory: out
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "OpenBot Studio $GITHUB_REF_NAME" --generate-notes
+          GH_REPO: ${{ github.repository }}
+        # Building the same version again replaces its files.
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "OpenBot Studio $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" out/* --clobber

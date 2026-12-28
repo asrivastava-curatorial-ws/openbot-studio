@@ -286,11 +286,18 @@ pub fn copy(from: &Path, to: &Path, kind: Kind, mut progress: impl FnMut(u64, u6
     result
 }
 
-/// Removes a moved folder's files, and only those that were verified in the new place.
-pub fn remove_moved(from: &Path, to: &Path, kind: Kind) -> Result<()> {
-    for (rel, n) in files(from)? {
-        if to.join(&rel).metadata().is_ok_and(|m| m.len() == n) {
-            fs::remove_file(from.join(rel))?;
+/// The files that are complete in the new place, with their sizes. To be asked before anyone works there,
+/// because from then on they change.
+pub fn arrived(from: &Path, to: &Path) -> Result<Vec<(PathBuf, u64)>> {
+    Ok(files(from)?.into_iter().filter(|(rel, n)| to.join(rel).metadata().is_ok_and(|m| m.len() == *n)).collect())
+}
+
+/// Removes a moved folder's files, and only those that have arrived and weren't changed since.
+pub fn remove_moved(from: &Path, arrived: &[(PathBuf, u64)], kind: Kind) -> Result<()> {
+    for (rel, n) in arrived {
+        let old = from.join(rel);
+        if old.metadata().is_ok_and(|m| m.len() == *n) {
+            fs::remove_file(old)?;
         }
     }
     let _ = fs::remove_file(from.join(kind.mark()));
@@ -374,9 +381,16 @@ mod tests {
         copy(&folders.projects, &to, Kind::Projects, |done, _| last = done).unwrap();
         assert!(last >= 3 << 20);
         assert!(folders.projects.join("a/b/data.bin").exists(), "the original stays until told otherwise");
-        remove_moved(&folders.projects, &to, Kind::Projects).unwrap();
+        let here = arrived(&folders.projects, &to).unwrap();
+        // What is changed in the new place meanwhile doesn't keep the old file, but a change in the old one does.
+        fs::write(folders.projects.join("late.txt"), "not copied").unwrap();
+        fs::write(to.join("a/b/data.bin"), vec![7u8; 4 << 20]).unwrap();
+        remove_moved(&folders.projects, &here, Kind::Projects).unwrap();
+        assert!(!folders.projects.join("a").exists() && folders.projects.join("late.txt").exists());
+        fs::remove_file(folders.projects.join("late.txt")).unwrap();
+        remove_moved(&folders.projects, &here, Kind::Projects).unwrap();
         assert!(!folders.projects.exists());
-        assert_eq!(fs::read(to.join("a/b/data.bin")).unwrap().len(), 3 << 20);
+        assert_eq!(fs::read(to.join("a/b/data.bin")).unwrap().len(), 4 << 20);
         fs::remove_dir_all(root).unwrap();
     }
 
